@@ -38,6 +38,10 @@ export const UPCOMING = {
     cta: "Escríbenos",
     // Junto a una fecha con previousDate, seguido de la fecha original en formato corto.
     rescheduled: "Reprogramado · antes:",
+    // Botón de entradas (enlace externo): texto visible y aviso solo para lectores de pantalla,
+    // con el mismo texto que el resto del sitio (releases/[slug], release-status, artistas/[slug]).
+    tickets: "Entradas",
+    newTab: " (se abre en pestaña nueva)",
   },
   en: {
     intro: "Confirmed dates for PHŌNÉ Records artists.",
@@ -46,6 +50,8 @@ export const UPCOMING = {
     addedDates: "More dates will be added to the calendar.",
     cta: "Get in touch",
     rescheduled: "Rescheduled · originally",
+    tickets: "Tickets",
+    newTab: " (opens in new tab)",
   },
 } as const;
 

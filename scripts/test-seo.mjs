@@ -515,14 +515,29 @@ for (const lang of LANGS) {
   // 7
   const page = src("app/[lang]/eventos/page.tsx");
   const data = src(EVENTOS_DATA);
-  const tickets = /<a\b[^>]*>\s*Tickets\s*<\/a>/.exec(page)?.[0] ?? "";
+  // El enlace de entradas completo (de <a hasta </a>), ubicado por su href.
+  const tickets = /<a\b[^>]*href=\{ev\.ticketsUrl\}[\s\S]*?<\/a>/.exec(page)?.[0] ?? "";
   report(
-    "eventos/page.tsx: <time dateTime={ev.previousDate}>, toJsonLd( y LINK_FOCUS en el botón Tickets",
+    "eventos/page.tsx: <time dateTime={ev.previousDate}>, toJsonLd( y LINK_FOCUS en el botón de entradas",
     page.includes("dateTime={ev.previousDate}") && page.includes("toJsonLd(") && !page.includes("JSON.stringify(") && tickets.includes("${LINK_FOCUS}"),
   );
   report(
-    'eventos-data.ts: "Reprogramado · antes:" y "Rescheduled · originally"',
-    data.includes('"Reprogramado · antes:"') && data.includes('"Rescheduled · originally"'),
+    "eventos/page.tsx: el botón de entradas (target=_blank) lleva {t.tickets}, el aviso sr-only {t.newTab} y ArrowUpRight aria-hidden",
+    tickets.includes('target="_blank"') &&
+      tickets.includes("{t.tickets}") &&
+      /<span className="sr-only">\{t\.newTab\}<\/span>/.test(tickets) &&
+      /<ArrowUpRight\b[^>]*aria-hidden/.test(tickets) &&
+      !/>\s*Tickets\s*</.test(tickets),
+    tickets.replace(/\s+/g, " ").slice(0, 160),
+  );
+  report(
+    'eventos-data.ts: "Reprogramado · antes:" / "Rescheduled · originally" y entradas "Entradas" / "Tickets" con el aviso de pestaña nueva del sitio',
+    data.includes('"Reprogramado · antes:"') &&
+      data.includes('"Rescheduled · originally"') &&
+      data.includes('tickets: "Entradas"') &&
+      data.includes('tickets: "Tickets"') &&
+      data.includes('newTab: " (se abre en pestaña nueva)"') &&
+      data.includes('newTab: " (opens in new tab)"'),
   );
   const intl = (l) =>
     new Intl.DateTimeFormat(l === "es" ? "es-CL" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(

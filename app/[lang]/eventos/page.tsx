@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Navigation } from "@/components/landing/navigation";
 import { PageHero } from "@/components/phone/page-hero";
 import { FooterSection } from "@/components/landing/footer-section";
@@ -132,7 +132,9 @@ export default async function EventosPage({
                             rel="noopener noreferrer"
                             className={`inline-flex items-center gap-2 px-4 h-10 text-sm rounded-full bg-foreground text-background hover:bg-foreground/90 transition-colors ${LINK_FOCUS}`}
                           >
-                            Tickets
+                            {t.tickets}
+                            <span className="sr-only">{t.newTab}</span>
+                            <ArrowUpRight className="w-4 h-4" aria-hidden />
                           </a>
                         ) : (
                           <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
