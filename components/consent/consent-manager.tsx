@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Script from "next/script";
 import { CookieBanner } from "@/components/cookie-banner";
 import {
   gtagCommand,
@@ -55,7 +54,8 @@ function decide(decision: ConsentDecision) {
  * Owns the consent UI state:
  * - nada en el HTML ni durante la hidratación; después, el banner solo si no hay decisión
  *   (quien ya decidió no lo ve en ningún cuadro),
- * - Ahrefs Analytics (which ignores Consent Mode) only loads after "granted".
+ * - aceptar sube analytics_storage a "granted" en Consent Mode; rechazar lo deja en el "denied"
+ *   por defecto. No carga scripts: GTM/GA4 van en site-document.tsx, gobernados por Consent Mode.
  * useSyncExternalStore en vez de un efecto con setState (regla react-hooks/set-state-in-effect).
  */
 export function ConsentManager({ lang }: Props) {
@@ -67,22 +67,10 @@ export function ConsentManager({ lang }: Props) {
   };
 
   const reject = () => {
-    // Consent Mode stays at the "denied" default; Ahrefs is never loaded.
+    // Consent Mode stays at the "denied" default.
     decide("denied");
   };
 
-  return (
-    <>
-      {state === "granted" && (
-        <Script
-          src="https://analytics.ahrefs.com/analytics.js"
-          data-key="0TGL5CM0s/+asLNuWTfObw"
-          strategy="afterInteractive"
-        />
-      )}
-      {state === "none" && (
-        <CookieBanner lang={lang} onAccept={accept} onReject={reject} />
-      )}
-    </>
-  );
+  if (state !== "none") return null;
+  return <CookieBanner lang={lang} onAccept={accept} onReject={reject} />;
 }
