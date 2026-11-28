@@ -17,6 +17,10 @@
 //   exactPastDate / latestDate: día completo, real y ya alcanzado (00:00 Santiago).
 //   sitemap(): lastmod solo YYYY-MM-DD verdadero y no futuro, /eventos solo con fechas
 //     próximas, portada con el máximo, lanzamientos y artistas con la fecha esperada.
+//   /eventos con fecha fija (p20, carril V; eventos-data.ts): metadata indexable con fechas
+//     (título "Próximas fechas" ≤ 60, descripción ≤ 160), MusicEvent por fecha próxima con
+//     EventRescheduled + previousStartDate si se reprogramó, archivo por año sin las próximas,
+//     sitemap con /eventos sin lastmod y que sale cuando no quedan fechas.
 //   GET /llms.txt: 200 text/plain, H1, resumen ">", "## English", secciones solo en H2
 //     (las de inglés con "English · "), artistas en ES y EN,
 //     solo lanzamientos ℗ PHŌNÉ publicados (todos), URLs absolutas.
@@ -345,6 +349,193 @@ for (const lang of LANGS) {
   report("artistas: lo más reciente entre discografía y videos publicados", badArtist.length === 0, list(badArtist.map((a) => a.slug)));
   const unpaired = sm.filter((e) => !byUrl.has(e.url.replace(/^(https:\/\/[^/]+\/)(es|en)/, (_, h, l) => `${h}${other(l)}`)));
   report("cada URL tiene su par en el otro idioma", unpaired.length === 0, list(unpaired.map((e) => e.url)));
+}
+
+// ── /eventos con fecha fija (p20, carril V) ──
+// Con una fecha próxima (Londres, reprogramada al 2027-08-11) y el archivo de 2026: metadata sin
+// noindex, título y descripción, MusicEvent con EventRescheduled y previousStartDate, archivo
+// por año y sitemap. Las expectativas salen de los datos; FIXED solo fija el "hoy". Imports
+// dinámicos para no tocar la cabecera.
+{
+  const FIXED = Date.parse("2026-11-28T12:00:00-03:00");
+  const { getPastEvents } = await import("../lib/events.ts");
+  const { eventosMetadata, eventsJsonLd, archiveGroups, upcomingDescription, cityName, shortDate, EMPTY } = await import(
+    "../app/[lang]/eventos/eventos-data.ts"
+  );
+  const up = getUpcomingEvents(new Date(FIXED));
+  const moved = up.filter((ev) => ev.previousDate);
+  // 1
+  report(
+    "/eventos (28-11-2026): al menos una fecha próxima y una reprogramada",
+    up.length >= 1 && moved.length >= 1,
+    `${up.length} próximas · ${moved.map((ev) => `${ev.slug} (antes ${ev.previousDate})`).join(", ")}`,
+  );
+  const TITLE = { es: "Eventos · Próximas fechas", en: "Events · Upcoming dates" };
+  for (const lang of LANGS) {
+    const isEs = lang === "es";
+    // 2
+    const m = eventosMetadata(lang, new Date(FIXED));
+    report(`[${lang}] /eventos con fechas: sin robots (indexable)`, !("robots" in m), JSON.stringify(m.robots));
+    report(
+      `[${lang}] /eventos con fechas: título "${TITLE[lang]}" ≤ ${TITLE_MAX} con la plantilla`,
+      m.title === TITLE[lang] && titleLength(templatedTitle(TITLE[lang])) <= TITLE_MAX,
+      `${JSON.stringify(m.title)} (${titleLength(templatedTitle(String(m.title)))})`,
+    );
+    const d = String(m.description ?? "");
+    const single = up.length === 1 ? up[0] : null;
+    report(
+      `[${lang}] /eventos con fechas: descripción ≤ 160${single ? " con la sala y la ciudad de la única fecha" : ""}`,
+      titleLength(d) <= 160 && d.length > 0 && (!single || (d.includes(single.venue) && d.includes(cityName(single, isEs)))),
+      `${titleLength(d)} · ${d}`,
+    );
+    // 3
+    const doc = eventsJsonLd(up, lang);
+    const music = (doc["@graph"] ?? []).filter((n) => n["@type"] === "MusicEvent");
+    const badEv = up.filter((ev, i) => {
+      const me = music[i] ?? {};
+      const statusOk = ev.previousDate
+        ? me.eventStatus === "https://schema.org/EventRescheduled" && me.previousStartDate === ev.previousDate
+        : me.eventStatus === "https://schema.org/EventScheduled" && !("previousStartDate" in me);
+      const offersOk = ev.ticketsUrl ? me.offers?.url === ev.ticketsUrl : !("offers" in me);
+      return (
+        me.startDate !== ev.date ||
+        !statusOk ||
+        me.performer?.["@id"] !== artistId(ev.artistSlug) ||
+        !offersOk ||
+        me.location?.address?.addressLocality !== cityName(ev, isEs)
+      );
+    });
+    report(
+      `[${lang}] /eventos: un MusicEvent por fecha próxima (startDate, EventRescheduled + previousStartDate si se reprogramó, @id del artista, entradas, ciudad)`,
+      music.length === up.length && badEv.length === 0,
+      `${music.length} MusicEvent · ${list(badEv.map((ev) => ev.slug))}`,
+    );
+    const london = up.find((ev) => ev.city === "Londres");
+    if (london) {
+      const me = music[up.indexOf(london)];
+      report(
+        `[${lang}] /eventos: Londres como ${isEs ? "Londres" : "London"}, EventRescheduled y previousStartDate ${london.previousDate}`,
+        me?.location?.address?.addressLocality === (isEs ? "Londres" : "London") &&
+          me?.eventStatus === "https://schema.org/EventRescheduled" &&
+          me?.previousStartDate === london.previousDate,
+        `${me?.location?.address?.addressLocality} · ${me?.previousStartDate}`,
+      );
+    }
+    report(`[${lang}] /eventos: JSON-LD sin "<" literal tras toJsonLd`, !toJsonLd(doc).includes("<"));
+    // Sintético: la misma fecha sin previousDate vuelve a EventScheduled, sin previousStartDate.
+    const plain = { ...structuredClone(up[0]) };
+    delete plain.previousDate;
+    const mePlain = eventsJsonLd([plain], lang)["@graph"][0];
+    report(
+      `[${lang}] /eventos: una fecha sin previousDate → EventScheduled y sin previousStartDate`,
+      mePlain.eventStatus === "https://schema.org/EventScheduled" && !("previousStartDate" in mePlain),
+    );
+    // 4
+    // Tres fechas sintéticas, de preferencia en ciudades que cambian en inglés (Ginebra, Viena…).
+    const pool = getPastEvents(new Date(FIXED));
+    const translated = pool.filter((ev) => cityName(ev, false) !== ev.city);
+    const base3 = (translated.length >= 3 ? translated : pool).slice(0, 3);
+    const three = ["2030-03-01", "2030-03-02", "2030-03-03"].map((date, i) => {
+      const ev = { ...structuredClone(base3[i] ?? up[0]), date };
+      delete ev.previousDate;
+      return ev;
+    });
+    const dThree = upcomingDescription(three, isEs);
+    const cities = [...new Set(three.map((ev) => cityName(ev, isEs)))];
+    report(
+      `[${lang}] /eventos: con 3 fechas la descripción lista las ciudades (≤ 160)`,
+      dThree.startsWith(isEs ? "Próximas fechas de los artistas de PHŌNÉ Records: " : "Upcoming dates for PHŌNÉ Records artists: ") &&
+        cities.every((c) => dThree.includes(c)) &&
+        titleLength(dThree) <= 160,
+      dThree,
+    );
+    const longVenue = { ...structuredClone(up[0]), venue: "Sala ".repeat(40).trim() };
+    const dLong = upcomingDescription([longVenue], isEs);
+    report(
+      `[${lang}] /eventos: una descripción de más de 160 cae a la frase genérica`,
+      dLong === (isEs ? "Próximas fechas de los artistas de PHŌNÉ Records." : "Upcoming dates for PHŌNÉ Records artists."),
+      dLong,
+    );
+    const LATER = new Date("2030-01-01T12:00:00-03:00");
+    const mLater = eventosMetadata(lang, LATER);
+    const emptyLater = getUpcomingEvents(LATER).length === 0;
+    report(
+      `[${lang}] /eventos el 01-01-2030: noindex ⇔ sin fechas próximas (${emptyLater ? "sin fechas" : "con fechas"})`,
+      emptyLater
+        ? same(mLater.robots, { index: false, follow: true }) && mLater.title === (isEs ? "Eventos" : "Events") && mLater.description === EMPTY[lang].description
+        : !("robots" in mLater),
+      JSON.stringify(mLater.robots),
+    );
+    // 5
+    const past = getPastEvents(new Date(FIXED));
+    const groups = archiveGroups(past, isEs);
+    const years = [...new Set(past.map((ev) => ev.date.slice(0, 4)))].sort((a, b) => b.localeCompare(a));
+    const upSlugs = new Set(up.map((ev) => ev.slug));
+    const g2026 = groups.find((g) => g.year === "2026");
+    const rows = g2026?.list ?? [];
+    report(
+      `[${lang}] /eventos: archivo ${years.join(", ")} con "${isEs ? "Archivo · Europa 2026" : "Archive · Europe 2026"}", filas ascendentes y sin fechas próximas`,
+      same(groups.map((g) => g.year), ["2026"]) &&
+        g2026?.title === (isEs ? "Archivo · Europa 2026" : "Archive · Europe 2026") &&
+        rows.length === past.filter((ev) => ev.date.startsWith("2026")).length &&
+        rows.every((ev, i) => i === 0 || rows[i - 1].date <= ev.date) &&
+        groups.every((g) => g.list.every((ev) => !upSlugs.has(ev.slug))),
+      `${groups.map((g) => `${g.title} (${g.list.length})`).join(" | ")}`,
+    );
+  }
+  // 6
+  const sitemapAt = (ms) => {
+    const realNow = Date.now;
+    Date.now = () => ms;
+    try {
+      return sitemapModule.default();
+    } finally {
+      Date.now = realNow;
+    }
+  };
+  {
+    const sm = sitemapAt(FIXED);
+    const rows = LANGS.map((l) => sm.find((e) => e.url === `${SITE}/${l}/eventos`));
+    const alt = { es: `${SITE}/es/eventos`, en: `${SITE}/en/eventos`, "x-default": `${SITE}/es/eventos` };
+    report(
+      "sitemap (28-11-2026): /es/eventos y /en/eventos con alternates es/en/x-default y sin lastModified",
+      rows.every((e) => e && same(e.alternates?.languages, alt) && !("lastModified" in e)),
+      rows.map((e) => (e ? `${e.url}${"lastModified" in e ? ` lastmod ${e.lastModified}` : ""}` : "falta")).join(" | "),
+    );
+    const AFTER = Date.parse("2027-08-12T12:00:00-04:00");
+    const smAfter = sitemapAt(AFTER);
+    const hasAfter = getUpcomingEvents(new Date(AFTER)).length > 0;
+    const evAfter = smAfter.filter((e) => e.url.endsWith("/eventos"));
+    report(
+      `sitemap (12-08-2027): /eventos ${hasAfter ? "presente" : "fuera"} según getUpcomingEvents`,
+      hasAfter ? evAfter.length === 2 : evAfter.length === 0,
+      `${evAfter.length} entradas`,
+    );
+  }
+  // 7
+  const page = src("app/[lang]/eventos/page.tsx");
+  const data = src(EVENTOS_DATA);
+  const tickets = /<a\b[^>]*>\s*Tickets\s*<\/a>/.exec(page)?.[0] ?? "";
+  report(
+    "eventos/page.tsx: <time dateTime={ev.previousDate}>, toJsonLd( y LINK_FOCUS en el botón Tickets",
+    page.includes("dateTime={ev.previousDate}") && page.includes("toJsonLd(") && !page.includes("JSON.stringify(") && tickets.includes("${LINK_FOCUS}"),
+  );
+  report(
+    'eventos-data.ts: "Reprogramado · antes:" y "Rescheduled · originally"',
+    data.includes('"Reprogramado · antes:"') && data.includes('"Rescheduled · originally"'),
+  );
+  const intl = (l) =>
+    new Intl.DateTimeFormat(l === "es" ? "es-CL" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
+      new Date("2026-09-09"),
+    );
+  report(
+    "shortDate de la fecha original = formato corto del archivo (es-CL / en-GB, UTC)",
+    LANGS.every((l) => shortDate("2026-09-09", l) === intl(l)),
+    LANGS.map((l) => shortDate("2026-09-09", l)).join(" | "),
+  );
+  const codeOnly = data.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  const impure = ['"@/', "use client", "headers(", "cookies(", "next/headers"].filter((k) => codeOnly.includes(k));
+  report("eventos-data.ts sin @/, \"use client\", headers() ni cookies()", impure.length === 0, list(impure));
 }
 
 // ── Índice /artistas (M13, carril R del p19) ──
