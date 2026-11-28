@@ -8,6 +8,7 @@ import { eventEntries } from "../content/generated/events";
 export type Event = {
   slug: string; // for stable keys
   date: string; // ISO yyyy-mm-dd
+  previousDate?: string; // fecha original (AAAA-MM-DD) si se reprogramó; próximas y pasadas siguen mandando por `date`
   artistSlug: string;
   artistName: string;
   venue: string;

@@ -22,6 +22,10 @@
 //       válidas de control, aceptar).
 //   C11 ningún componente cliente ("use client") llega, por imports de valor, a los 5 módulos de
 //       datos ni a content/: los datos no entran al bundle del navegador.
+//   C12 fechas de gira (p20, carril V): `date` y el opcional `previousDate` son días reales
+//       (esquema); `previousDate`, la fecha original de una fecha reprogramada, es anterior a
+//       `date`; el slug contiene su `date` ("-AAAA-MM-DD-"), así que reprogramar obliga a
+//       renombrar el archivo. INFO con las reprogramadas.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -131,9 +135,18 @@ const videoSchema = z.strictObject({
 });
 
 const EVENT_STATUS = ["scheduled", "tentative", "cancelled"];
+/** Día real AAAA-MM-DD: el formato y una ida y vuelta por Date.UTC (rechaza 2026-02-30 o 2027-02-29). */
+const realDay = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "AAAA-MM-DD")
+  .refine((d) => {
+    const [y, m, day] = d.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, day)).toISOString().slice(0, 10) === d;
+  }, "día real (AAAA-MM-DD)");
 const eventSchema = z.strictObject({
   slug: str,
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "AAAA-MM-DD"),
+  date: realDay,
+  previousDate: realDay.optional(),
   artistSlug: str,
   artistName: str,
   venue: str,
@@ -239,6 +252,18 @@ const legacyErrors = (entries) =>
       .map((from) => `${e.file}: ${from}`),
   );
 
+/** C12: fechas de gira con `previousDate` que no es anterior a `date`, o slug sin su `date`. */
+const eventErrors = (entries) =>
+  entries.flatMap((e) => {
+    if (e.data === undefined) return [];
+    const { slug, date, previousDate } = e.data;
+    const errors = [];
+    if (previousDate !== undefined && !(String(previousDate) < String(date)))
+      errors.push(`${e.file}: previousDate ${previousDate} no es anterior a date ${date}`);
+    if (!String(slug ?? "").includes(`-${date}-`)) errors.push(`${e.file}: el slug no contiene su date ${date}`);
+    return errors;
+  });
+
 /** C5 (unidad): el índice que corresponde a estas entradas, comparado con un texto en disco. */
 const indexMatches = (collection, entries, diskText, mode) =>
   renderIndex(collection, entries.map((e) => ({ slug: e.file.replace(/\.json$/, ""), data: e.data })), mode) === diskText;
@@ -278,6 +303,14 @@ for (const { name } of COLLECTIONS) {
   );
   report(`C6 ${name}: formato canónico (2 espacios, salto final, sin escapar tildes)`, canonicalErrors(entries).length === 0, list(canonicalErrors(entries)));
   report(`C7 ${name}: ningún slug viejo de artista`, legacyErrors(entries).length === 0, list(legacyErrors(entries)));
+}
+
+// ── C12 fechas de gira ───────────────────────────────────────────────────────────────────────
+if (disk.events.files !== null) {
+  const { entries } = disk.events;
+  report(`C12 events: previousDate anterior a date y slug con su date (${entries.length})`, eventErrors(entries).length === 0, list(eventErrors(entries)));
+  const moved = entries.filter((e) => e.data?.previousDate).map((e) => `${e.data.slug} (antes ${e.data.previousDate})`);
+  info("reprogramadas", moved.length ? moved.join(" | ") : "ninguna");
 }
 
 // ── C5 índices ───────────────────────────────────────────────────────────────────────────────
@@ -426,6 +459,38 @@ for (const { name } of COLLECTIONS) {
   for (const [label, name, fn] of NEGATIVE) {
     const errs = mutate(name, fn);
     report(`C10 rechaza ${label} (${name})`, errs.length > 0, errs[0] ?? "aceptada");
+  }
+
+  // Fechas de gira (C12): previousDate válido un día antes de date; días imposibles por el esquema;
+  // previousDate igual o posterior y slug sin su fecha por eventErrors.
+  {
+    const dayBefore = (d) => new Date(Date.parse(`${d}T12:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+    const ev = (fn) => {
+      const d = clone(base.events);
+      fn(d);
+      return entry(`${d.slug}.json`, d);
+    };
+    const moved = ev((d) => (d.previousDate = dayBefore(d.date)));
+    const ctlErrs = [...schemaErrors("events", [moved]), ...eventErrors([moved])];
+    report(`C10 control: una fecha reprogramada (previousDate ${moved.data.previousDate}) pasa el esquema y C12`, ctlErrs.length === 0, list(ctlErrs));
+    const EVENT_SCHEMA_NEG = [
+      ['previousDate: "2026-02-30"', (d) => (d.previousDate = "2026-02-30")],
+      ['previousDate: "2026-9-9"', (d) => (d.previousDate = "2026-9-9")],
+      ['date: "2027-02-29"', (d) => (d.date = "2027-02-29")],
+    ];
+    for (const [label, fn] of EVENT_SCHEMA_NEG) {
+      const errs = schemaErrors("events", [ev(fn)]);
+      report(`C10 rechaza ${label} (events, esquema)`, errs.length > 0, errs[0] ?? "aceptada");
+    }
+    const EVENT_C12_NEG = [
+      ["previousDate igual a date", (d) => (d.previousDate = d.date)],
+      ["previousDate posterior a date", (d) => (d.previousDate = "2099-01-01")],
+      ["slug sin su date", (d) => (d.slug = d.slug.replace(`-${d.date}-`, "-"))],
+    ];
+    for (const [label, fn] of EVENT_C12_NEG) {
+      const errs = eventErrors([ev(fn)]);
+      report(`C10 rechaza ${label} (events, C12)`, errs.length > 0, errs[0] ?? "aceptada");
+    }
   }
 
   const a = base.artists;
