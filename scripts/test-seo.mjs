@@ -139,9 +139,11 @@ const titlesOf = (call) => {
   const line = /title:[^\n]*/.exec(call)?.[0] ?? "";
   return [...line.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 };
+// /eventos arma su metadata en eventos-data.ts (p20, carril V): se lee junto con la página.
+const EVENTOS_DATA = "app/[lang]/eventos/eventos-data.ts";
 for (const p of PAGES) {
   const file = `app/[lang]/${p}/page.tsx`;
-  const s = src(file);
+  const s = p === "eventos" ? src(file) + "\n" + src(EVENTOS_DATA) : src(file);
   report(`${p}: usa pageMetadata(`, s.includes("pageMetadata("));
   report(`${p}: sin alternates:`, !s.includes("alternates:"));
   const call = s.slice(s.indexOf("pageMetadata("));
@@ -176,14 +178,19 @@ for (const p of NEW_PAGES) {
   const layout = src("lib/site-metadata.ts");
   const bad = ["es_CL", "alternates", "canonical", "alternateLocale"].filter((k) => layout.includes(k));
   report("lib/site-metadata.ts sin es_CL, alternates ni canonical", bad.length === 0, list(bad));
-  const ev = src("app/[lang]/eventos/page.tsx");
+  const evPage = src("app/[lang]/eventos/page.tsx");
+  const evData = src(EVENTOS_DATA);
+  const evTitles = titlesOf(evData.slice(evData.indexOf("pageMetadata(")));
   report(
-    "eventos: noindex, título sin gira y estado vacío ES/EN con booking",
-    ev.includes("noindex: !hasDates") &&
-      same(titlesOf(ev.slice(ev.indexOf("pageMetadata("))), ["Eventos · Gira", "Events · Tour", "Eventos", "Events"]) &&
-      ev.includes("No hay fechas anunciadas por ahora.") &&
-      ev.includes("No dates announced at the moment.") &&
-      ev.includes("contacto?topic=booking"),
+    "eventos: noindex, título \"Próximas fechas\" (sin gira) y estado vacío ES/EN con booking",
+    evData.includes("noindex: !hasDates") &&
+      same(evTitles, ["Eventos · Próximas fechas", "Events · Upcoming dates", "Eventos", "Events"]) &&
+      evData.includes("No hay fechas anunciadas por ahora.") &&
+      evData.includes("No dates announced at the moment.") &&
+      evPage.includes("contacto?topic=booking") &&
+      evPage.includes("eventosMetadata(lang)") &&
+      !evPage.includes("pageMetadata("),
+    list(evTitles),
   );
   const pk = src("app/[lang]/press-kit/page.tsx");
   if (!pk.includes("pageMetadata(")) warn("press-kit aún sin pageMetadata (fragmento en carrilH-report.md, lo aplica el integrador)");

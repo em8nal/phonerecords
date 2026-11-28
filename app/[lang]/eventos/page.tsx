@@ -4,8 +4,19 @@ import { ArrowLeft } from "lucide-react";
 import { Navigation } from "@/components/landing/navigation";
 import { PageHero } from "@/components/phone/page-hero";
 import { FooterSection } from "@/components/landing/footer-section";
-import { getPastEvents, getUpcomingEvents, type Event } from "@/lib/events";
-import { pageMetadata } from "@/lib/seo";
+import { getPastEvents, getUpcomingEvents } from "@/lib/events";
+import { toJsonLd } from "@/lib/schema";
+import {
+  EMPTY,
+  UPCOMING,
+  archiveGroups,
+  cityName,
+  countryName,
+  eventosMetadata,
+  eventsJsonLd,
+  longDate,
+  shortDate,
+} from "./eventos-data";
 
 type LangParams = { lang: string };
 
@@ -19,113 +30,13 @@ export const revalidate = 3600;
 const LINK_FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2";
 
-/** Estado vacío (M19): sin fechas próximas no se anuncia una gira que ya pasó. */
-const EMPTY = {
-  es: {
-    eyebrow: "Eventos",
-    headline: "Próximas fechas",
-    body: "No hay fechas anunciadas por ahora.",
-    booking: "Booking y conciertos",
-    description:
-      "Próximas fechas de los artistas de PHŌNÉ Records. No hay fechas anunciadas por ahora.",
-  },
-  en: {
-    eyebrow: "Events",
-    headline: "Upcoming dates",
-    body: "No dates announced at the moment.",
-    booking: "Booking and concerts",
-    description: "Upcoming dates for PHŌNÉ Records artists. No dates announced at the moment.",
-  },
-} as const;
-
-/** Textos con fechas próximas: genéricos, sin describir una gira concreta. */
-const UPCOMING = {
-  es: {
-    intro: "Fechas confirmadas de los artistas de PHŌNÉ Records.",
-    backHome: "Volver al inicio",
-    booking: "Consultas de booking",
-    addedDates: "Más fechas se sumarán al calendario.",
-    cta: "Escríbenos",
-  },
-  en: {
-    intro: "Confirmed dates for PHŌNÉ Records artists.",
-    backHome: "Back to home",
-    booking: "Booking inquiries",
-    addedDates: "More dates will be added to the calendar.",
-    cta: "Get in touch",
-  },
-} as const;
-
-// Países de Europa (ISO 3166-1 alfa-2). Rusia y Turquía quedan fuera a propósito: con una fecha
-// allí el título cae a "Archivo · <año>" en vez de afirmar "Europa".
-const EUROPE = new Set([
-  "AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR",
-  "GB", "GR", "HR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MT",
-  "NL", "NO", "PL", "PT", "RO", "RS", "SE", "SI", "SK", "SM", "UA", "VA", "XK",
-]);
-
-/**
- * Título del archivo de un año, a partir de los datos: "Archivo · Europa <año>" solo si todas sus
- * fechas son en Europa; si no, "Archivo · <año>". Así no queda un título fijo que deje de ser cierto
- * cuando lib/events.ts sume una fecha en otro continente.
- */
-function archiveTitle(year: string, list: Event[], isEs: boolean): string {
-  const inEurope = list.length > 0 && list.every((ev) => EUROPE.has(ev.countryCode.toUpperCase()));
-  if (isEs) return inEurope ? `Archivo · Europa ${year}` : `Archivo · ${year}`;
-  return inEurope ? `Archive · Europe ${year}` : `Archive · ${year}`;
-}
-
-// Hasta que lib/events.ts traiga la ciudad por idioma, las ciudades en español con nombre
-// propio en inglés se traducen aquí. El resto (Innsbruck, Frick…) es igual en los dos idiomas.
-const CITY_EN: Record<string, string> = {
-  Ginebra: "Geneva",
-  Viena: "Vienna",
-  Londres: "London",
-  Nápoles: "Naples",
-};
-
-function cityName(ev: Event, isEs: boolean): string {
-  return isEs ? ev.city : (CITY_EN[ev.city] ?? ev.city);
-}
-
-/** País en el idioma de la página a partir del código ISO; si no se puede, la etiqueta de los datos. */
-function countryName(ev: Event, lang: "es" | "en"): string {
-  try {
-    return new Intl.DisplayNames([lang], { type: "region" }).of(ev.countryCode) ?? ev.country;
-  } catch {
-    return ev.country;
-  }
-}
-
-/** Descripción con fechas próximas: las ciudades, sin repetir, en orden de fecha. */
-function upcomingDescription(events: Event[], isEs: boolean): string {
-  const cities = [...new Set(events.map((ev) => cityName(ev, isEs)))];
-  const list = new Intl.ListFormat(isEs ? "es" : "en", { type: "conjunction" }).format(cities);
-  const full = isEs
-    ? `Próximas fechas de los artistas de PHŌNÉ Records: ${list}.`
-    : `Upcoming dates for PHŌNÉ Records artists: ${list}.`;
-  if (full.length <= 160) return full;
-  return isEs ? "Próximas fechas de los artistas de PHŌNÉ Records." : "Upcoming dates for PHŌNÉ Records artists.";
-}
-
+// Textos, metadata, archivo y JSON-LD viven en ./eventos-data.ts (módulo puro que prueba
+// scripts/test-seo.mjs con una fecha fija).
 export async function generateMetadata(
   { params }: { params: Promise<LangParams> }
 ): Promise<Metadata> {
   const { lang } = await params;
-  const isEs = lang === "es";
-  const upcoming = getUpcomingEvents();
-  const hasDates = upcoming.length > 0;
-  return pageMetadata({
-    lang,
-    path: "/eventos",
-    // Sin fechas, ni el título anuncia una gira: es lo primero que lee un lector de pantalla.
-    title: hasDates ? (isEs ? "Eventos · Gira" : "Events · Tour") : isEs ? "Eventos" : "Events",
-    description: hasDates ? upcomingDescription(upcoming, isEs) : EMPTY[isEs ? "es" : "en"].description,
-    // Sin fechas próximas la página no se indexa (y sale del sitemap, app/sitemap.ts). El archivo
-    // de fechas pasadas no cambia esa regla: son pocas filas y la función de la página es anunciar
-    // lo que viene (decisión del carril Q, lote 4).
-    noindex: !hasDates,
-  });
+  return eventosMetadata(lang);
 }
 
 export default async function EventosPage({
@@ -142,83 +53,7 @@ export default async function EventosPage({
   const t = UPCOMING[locale];
 
   // Archivo: fechas pasadas agrupadas por año (el más reciente primero), filas en orden de fecha.
-  const past = getPastEvents();
-  const archive = [...new Set(past.map((ev) => ev.date.slice(0, 4)))]
-    .sort((a, b) => b.localeCompare(a))
-    .map((year) => {
-      const list = past.filter((ev) => ev.date.startsWith(year));
-      return {
-        year,
-        title: archiveTitle(year, list, isEs),
-        artists: [...new Set(list.map((ev) => ev.artistName))].join(" · "),
-        list,
-      };
-    });
-
-  // JSON-LD: un MusicEvent por fecha próxima + BreadcrumbList. Las fechas del archivo no llevan
-  // MusicEvent (ya pasaron).
-  const eventsSchema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      ...events.map((ev) => ({
-        "@type": "MusicEvent",
-        name: `${ev.artistName} · ${ev.venue}`,
-        startDate: ev.date,
-        eventStatus: "https://schema.org/EventScheduled",
-        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-        location: {
-          "@type": "Place",
-          name: ev.venue,
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: ev.city,
-            addressCountry: ev.countryCode,
-          },
-        },
-        performer: {
-          "@type": "MusicGroup",
-          name: ev.artistName,
-          url: `https://phonerecords.cl/${lang}/artistas/${ev.artistSlug}`,
-        },
-        organizer: {
-          "@type": "Organization",
-          name: "PHŌNÉ Records",
-          url: "https://phonerecords.cl",
-        },
-        ...(ev.ticketsUrl
-          ? {
-              offers: {
-                "@type": "Offer",
-                url: ev.ticketsUrl,
-                availability: "https://schema.org/InStock",
-              },
-            }
-          : {}),
-      })),
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "PHŌNÉ Records", item: `https://phonerecords.cl/${lang}` },
-          { "@type": "ListItem", position: 2, name: isEs ? "Eventos" : "Events", item: `https://phonerecords.cl/${lang}/eventos` },
-        ],
-      },
-    ],
-  };
-
-  // Las fechas "YYYY-MM-DD" se leen como medianoche UTC: se formatean en UTC para no mostrar
-  // el día anterior con la hora de Santiago.
-  const dateFormatter = new Intl.DateTimeFormat(isEs ? "es-CL" : "en-GB", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-  const archiveDateFormatter = new Intl.DateTimeFormat(isEs ? "es-CL" : "en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  const archive = archiveGroups(getPastEvents(), isEs);
 
   return (
     <>
@@ -226,7 +61,7 @@ export default async function EventosPage({
       <main id="contenido" tabIndex={-1} className="relative min-h-screen overflow-x-hidden noise-overlay">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventsSchema) }}
+          dangerouslySetInnerHTML={{ __html: toJsonLd(eventsJsonLd(events, lang)) }}
         />
         <PageHero
           image={{
@@ -264,8 +99,14 @@ export default async function EventosPage({
                     >
                       <div className="col-span-12 sm:col-span-3">
                         <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-1">
-                          <time dateTime={ev.date}>{dateFormatter.format(new Date(ev.date))}</time>
+                          <time dateTime={ev.date}>{longDate(ev.date, locale)}</time>
                         </div>
+                        {/* Fecha reprogramada: la original, en el formato corto del archivo. */}
+                        {ev.previousDate && (
+                          <p className="text-xs text-muted-foreground mb-1">
+                            {t.rescheduled} <time dateTime={ev.previousDate}>{shortDate(ev.previousDate, locale)}</time>
+                          </p>
+                        )}
                         <div className="text-lg font-display">{cityName(ev, isEs)}</div>
                         <div className="text-sm text-muted-foreground">{countryName(ev, locale)}</div>
                       </div>
@@ -289,7 +130,7 @@ export default async function EventosPage({
                             href={ev.ticketsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-4 h-10 text-sm rounded-full bg-foreground text-background hover:bg-foreground/90 transition-colors"
+                            className={`inline-flex items-center gap-2 px-4 h-10 text-sm rounded-full bg-foreground text-background hover:bg-foreground/90 transition-colors ${LINK_FOCUS}`}
                           >
                             Tickets
                           </a>
@@ -363,7 +204,7 @@ export default async function EventosPage({
                       dateTime={ev.date}
                       className="font-mono text-xs uppercase tracking-widest text-muted-foreground pt-0.5"
                     >
-                      {archiveDateFormatter.format(new Date(ev.date))}
+                      {shortDate(ev.date, locale)}
                     </time>
                     <span>
                       {cityName(ev, isEs)}, {countryName(ev, locale)}
