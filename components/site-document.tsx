@@ -77,7 +77,7 @@ export function SiteDocument({
         <SpeedInsights />
         {/* GTM + GA4 stay (team decision) but are governed by Consent Mode above. */}
         <GoogleAnalytics gaId="G-EG3K77X96Y" />
-        {/* Banner (only while undecided) + Ahrefs Analytics (only after "granted"). */}
+        {/* Cookie banner, only while the visitor has not decided (loads no scripts). */}
         <ConsentManager lang={lang} />
       </body>
     </html>
