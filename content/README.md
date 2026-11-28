@@ -110,8 +110,9 @@ El video de la ficha no se escribe aquí: sale de `content/videos/` por `release
 
 | Campo | Tipo | Obligatorio | Regla |
 |---|---|---|---|
-| `slug` | texto | sí | `<prefijo del artista>-<AAAA-MM-DD>-<ciudad en inglés, kebab>`, p. ej. `newen-2026-08-20-innsbruck`. El prefijo de Newen Afrobeat es `newen`; para otro artista, su slug. No aparece en ninguna URL: es la clave estable de la fila. |
-| `date` | texto | sí | Ver "Fechas". |
+| `slug` | texto | sí | `<prefijo del artista>-<AAAA-MM-DD>-<ciudad en inglés, kebab>`, p. ej. `newen-2026-08-20-innsbruck`. El prefijo de Newen Afrobeat es `newen`; para otro artista, su slug. No aparece en ninguna URL: es la clave estable de la fila. Debe contener su `date` (C12 de `test:content`). |
+| `date` | texto | sí | Ver "Fechas". Día real. |
+| `previousDate` | texto | no | Solo si la fecha se reprogramó: la fecha original, `AAAA-MM-DD`, día real anterior a `date`. /eventos muestra "Reprogramado · antes: …" junto a la fecha y el `MusicEvent` lleva `EventRescheduled` y `previousStartDate`. No cambia próximas ni pasadas: manda `date`. |
 | `artistSlug` | texto | sí | |
 | `artistName` | texto | sí | |
 | `venue` | texto | sí | |
@@ -120,7 +121,9 @@ El video de la ficha no se escribe aquí: sale de `content/videos/` por `release
 | `countryCode` | texto | sí | ISO-3166 alfa-2 en mayúsculas. |
 | `status` | `scheduled`, `tentative` o `cancelled` | sí | Lo que se publica, no la planificación interna. |
 | `ticketsUrl` | URL | no | |
-| `notes` | `{ es?, en? }` | no | |
+| `notes` | `{ es?, en? }` | no | Solo lo que confirma la página del local, sin precios. |
+
+**Reprogramar una fecha.** Antes de archivar una fecha pasada, revisar la página de entradas: puede haberse movido. Si se reprogramó: `git mv content/events/<slug viejo>.json content/events/<slug con la fecha nueva>.json`, cambiar `slug` y `date` a la fecha nueva, escribir `previousDate` con la anterior, dejar en `notes` solo lo que confirma la página nueva y correr `pnpm content:index` (cambió el nombre del archivo). Si se cancela, `status: "cancelled"`: la fecha deja de mostrarse.
 
 ## journal
 
