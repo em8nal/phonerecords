@@ -13,8 +13,9 @@
 //   displayTitle limpio (sin etiquetas, mayúsculas, separadores ni artista, 1–60
 //   caracteres, ES ≠ EN si es objeto); <title> final (videoMetaTitle) ≤ TITLE_MAX en
 //   ES y EN; casos exactos de videoDisplayTitle y videoMetaTitle.
-//   16c: releaseVideo (video de la ficha de lanzamiento) con casos reales y sintéticos
-//   (videoclip con fecha futura, visualizer destacado contra videoclip viejo) y
+//   16c: releaseVideo (video de la ficha de lanzamiento) con casos reales (el videoclip de Un
+//   Rezo, un segundo antes y a las 00:00 de su día en Santiago) y sintéticos (visualizer
+//   destacado contra videoclip viejo) y
 //   ninguna ficha de lib/releases.ts con el campo manual `video`.
 // Avisos (WARN, no fallan): fecha futura; releaseSlug de otro artista; primeros
 //   60 caracteres de description.es repetidos entre videos; frases autorreferenciales
@@ -169,6 +170,8 @@ const displayCases = [
   [videoMetaTitle(vid("con-fusion-cuantas-veces"), "es"), { title: "Cuántas veces (feat. NuVee) — Con.fusión", absolute: false }, "videoMetaTitle(cuantas-veces, es)"],
   [videoMetaTitle(vid("klaus-b-quisiera-entender"), "es"), { title: "Quisiera Entender (feat. Fran Ri & Newen Afrobeat) — Klaus B", absolute: true }, "videoMetaTitle(quisiera-entender, es): sin plantilla"],
   [videoMetaTitle(vid("con-fusion-sesiones-bugambilia"), "es"), { title: "Sesiones Bugambilia (feat. Simon Squalo & DJ Eseté)", absolute: true }, "videoMetaTitle(sesiones-bugambilia, es): sin artista ni plantilla"],
+  [videoDisplayTitle(vid("klaus-b-un-rezo"), "en"), "Un Rezo", "videoDisplayTitle(un-rezo, en)"],
+  [videoMetaTitle(vid("klaus-b-un-rezo"), "es"), { title: "Klaus B - Un Rezo [Videoclip Oficial]", absolute: false }, "videoMetaTitle(un-rezo, es): el oficial cabe"],
 ];
 for (const [got, want, label] of displayCases) report(label, eq(got, want), eq(got, want) ? "" : `${JSON.stringify(got)} ≠ ${JSON.stringify(want)}`);
 
@@ -183,18 +186,15 @@ const releaseCases = [
   // Reloj fijo: con Date.now(), el caso fallaría en cuanto se publique un video de La Fuerza.
   [rv("newen-afrobeat-la-fuerza", Date.parse("2026-10-29T12:00:00-03:00")), undefined, "releaseVideo(la-fuerza): sin video antes del estreno"],
 ];
-// Sintéticos: el videoclip de Un Rezo cargado con su fecha (05-11) aparece solo a las 00:00 de
-// Santiago (03:00 UTC en noviembre); un visualizer destacado y más nuevo no le gana a un videoclip.
+// Videoclip real de Un Rezo (p20): subido el 09-11, aparece en la ficha solo desde las 00:00 de ese
+// día en Santiago (03:00 UTC en noviembre). Con los datos reales, no con un sintético.
+releaseCases.push(
+  [rv("klaus-b-un-rezo", Date.parse("2026-11-09T02:59:59Z")), undefined, "releaseVideo(un-rezo) a las 23:59:59 del 08-11 (Santiago): nada"],
+  [rv("klaus-b-un-rezo", Date.parse("2026-11-09T03:00:00Z"))?.youtubeId, "Uxm5TbDcvME", "releaseVideo(un-rezo) a las 00:00 del 09-11 (Santiago): el videoclip oficial"],
+);
+// Sintéticos: un visualizer destacado y más nuevo no le gana a un videoclip.
 const base = videos[0];
 const synth = (over) => ({ ...base, credits: undefined, featured: undefined, thumb: undefined, recordedYear: undefined, ...over });
-const unRezo = synth({ slug: "test-un-rezo-videoclip", youtubeId: "AAAAAAAAAAA", kind: "videoclip", date: "2026-11-05", releaseSlug: "klaus-b-un-rezo" });
-// Sin el videoclip real (cuando se cargue el 05-11, su slug klaus-b-… ganaría al sintético por
-// orden alfabético): el sintético prueba la regla, no los datos. Al cargarlo, sumar un caso con su slug.
-const withRezo = [...videos.filter((v) => v.releaseSlug !== "klaus-b-un-rezo"), unRezo];
-releaseCases.push(
-  [rv("klaus-b-un-rezo", Date.parse("2026-11-05T02:59:59Z"), withRezo), undefined, "releaseVideo(un-rezo) a las 23:59:59 del 04-11 (Santiago): nada"],
-  [rv("klaus-b-un-rezo", Date.parse("2026-11-05T03:00:00Z"), withRezo)?.youtubeId, "AAAAAAAAAAA", "releaseVideo(un-rezo) a las 00:00 del 05-11 (Santiago): el videoclip nuevo"],
-);
 const oldClip = synth({ slug: "test-videoclip-viejo", youtubeId: "BBBBBBBBBBB", kind: "videoclip", date: "2019-01-01", releaseSlug: "test-ficha" });
 const newViz = synth({ slug: "test-visualizer-nuevo", youtubeId: "CCCCCCCCCCC", kind: "visualizer", date: "2025-01-01", releaseSlug: "test-ficha", featured: true });
 releaseCases.push([rv("test-ficha", Date.now(), [newViz, oldClip])?.slug, "test-videoclip-viejo", "releaseVideo: videoclip viejo gana a visualizer destacado y nuevo"]);

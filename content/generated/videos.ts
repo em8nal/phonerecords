@@ -15,6 +15,7 @@ import v_klaus_b_destellos_de_ti from "../videos/klaus-b-destellos-de-ti.json" w
 import v_klaus_b_el_secreto_visualizer from "../videos/klaus-b-el-secreto-visualizer.json" with { type: "json" };
 import v_klaus_b_quisiera_entender from "../videos/klaus-b-quisiera-entender.json" with { type: "json" };
 import v_klaus_b_those_days_far_away_lyric_visualizer from "../videos/klaus-b-those-days-far-away-lyric-visualizer.json" with { type: "json" };
+import v_klaus_b_un_rezo from "../videos/klaus-b-un-rezo.json" with { type: "json" };
 import v_newen_afrobeat_cantaros from "../videos/newen-afrobeat-cantaros.json" with { type: "json" };
 import v_newen_afrobeat_chaltumay from "../videos/newen-afrobeat-chaltumay.json" with { type: "json" };
 import v_newen_afrobeat_grietas_lyric_video from "../videos/newen-afrobeat-grietas-lyric-video.json" with { type: "json" };
@@ -46,6 +47,7 @@ export const videoEntries: unknown[] = [
   v_klaus_b_el_secreto_visualizer,
   v_klaus_b_quisiera_entender,
   v_klaus_b_those_days_far_away_lyric_visualizer,
+  v_klaus_b_un_rezo,
   v_newen_afrobeat_cantaros,
   v_newen_afrobeat_chaltumay,
   v_newen_afrobeat_grietas_lyric_video,
