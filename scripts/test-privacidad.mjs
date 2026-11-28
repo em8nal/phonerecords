@@ -221,6 +221,9 @@ if (copy) {
   const lastUpdated = /const LAST_UPDATED = "([^"]*)"/.exec(page)?.[1];
   const problem = lastUpdatedProblem(lastUpdated, Date.now());
   report(`P4 LAST_UPDATED válido y no futuro (${lastUpdated})`, problem === null, problem ?? "");
+  // P6 (integración p20): el lastmod de /privacidad en el sitemap es la misma fecha de actualización.
+  const smLastmod = /"\/privacidad":\s*"(\d{4}-\d{2}-\d{2})"/.exec(src("app/sitemap.ts"))?.[1];
+  report(`P6 sitemap: lastmod de /privacidad = LAST_UPDATED (${smLastmod} · ${lastUpdated})`, smLastmod === lastUpdated);
 
   const calls = dateFormatterCalls(page);
   const noUtc = calls.filter((c) => !UTC_RE.test(c));

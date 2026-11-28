@@ -421,14 +421,15 @@ for (const lang of LANGS) {
         `${me?.location?.address?.addressLocality} · ${me?.previousStartDate}`,
       );
     }
-    // Propiedades que Google recomienda para eventos: organizer con el `@id` del sello, description
+    // Propiedades que Google recomienda para eventos: description
     // con sala y ciudad (y el año original si se reprogramó) e image con archivos que existen en public/.
     const badExtra = up.filter((ev, i) => {
       const me = music[i] ?? {};
       const desc = typeof me.description === "string" ? me.description : "";
       const imgs = Array.isArray(me.image) ? me.image : [];
       return (
-        me.organizer?.["@id"] !== ORG_ID ||
+        // Sin organizer: el sello no organiza las fechas de la gira y ninguna fuente nombra al organizador.
+        "organizer" in me ||
         !desc.includes(ev.venue) ||
         !desc.includes(cityName(ev, isEs)) ||
         (ev.previousDate && !desc.includes(ev.previousDate.slice(0, 4))) ||
@@ -437,7 +438,7 @@ for (const lang of LANGS) {
       );
     });
     report(
-      `[${lang}] /eventos: MusicEvent con organizer @id ORG_ID, description (sala, ciudad, fecha original) e image del sitio`,
+      `[${lang}] /eventos: MusicEvent sin organizer, con description (sala, ciudad, fecha original) e image del sitio`,
       badExtra.length === 0,
       badExtra.length ? list(badExtra.map((ev) => ev.slug)) : `${music[0]?.description} · ${(music[0]?.image ?? []).length} imágenes`,
     );

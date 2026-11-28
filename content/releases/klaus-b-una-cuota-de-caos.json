@@ -26,10 +26,7 @@
     {
       "n": 2,
       "title": "El Paso del Tiempo",
-      "duration": "6:09",
-      "guests": [
-        "Alejandro Orellana"
-      ]
+      "duration": "6:09"
     },
     {
       "n": 3,
@@ -39,26 +36,17 @@
     {
       "n": 4,
       "title": "Intuición",
-      "duration": "1:16",
-      "guests": [
-        "Valentina Marinkovic"
-      ]
+      "duration": "1:16"
     },
     {
       "n": 5,
       "title": "Mañana Tal Vez",
-      "duration": "5:51",
-      "guests": [
-        "Sergio Quijada"
-      ]
+      "duration": "5:51"
     },
     {
       "n": 6,
       "title": "Fuego",
-      "duration": "2:04",
-      "guests": [
-        "Valentina Marinkovic"
-      ]
+      "duration": "2:04"
     },
     {
       "n": 7,
@@ -73,10 +61,7 @@
     {
       "n": 9,
       "title": "Ecos",
-      "duration": "1:10",
-      "guests": [
-        "Valentina Marinkovic"
-      ]
+      "duration": "1:10"
     },
     {
       "n": 10,
@@ -91,11 +76,7 @@
     {
       "n": 12,
       "title": "Sereno",
-      "duration": "4:00",
-      "guests": [
-        "Alejandro Orellana",
-        "Enrique Camhi"
-      ]
+      "duration": "4:00"
     }
   ],
   "credits": [

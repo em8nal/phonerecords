@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { getUpcomingEvents, type Event } from "../../../lib/events";
 import { pageMetadata } from "../../../lib/seo";
 import { getArtistHero, getArtistPortrait } from "../../../lib/artist-media";
-import { LABEL_NAME, ORG_ID, SITE, absUrl, artistId, toLang } from "../../../lib/schema";
+import { LABEL_NAME, SITE, absUrl, artistId, toLang } from "../../../lib/schema";
 
 type Locale = "es" | "en";
 
@@ -200,8 +200,8 @@ function eventImages(ev: Event): string[] {
  * JSON-LD de /eventos: un MusicEvent por fecha próxima y la BreadcrumbList. Las fechas del archivo
  * no llevan MusicEvent (ya pasaron). Una fecha reprogramada (previousDate) va como
  * EventRescheduled con previousStartDate; el resto, EventScheduled. El intérprete usa el `@id`
- * único del artista (artistId), el mismo de la ficha, y el organizador el `@id` del sello
- * (ORG_ID). Sin `endDate` ni hora en `startDate`: Event no trae la hora (mejora pendiente).
+ * único del artista (artistId), el mismo de la ficha. Sin `organizer`: ninguna fuente dice quién
+ * organiza cada fecha (en Londres vende la sala) y Google solo lo recomienda. Sin `endDate` ni hora en `startDate`: Event no trae la hora (mejora pendiente).
  */
 export function eventsJsonLd(events: Event[], lang: string) {
   const locale = toLang(lang);
@@ -234,12 +234,6 @@ export function eventsJsonLd(events: Event[], lang: string) {
             "@id": artistId(ev.artistSlug),
             name: ev.artistName,
             url: `${SITE}/${locale}/artistas/${ev.artistSlug}`,
-          },
-          organizer: {
-            "@type": "Organization",
-            "@id": ORG_ID,
-            name: LABEL_NAME,
-            url: SITE,
           },
           ...(ev.ticketsUrl
             ? {

@@ -140,7 +140,8 @@ export default async function PressKitPage({
     };
   });
 
-  const totalReleases = rosterRows.reduce((s, r) => s + r.releaseCount, 0);
+  // Lanzamientos únicos del roster: una colaboración entre dos artistas cuenta una sola vez.
+  const totalReleases = new Set(orderedArtists.flatMap((a) => getArtistEntries(a.slug).map((e) => e.key))).size;
 
   // La página trata sobre el sello (`about`), es parte del sitio (`isPartOf`, un CreativeWork)
   // y es un FAQPage: `mainEntity` lleva las preguntas frecuentes visibles (lib/faq.ts).

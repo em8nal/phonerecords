@@ -145,7 +145,7 @@ Gratuidad: la rectificación, la supresión y la oposición son siempre gratuita
         title: "10 · Seguridad",
         body: `El sitio se sirve solo por HTTPS, con TLS 1.3 en los navegadores actuales y HSTS. No almacenamos información sensible (tarjetas de crédito, credenciales) en este sitio.
 
-Tu dirección IP nunca se guarda: del newsletter solo conservamos el hash con sal diaria descrito en la sección 2. Los registros de errores del servidor no llevan tus mensajes ni tu correo completo, y tu navegador nunca recibe detalles internos de un error.`,
+No guardamos tu dirección IP: del newsletter solo conservamos el hash con sal diaria descrito en la sección 2. Vercel, que aloja el sitio, registra la dirección IP de cada petición en sus registros técnicos, que conserva por poco tiempo según su política. Los registros de errores del servidor no llevan tus mensajes ni tu correo completo, y tu navegador nunca recibe detalles internos de un error.`,
       },
       {
         title: "11 · Decisiones automatizadas y menores de edad",
@@ -267,7 +267,7 @@ No charge: rectification, erasure and objection are always free; access is free 
         title: "10 · Security",
         body: `The site is served only over HTTPS, with TLS 1.3 on current browsers and HSTS. We do not store sensitive information (credit cards, credentials) on this site.
 
-Your IP address is never stored: for the newsletter we only keep the daily-salted hash described in section 2. Server error logs do not include your messages or your full email address, and your browser never receives internal error details.`,
+We do not store your IP address: for the newsletter we only keep the daily-salted hash described in section 2. Vercel, which hosts the site, records the IP address of each request in its technical logs, which it keeps for a short time under its own policy. Server error logs do not include your messages or your full email address, and your browser never receives internal error details.`,
       },
       {
         title: "11 · Automated decisions and minors",

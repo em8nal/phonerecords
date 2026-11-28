@@ -496,6 +496,9 @@ export default async function ArtistPage({
                         ) : (
                           titleNode
                         )}
+                        {r.artistSlug !== slug && (
+                          <div className="text-sm text-muted-foreground mt-1">{r.artistName}</div>
+                        )}
                         {r.format && r.format !== "—" && (
                           <div className="text-sm text-muted-foreground mt-1">{r.format}</div>
                         )}

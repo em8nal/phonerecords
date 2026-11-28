@@ -44,7 +44,8 @@ const STATIC_LASTMOD: Record<StaticPath, string | undefined> = {
   // p19 carril R: fecha del commit que crea el índice. La página es estática (cambia solo con un
   // deploy), así que no toma fechas de "Aparece en": una colaboración futura ya está listada desde
   // el deploy y su fecha no es un cambio de la página. Al sumar una, actualizar esta fecha.
-  "/artistas": "2026-10-29",
+  // p20 (28-11): el álbum de Klaus B entra en "Aparece en" de ecamhi.
+  "/artistas": "2026-11-28",
   "/manifiesto": "2026-10-26",
   "/sello": "2026-10-29",
   "/servicios": "2026-10-26", // pendiente 18: fecha del commit que crea la página
@@ -52,8 +53,8 @@ const STATIC_LASTMOD: Record<StaticPath, string | undefined> = {
   "/videos": "2026-10-26",
   "/eventos": undefined,
   "/contacto": "2026-10-26",
-  "/privacidad": "2026-10-26",
-  "/press-kit": "2026-10-29",
+  "/privacidad": "2026-11-28", // p20: privacidad v2 (Ley 21.719), igual a LAST_UPDATED
+  "/press-kit": "2026-11-28",
 };
 
 type Entry = MetadataRoute.Sitemap[number];
