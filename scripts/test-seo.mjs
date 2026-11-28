@@ -566,13 +566,13 @@ for (const lang of LANGS) {
       data.includes('newTab: " (se abre en pestaña nueva)"') &&
       data.includes('newTab: " (opens in new tab)"'),
   );
-  const intl = (l) =>
-    new Intl.DateTimeFormat(l === "es" ? "es-CL" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
-      new Date("2026-09-09"),
-    );
+  // "Mismo formato que el archivo" se comprueba en la página: las dos fechas pasan por shortDate.
+  // El valor se compara contra la forma esperada (día sin cero, mes abreviado, año, sin coma y sin
+  // correrse al día anterior por la zona horaria), no contra un Intl armado con las mismas opciones.
+  const shortOk = (l) => /^9 \p{L}+\.? 2026$/u.test(shortDate("2026-09-09", l));
   report(
-    "shortDate de la fecha original = formato corto del archivo (es-CL / en-GB, UTC)",
-    LANGS.every((l) => shortDate("2026-09-09", l) === intl(l)),
+    "fecha original y filas del archivo con el mismo shortDate; \"9 <mes> 2026\" en es y en (UTC)",
+    page.includes("shortDate(ev.previousDate, locale)") && page.includes("shortDate(ev.date, locale)") && LANGS.every(shortOk),
     LANGS.map((l) => shortDate("2026-09-09", l)).join(" | "),
   );
   const codeOnly = data.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
