@@ -322,6 +322,9 @@ const NEUTRAL_DATA = [
   '"Destellos de ti" is a single by Klaus B, released on Thursday, October 22, 2026.',
   'el single con el que Klaus B abre el ciclo de "Una Cuota De Caos" (20 de noviembre de 2026), su álbum con PHŌNÉ Records.',
   'the single with which Klaus B opens the cycle of "Una Cuota De Caos" (November 20, 2026), his album with PHŌNÉ Records.',
+  // p20: ficha del álbum (20-11), publicada después del estreno.
+  '"Una Cuota De Caos" es un álbum de Klaus B publicado el viernes 20 de noviembre de 2026 por PHŌNÉ Records.',
+  '"Una Cuota De Caos" is an album by Klaus B, released on Friday, November 20, 2026 by PHŌNÉ Records.',
   "Todas las plataformas",
   "Qobuz (hi-res)",
 ];
