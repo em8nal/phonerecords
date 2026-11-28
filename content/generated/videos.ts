@@ -22,6 +22,7 @@ import v_newen_afrobeat_grietas_lyric_video from "../videos/newen-afrobeat-griet
 import v_newen_afrobeat_live_in_liverpool from "../videos/newen-afrobeat-live-in-liverpool.json" with { type: "json" };
 import v_newen_afrobeat_no_les_creere from "../videos/newen-afrobeat-no-les-creere.json" with { type: "json" };
 import v_newen_afrobeat_open_your_eyes from "../videos/newen-afrobeat-open-your-eyes.json" with { type: "json" };
+import v_newen_afrobeat_sesion_circuito_nacional from "../videos/newen-afrobeat-sesion-circuito-nacional.json" with { type: "json" };
 import v_newen_afrobeat_somos_el_presente from "../videos/newen-afrobeat-somos-el-presente.json" with { type: "json" };
 import v_newen_afrobeat_upside_down_tony_allen_paris_2015 from "../videos/newen-afrobeat-upside-down-tony-allen-paris-2015.json" with { type: "json" };
 import v_newen_afrobeat_voraz_kaliningrad_city_jazz from "../videos/newen-afrobeat-voraz-kaliningrad-city-jazz.json" with { type: "json" };
@@ -54,6 +55,7 @@ export const videoEntries: unknown[] = [
   v_newen_afrobeat_live_in_liverpool,
   v_newen_afrobeat_no_les_creere,
   v_newen_afrobeat_open_your_eyes,
+  v_newen_afrobeat_sesion_circuito_nacional,
   v_newen_afrobeat_somos_el_presente,
   v_newen_afrobeat_upside_down_tony_allen_paris_2015,
   v_newen_afrobeat_voraz_kaliningrad_city_jazz,
