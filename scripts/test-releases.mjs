@@ -328,6 +328,11 @@ const NEUTRAL_DATA = [
   // p20: ficha del álbum (20-11), publicada después del estreno.
   '"Una Cuota De Caos" es un álbum de Klaus B publicado el viernes 20 de noviembre de 2026 por PHŌNÉ Records.',
   '"Una Cuota De Caos" is an album by Klaus B, released on Friday, November 20, 2026 by PHŌNÉ Records.',
+  // p20: el ciclo de Destellos de ti en pasado y el último párrafo de la bio de Klaus B.
+  '"Destellos de ti" abrió el camino el 22 de octubre; dos semanas después, el jueves 5 de noviembre de 2026, llegó el segundo single, "Un Rezo"; y quince días más tarde, el viernes 20 de noviembre de 2026, se publicó el álbum completo, "Una Cuota De Caos".',
+  '"Destellos de ti" opened the way on October 22; two weeks later, on Thursday, November 5, 2026, came the second single, "Un Rezo"; and fifteen days after that, on Friday, November 20, 2026, the full album, "Una Cuota De Caos", was released.',
+  'Con PHŌNÉ Records publicó en 2026 el álbum "Una Cuota De Caos" (20 de noviembre), precedido por los singles "Destellos de ti" (22 de octubre) y "Un Rezo" (5 de noviembre).',
+  'With PHŌNÉ Records he released the album "Una Cuota De Caos" in 2026 (November 20), preceded by the singles "Destellos de ti" (October 22) and "Un Rezo" (November 5).',
   "Todas las plataformas",
   "Qobuz (hi-res)",
 ];
