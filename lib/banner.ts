@@ -169,7 +169,7 @@ export const BANNER_ENTRIES: BannerEntry[] = [
     priority: 2,
     artist: "Newen Afrobeat",
     title: { es: "La Fuerza", en: "La Fuerza" },
-    eyebrow: { es: "Nuevo single · 30 de octubre", en: "New single · October 30" },
+    eyebrow: { es: "Single · 30 de octubre", en: "Single · October 30" },
     releaseDate: "2026-10-30",
     startsAt: "2026-11-05T00:00:00-03:00",
     endsAt: "2027-01-01T00:00:00-03:00",

@@ -179,7 +179,9 @@ for (const b of BANNER_ENTRIES) {
         entryProblems.push(`${id}: el video ${vm[1]} no es de la ficha ${m[1]}`);
       }
       // El smart link manda salvo que el CTA lleve a un video (YouTube o la ficha del video en el sitio).
-      const toVideo = /youtube\.com|youtu\.be/.test(b.cta.href) || b.cta.href.startsWith("/videos/");
+      // La ficha del video en el sitio solo vale para el slide "<ficha>-videoclip".
+      const toVideo =
+        /youtube\.com|youtu\.be/.test(b.cta.href) || (b.cta.href.startsWith("/videos/") && b.slug === `${m[1]}-videoclip`);
       if (r.smartLink && !toVideo && b.cta.href !== r.smartLink) {
         entryProblems.push(`${id}: cta.href ${b.cta.href} ≠ smartLink ${r.smartLink}`);
       }

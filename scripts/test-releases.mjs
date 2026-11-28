@@ -319,7 +319,7 @@ const NEUTRAL_DATA = [
   'Fue el segundo adelanto del álbum "Una Cuota De Caos", publicado el viernes 20 de noviembre de 2026, en el que ocupa el séptimo lugar.',
   "Su videoclip oficial se publicó el 9 de noviembre de 2026 en el canal de Klaus B, con dirección, montaje y cámara de Matías Burgos y la bailarina Catalina Herrera.",
   '"Un Rezo" is a single by Klaus B, released on Thursday, November 5, 2026, two weeks after "Destellos de ti".',
-  'It was the second preview of the album "Una Cuota De Caos", released on Friday, November 20, 2026, where it is the seventh track.',
+  'It was the second single from the album "Una Cuota De Caos", released on Friday, November 20, 2026, where it is the seventh track.',
   "Its official music video was published on November 9, 2026 on Klaus B's channel, directed, edited and shot by Matías Burgos, with dancer Catalina Herrera.",
   '"Destellos de ti" es un single de Klaus B publicado el jueves 22 de octubre de 2026.',
   '"Destellos de ti" is a single by Klaus B, released on Thursday, October 22, 2026.',
@@ -332,7 +332,7 @@ const NEUTRAL_DATA = [
   '"Destellos de ti" abrió el camino el 22 de octubre; dos semanas después, el jueves 5 de noviembre de 2026, llegó el segundo single, "Un Rezo"; y quince días más tarde, el viernes 20 de noviembre de 2026, se publicó el álbum completo, "Una Cuota De Caos".',
   '"Destellos de ti" opened the way on October 22; two weeks later, on Thursday, November 5, 2026, came the second single, "Un Rezo"; and fifteen days after that, on Friday, November 20, 2026, the full album, "Una Cuota De Caos", was released.',
   'Con PHŌNÉ Records publicó en 2026 el álbum "Una Cuota De Caos" (20 de noviembre), precedido por los singles "Destellos de ti" (22 de octubre) y "Un Rezo" (5 de noviembre).',
-  'With PHŌNÉ Records he released the album "Una Cuota De Caos" in 2026 (November 20), preceded by the singles "Destellos de ti" (October 22) and "Un Rezo" (November 5).',
+  'In 2026 he released the album "Una Cuota De Caos" on PHŌNÉ Records (November 20), preceded by the singles "Destellos de ti" (October 22) and "Un Rezo" (November 5).',
   "Todas las plataformas",
   "Qobuz (hi-res)",
 ];

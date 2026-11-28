@@ -15,6 +15,7 @@
     "test:journal": "node --import ./scripts/ts-resolve-hook.mjs scripts/test-journal.mjs",
     "test:i18n": "node --import ./scripts/ts-resolve-hook.mjs scripts/test-i18n.mjs",
     "test:content": "node --import ./scripts/ts-resolve-hook.mjs scripts/test-content.mjs",
+    "test:privacidad": "node --import ./scripts/ts-resolve-hook.mjs scripts/test-privacidad.mjs",
     "content:index": "node scripts/content-index.mjs",
     "build": "node scripts/content-index.mjs && node --import ./scripts/ts-resolve-hook.mjs scripts/test-content.mjs && next build",
     "dev": "next dev",
