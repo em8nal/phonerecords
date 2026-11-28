@@ -10,11 +10,12 @@ import { LABEL_EMAIL } from "@/lib/schema";
 
 type LangParams = { lang: string };
 
-// Versión 2 (lote 4, carril Q): reescrita para lo que la Ley 21.719 exige informar desde el
-// 01-12-2026. El integrador ajusta LAST_UPDATED al día en que se publica y resuelve el TODO de la
-// §7 antes de publicar. Revisión legal recomendada antes del 01-12 (ver carrilQ-report.md:
-// representante legal, nivel adecuado de las transferencias, menores).
-const LAST_UPDATED = "2026-10-29";
+// Versión 2: lo que la Ley 21.719 exige informar desde el 01-12-2026 (redactada en el lote 4,
+// carril Q; publicable desde el p20, carril W). Confirmado el 28-11-2026: GA4 conserva los datos
+// 14 meses y es la única analítica que pide consentimiento. LAST_UPDATED es el día en que se
+// publica esta versión (AAAA-MM-DD, medianoche UTC); `test-privacidad.mjs` exige que no esté en el
+// futuro. Lo que queda para la revisión legal está en carrilQ-report.md y carrilW-report.md.
+const LAST_UPDATED = "2026-11-28";
 const POLICY_VERSION = "2";
 
 export async function generateMetadata(
@@ -63,7 +64,7 @@ Origen de los datos: los entregas tú o los genera tu navegador al visitar el si
 — Responder mensajes generales, de prensa o sobre el sello: nuestro interés legítimo en contestar lo que nos escribes.
 — Enviarte el newsletter con novedades de PHŌNÉ Records (lanzamientos, conciertos y journal) y guardar el respaldo de tu suscripción: tu consentimiento.
 — Conservar tu correo marcado como "dado de baja" después de que retires tu consentimiento al newsletter: nuestro interés legítimo en respetar tu baja y no volver a escribirte.
-— Analítica completa con cookies (Google Analytics 4) y Ahrefs Analytics: tu consentimiento.
+— Analítica completa con cookies (Google Analytics 4): tu consentimiento.
 — Analítica sin cookies (Vercel Web Analytics y Speed Insights), Google en modo de consentimiento denegado y las cookies técnicas "phone_lang" y "phone_consent": nuestro interés legítimo en medir el uso agregado y la velocidad del sitio, y en recordar tu idioma y tu decisión sobre cookies.
 
 No vendemos ni alquilamos tus datos, no los usamos para publicidad ni los compartimos con terceros para marketing.`,
@@ -78,13 +79,9 @@ Siempre, sin necesidad de consentimiento:
 — Vercel Web Analytics, que cuenta visitas sin almacenar la dirección IP, sin huella digital, sin cookies de seguimiento. No usa cookies.
 — Vercel Speed Insights, que mide rendimiento de carga (LCP, INP, CLS) sin cookies.
 
-Sin tu consentimiento (si rechazas o aún no decides):
-— Google Tag Manager y Google Analytics 4 se cargan igualmente, pero en modo de consentimiento (Consent Mode de Google) con el almacenamiento de analítica denegado: no guardan cookies ni identificadores de analítica y solo reciben datos técnicos, sin cookies ni identificadores persistentes; Google puede recibir datos técnicos como la página visitada.
-— Ahrefs Analytics no se carga.
+Sin tu consentimiento (si rechazas o aún no decides), Google Tag Manager y Google Analytics 4 se cargan igualmente, pero en modo de consentimiento (Consent Mode de Google) con el almacenamiento de analítica denegado: no guardan cookies ni identificadores de analítica y solo reciben datos técnicos, sin cookies ni identificadores persistentes; Google puede recibir datos técnicos como la página visitada.
 
-Solo con tu consentimiento (si aceptas en el banner de cookies):
-— Google Analytics 4, cargado mediante Google Tag Manager, activa cookies e identificadores de analítica (por ejemplo "_ga" y "_ga_*") para medir cómo se usa el sitio (páginas vistas, origen del tráfico, tipo de dispositivo).
-— Se carga Ahrefs Analytics (analytics.ahrefs.com), que mide visitas y fuentes de tráfico.
+Solo con tu consentimiento (si aceptas en el banner de cookies), Google Analytics 4, cargado mediante Google Tag Manager, activa cookies e identificadores de analítica (por ejemplo "_ga" y "_ga_*") para medir cómo se usa el sitio (páginas vistas, origen del tráfico, tipo de dispositivo).
 
 Cómo cambiar tu decisión: puedes borrar las cookies de este sitio en tu navegador o usar el botón al final de esta sección, que elimina "phone_consent" y vuelve a mostrar el banner. Retirar el consentimiento no afecta lo que tratamos antes con tu consentimiento.`,
         consentButton: "Cambiar mi decisión de cookies",
@@ -96,7 +93,6 @@ Cómo cambiar tu decisión: puedes borrar las cookies de este sitio en tu navega
 — Neon (a través de Vercel): la base de datos Postgres donde se guardan las suscripciones al newsletter.
 — Zoho: el correo por el que recibimos los mensajes del formulario de contacto y el respaldo de las suscripciones.
 — Google: Google Tag Manager y Google Analytics 4 (con cookies solo si aceptas), y YouTube cuando cargas un video. Política: policies.google.com/privacy.
-— Ahrefs: Ahrefs Analytics, solo si aceptas. Política: ahrefs.com/privacy.
 — Spotify: los reproductores de las fichas de artista y de lanzamiento cargan contenido directamente desde Spotify cuando interactúas con ellos, y Spotify puede establecer sus propias cookies. Política: spotify.com/legal/privacy-policy.
 
 Los videos de YouTube se insertan con el dominio de privacidad mejorada (youtube-nocookie.com) y el reproductor se carga solo cuando pulsas reproducir. Desde ese momento YouTube/Google recibe datos técnicos y, si reproduces el video, puede guardar cookies o almacenamiento local.
@@ -113,19 +109,14 @@ La Agencia de Protección de Datos Personales aún no publica su listado de paí
       },
       {
         title: "7 · Cuánto tiempo los guardamos",
-        // TODO(integrador) · BLOQUEA LA PUBLICACIÓN, no solo la integración (art. 14 ter i: plazos
-        // concretos). Plazos tomados de la documentación de Google y Vercel (ver carrilQ-report.md):
-        //   1. GA4 (Administrar → Recopilación y conservación de datos): "hasta 14 meses" es el tope de
-        //      una propiedad estándar; si está en 2 meses, escribir "2 meses" en ES y EN.
-        //   2. Etiqueta de Google (configuración del flujo de datos): si se cambió la duración de las
-        //      cookies, corregir "hasta 2 años".
-        //   3. Ahrefs: no publica un plazo. Confirmarlo en la cuenta o el DPA de Ahrefs y escribirlo,
-        //      o dejar de cargar Ahrefs, antes de publicar.
+        // Art. 14 ter i (plazos concretos), según la documentación de Google y Vercel (carrilQ-report.md).
+        // GA4: la propiedad conserva 14 meses (confirmado el 28-11-2026). Cookies de Google: la
+        // duración predeterminada, 2 años; no consta que se haya cambiado en la etiqueta. Si cambia
+        // alguno de los dos, se corrige aquí y en EN.
         body: `— Cookies técnicas ("phone_lang", "phone_consent"): 1 año desde que se establecen, salvo que borres las cookies de tu navegador.
 — Cookies de analítica de Google ("_ga" y "_ga_*", solo con consentimiento): hasta 2 años desde tu última visita, la duración predeterminada de Google; algunos navegadores la acortan, y puedes eliminarlas en cualquier momento borrando las cookies del sitio.
 — Datos de Google Analytics 4 asociados a esas cookies: hasta 14 meses; después, Google los elimina. Los informes con totales agregados no tienen ese límite.
 — Vercel Web Analytics: el identificador de cada visita (un hash de la petición, sin cookies ni IP) se descarta a las 24 horas; lo que queda son estadísticas agregadas que no te identifican. Vercel Speed Insights no asocia sus mediciones a ningún visitante ni dirección IP.
-— Datos de Ahrefs Analytics (solo con consentimiento): según la política de Ahrefs; nosotros los usamos solo en conjunto.
 — Mensajes del formulario de contacto: mientras tenga sentido para mantener la conversación; máximo 5 años.
 — Newsletter: mientras estés suscrito. Si te das de baja, conservamos tu correo marcado como "dado de baja" para no volver a escribirte, hasta que pidas su eliminación.`,
       },
@@ -198,7 +189,7 @@ Source of the data: you provide it or your browser generates it when you visit t
 — Answering general, press or label messages: our legitimate interest in replying to what you write to us.
 — Sending you the newsletter with PHŌNÉ Records news (releases, concerts and journal) and keeping the backup of your subscription: your consent.
 — Keeping your email flagged as "unsubscribed" after you withdraw your newsletter consent: our legitimate interest in respecting your unsubscribe and not writing to you again.
-— Full analytics with cookies (Google Analytics 4) and Ahrefs Analytics: your consent.
+— Full analytics with cookies (Google Analytics 4): your consent.
 — Cookieless analytics (Vercel Web Analytics and Speed Insights), Google in denied consent mode and the technical cookies "phone_lang" and "phone_consent": our legitimate interest in measuring aggregate use and site speed, and in remembering your language and your cookie decision.
 
 We do not sell or rent your data, use it for advertising or share it with third parties for marketing.`,
@@ -213,13 +204,9 @@ Always, no consent needed:
 — Vercel Web Analytics, which counts visits without storing the IP address, without fingerprinting, without tracking cookies. It uses no cookies.
 — Vercel Speed Insights, which measures load performance (LCP, INP, CLS) without cookies.
 
-Without your consent (if you reject or haven't decided yet):
-— Google Tag Manager and Google Analytics 4 still load, but in consent mode (Google Consent Mode) with analytics storage denied: they do not store analytics cookies or identifiers and only receive technical data, without cookies or persistent identifiers; Google may receive technical data such as the page visited.
-— Ahrefs Analytics is not loaded.
+Without your consent (if you reject or haven't decided yet), Google Tag Manager and Google Analytics 4 still load, but in consent mode (Google Consent Mode) with analytics storage denied: they do not store analytics cookies or identifiers and only receive technical data, without cookies or persistent identifiers; Google may receive technical data such as the page visited.
 
-Only with your consent (if you accept in the cookie banner):
-— Google Analytics 4, loaded through Google Tag Manager, activates analytics cookies and identifiers (for example "_ga" and "_ga_*") to measure how the site is used (page views, traffic source, device type).
-— Ahrefs Analytics (analytics.ahrefs.com) is loaded, which measures visits and traffic sources.
+Only with your consent (if you accept in the cookie banner), Google Analytics 4, loaded through Google Tag Manager, activates analytics cookies and identifiers (for example "_ga" and "_ga_*") to measure how the site is used (page views, traffic source, device type).
 
 How to change your decision: you can clear this site's cookies in your browser or use the button at the end of this section, which removes "phone_consent" and shows the banner again. Withdrawing consent does not affect what we processed earlier with your consent.`,
         consentButton: "Change my cookie choice",
@@ -231,7 +218,6 @@ How to change your decision: you can clear this site's cookies in your browser o
 — Neon (through Vercel): the Postgres database where newsletter subscriptions are stored.
 — Zoho: the email service through which we receive contact form messages and the backup of subscriptions.
 — Google: Google Tag Manager and Google Analytics 4 (with cookies only if you accept), and YouTube when you load a video. Policy: policies.google.com/privacy.
-— Ahrefs: Ahrefs Analytics, only if you accept. Policy: ahrefs.com/privacy.
 — Spotify: the players on artist and release pages load content directly from Spotify when you interact with them, and Spotify may set its own cookies. Policy: spotify.com/legal/privacy-policy.
 
 YouTube videos are embedded using the privacy-enhanced domain (youtube-nocookie.com) and the player loads only when you press play. From then on YouTube/Google receives technical data and, if you play the video, may store cookies or local storage.
@@ -248,12 +234,11 @@ The Personal Data Protection Agency (Agencia de Protección de Datos Personales)
       },
       {
         title: "7 · How long we keep it",
-        // El mismo TODO(integrador) de la §7 en español: bloquea la publicación.
+        // Los mismos plazos que la §7 en español.
         body: `— Technical cookies ("phone_lang", "phone_consent"): 1 year from being set, unless you clear your browser cookies.
 — Google analytics cookies ("_ga" and "_ga_*", only with consent): up to 2 years from your last visit, Google's default duration; some browsers shorten it, and you can remove them at any time by clearing the site's cookies.
 — Google Analytics 4 data linked to those cookies: up to 14 months; after that, Google deletes it. Reports with aggregated totals are not subject to that limit.
 — Vercel Web Analytics: the identifier of each visit (a hash of the request, with no cookies or IP) is discarded after 24 hours; what remains is aggregated statistics that do not identify you. Vercel Speed Insights does not link its measurements to any visitor or IP address.
-— Ahrefs Analytics data (only with consent): according to Ahrefs' policy; we only use it in aggregate.
 — Contact form messages: while it makes sense to keep the conversation going; maximum 5 years.
 — Newsletter: while you remain subscribed. If you unsubscribe, we keep your email flagged as "unsubscribed" so we don't write to you again, until you ask for its deletion.`,
       },
