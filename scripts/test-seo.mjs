@@ -421,6 +421,26 @@ for (const lang of LANGS) {
         `${me?.location?.address?.addressLocality} · ${me?.previousStartDate}`,
       );
     }
+    // Propiedades que Google recomienda para eventos: organizer con el `@id` del sello, description
+    // con sala y ciudad (y el año original si se reprogramó) e image con archivos que existen en public/.
+    const badExtra = up.filter((ev, i) => {
+      const me = music[i] ?? {};
+      const desc = typeof me.description === "string" ? me.description : "";
+      const imgs = Array.isArray(me.image) ? me.image : [];
+      return (
+        me.organizer?.["@id"] !== ORG_ID ||
+        !desc.includes(ev.venue) ||
+        !desc.includes(cityName(ev, isEs)) ||
+        (ev.previousDate && !desc.includes(ev.previousDate.slice(0, 4))) ||
+        // Sin fotos del artista (artist-media) el MusicEvent va sin image: Google la recomienda, no la exige.
+        imgs.some((u) => !u.startsWith(`${SITE}/`) || !existsSync(path.join(ROOT, "public", u.slice(SITE.length))))
+      );
+    });
+    report(
+      `[${lang}] /eventos: MusicEvent con organizer @id ORG_ID, description (sala, ciudad, fecha original) e image del sitio`,
+      badExtra.length === 0,
+      badExtra.length ? list(badExtra.map((ev) => ev.slug)) : `${music[0]?.description} · ${(music[0]?.image ?? []).length} imágenes`,
+    );
     report(`[${lang}] /eventos: JSON-LD sin "<" literal tras toJsonLd`, !toJsonLd(doc).includes("<"));
     // Sintético: la misma fecha sin previousDate vuelve a EventScheduled, sin previousStartDate.
     const plain = { ...structuredClone(up[0]) };

@@ -5,7 +5,8 @@
 import type { Metadata } from "next";
 import { getUpcomingEvents, type Event } from "../../../lib/events";
 import { pageMetadata } from "../../../lib/seo";
-import { LABEL_NAME, SITE, artistId, toLang } from "../../../lib/schema";
+import { getArtistHero, getArtistPortrait } from "../../../lib/artist-media";
+import { LABEL_NAME, ORG_ID, SITE, absUrl, artistId, toLang } from "../../../lib/schema";
 
 type Locale = "es" | "en";
 
@@ -175,10 +176,32 @@ export function archiveGroups(past: Event[], isEs: boolean): ArchiveGroup[] {
 }
 
 /**
+ * Descripción de un MusicEvent, armada solo con los datos de la fecha (sin `notes`, que en el
+ * archivo traen precios y textos de venta): "Newen Afrobeat en vivo en The Jazz Cafe (Londres,
+ * Reino Unido)." y, si se reprogramó, la fecha original.
+ */
+export function eventDescription(ev: Event, isEs: boolean): string {
+  const locale: Locale = isEs ? "es" : "en";
+  const place = `${ev.venue} (${cityName(ev, isEs)}, ${countryName(ev, locale)})`;
+  const base = isEs ? `${ev.artistName} en vivo en ${place}.` : `${ev.artistName} live at ${place}.`;
+  if (!ev.previousDate) return base;
+  const before = fmt(ev.previousDate, locale, DESCRIPTION);
+  return isEs ? `${base} Fecha reprogramada; la original era el ${before}.` : `${base} Rescheduled from ${before}.`;
+}
+
+/** Imágenes del artista para el MusicEvent: hero 16:9 y retrato 1:1 (Google pide varias proporciones). */
+function eventImages(ev: Event): string[] {
+  return [getArtistHero(ev.artistSlug)?.desktop, getArtistPortrait(ev.artistSlug)]
+    .filter((src): src is string => Boolean(src))
+    .map(absUrl);
+}
+
+/**
  * JSON-LD de /eventos: un MusicEvent por fecha próxima y la BreadcrumbList. Las fechas del archivo
  * no llevan MusicEvent (ya pasaron). Una fecha reprogramada (previousDate) va como
  * EventRescheduled con previousStartDate; el resto, EventScheduled. El intérprete usa el `@id`
- * único del artista (artistId), el mismo de la ficha y de la organización.
+ * único del artista (artistId), el mismo de la ficha, y el organizador el `@id` del sello
+ * (ORG_ID). Sin `endDate` ni hora en `startDate`: Event no trae la hora (mejora pendiente).
  */
 export function eventsJsonLd(events: Event[], lang: string) {
   const locale = toLang(lang);
@@ -186,43 +209,49 @@ export function eventsJsonLd(events: Event[], lang: string) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      ...events.map((ev) => ({
-        "@type": "MusicEvent",
-        name: `${ev.artistName} · ${ev.venue}`,
-        startDate: ev.date,
-        ...(ev.previousDate ? { previousStartDate: ev.previousDate } : {}),
-        eventStatus: ev.previousDate ? "https://schema.org/EventRescheduled" : "https://schema.org/EventScheduled",
-        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-        location: {
-          "@type": "Place",
-          name: ev.venue,
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: cityName(ev, isEs),
-            addressCountry: ev.countryCode,
+      ...events.map((ev) => {
+        const image = eventImages(ev);
+        return {
+          "@type": "MusicEvent",
+          name: `${ev.artistName} · ${ev.venue}`,
+          description: eventDescription(ev, isEs),
+          ...(image.length > 0 ? { image } : {}),
+          startDate: ev.date,
+          ...(ev.previousDate ? { previousStartDate: ev.previousDate } : {}),
+          eventStatus: ev.previousDate ? "https://schema.org/EventRescheduled" : "https://schema.org/EventScheduled",
+          eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+          location: {
+            "@type": "Place",
+            name: ev.venue,
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: cityName(ev, isEs),
+              addressCountry: ev.countryCode,
+            },
           },
-        },
-        performer: {
-          "@type": "MusicGroup",
-          "@id": artistId(ev.artistSlug),
-          name: ev.artistName,
-          url: `${SITE}/${locale}/artistas/${ev.artistSlug}`,
-        },
-        organizer: {
-          "@type": "Organization",
-          name: LABEL_NAME,
-          url: SITE,
-        },
-        ...(ev.ticketsUrl
-          ? {
-              offers: {
-                "@type": "Offer",
-                url: ev.ticketsUrl,
-                availability: "https://schema.org/InStock",
-              },
-            }
-          : {}),
-      })),
+          performer: {
+            "@type": "MusicGroup",
+            "@id": artistId(ev.artistSlug),
+            name: ev.artistName,
+            url: `${SITE}/${locale}/artistas/${ev.artistSlug}`,
+          },
+          organizer: {
+            "@type": "Organization",
+            "@id": ORG_ID,
+            name: LABEL_NAME,
+            url: SITE,
+          },
+          ...(ev.ticketsUrl
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  url: ev.ticketsUrl,
+                  availability: "https://schema.org/InStock",
+                },
+              }
+            : {}),
+        };
+      }),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
