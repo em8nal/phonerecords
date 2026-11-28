@@ -1,0 +1,181 @@
+{
+  "slug": "klaus-b-una-cuota-de-caos",
+  "order": 85,
+  "title": "Una Cuota De Caos",
+  "artistSlug": "klaus-b",
+  "artistName": "Klaus B",
+  "featuredArtistSlugs": [
+    "ecamhi"
+  ],
+  "releaseDate": "2026-11-20",
+  "year": 2026,
+  "type": "album",
+  "format": "Álbum · 12 tracks",
+  "label": "PHŌNÉ Records",
+  "cover": "/releases/klaus-b-una-cuota-de-caos.jpg",
+  "description": {
+    "es": "\"Una Cuota De Caos\" es un álbum de Klaus B publicado el viernes 20 de noviembre de 2026 por PHŌNÉ Records. Reúne doce temas compuestos y producidos por él, que además toca saxo alto y flauta, y es su primer álbum con el sello, con distribución de ONErpm.\n\nEl disco se mueve dentro del nu jazz y toma elementos del neo-soul, el hip-hop y los broken beats: ritmos quebrados e inquietos sostienen melodías de tono contemplativo. Las canciones parten del amor y sus etapas, de la amistad, de los vaivenes de la vida y de la búsqueda de sentido, y las atraviesa una idea de pertenencia y de aceptación del momento presente, con un costado devocional que ya se escuchaba en \"Un Rezo\".\n\nLo toca un sexteto: Klaus B junto a Pablo James en trombón, Felamusic en teclados, José Toledo en guitarra eléctrica, Francisco Ruiz en bajo y Benjamín Plaza en batería. Todo el disco se tocó en vivo y se grabó en Estudio Vinilo, en Santiago, durante 2026, con Martín Schlotfeldt; la mezcla es de Ticho Juan Faúndez en Modos Estudio y el master, de Francisco Holzmann. Los invitados son Valentina Marinkovic, cuya voz aparece en las piezas breves \"Intuición\", \"Fuego\" y \"Ecos\"; Alejandro Orellana en percusión en \"El Paso del Tiempo\" y \"Sereno\"; Sergio Quijada en fliscorno en \"Mañana Tal Vez\", y Enrique Camhi (ecamhi, también del roster del sello) en trompeta en \"Sereno\", el tema que cierra el disco.\n\nDos singles con videoclip oficial lo anticiparon: \"Destellos de ti\" (22 de octubre), que abre el tracklist, y \"Un Rezo\" (5 de noviembre), el séptimo tema. En la obra de Klaus B, el álbum sigue a \"Viaje Sin Tiempo\" (2024), hecho junto a Gestosimple, y a \"Memorias: Mixtape\" (2025).",
+    "en": "\"Una Cuota De Caos\" is an album by Klaus B, released on Friday, November 20, 2026 by PHŌNÉ Records. The title translates as \"A Dose of Chaos\". Its twelve tracks were written and produced by Klaus B, who also plays alto saxophone and flute, and it is his first album on the label, distributed by ONErpm.\n\nMusically it sits in nu jazz, drawing on neo-soul, broken beats and hip-hop, with restless rhythms running under contemplative melodies. The songs grow out of love and its stages, friendship, life's highs and lows and the search for meaning, tied together by a sense of belonging and of making peace with the present, with a devotional streak already heard on \"Un Rezo\".\n\nIt is played by a sextet: Klaus B with Pablo James on trombone, Felamusic on keys, José Toledo on electric guitar, Francisco Ruiz on bass and Benjamín Plaza on drums. The whole album was played live and recorded by Martín Schlotfeldt at Estudio Vinilo in Santiago during 2026; Ticho Juan Faúndez mixed it at Modos Estudio and Francisco Holzmann mastered it. The guests are Valentina Marinkovic, whose voice appears on the short pieces \"Intuición\", \"Fuego\" and \"Ecos\"; Alejandro Orellana on percussion on \"El Paso del Tiempo\" and \"Sereno\"; Sergio Quijada on flugelhorn on \"Mañana Tal Vez\"; and Enrique Camhi (ecamhi, also on the label's roster) on trumpet on \"Sereno\", the closing track.\n\nTwo singles with official music videos came first: \"Destellos de ti\" (October 22), which opens the record, and \"Un Rezo\" (November 5), the seventh track. In Klaus B's catalogue, the album follows \"Viaje Sin Tiempo\" (2024), made with Gestosimple, and \"Memorias: Mixtape\" (2025)."
+  },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "Destellos de Ti",
+      "duration": "4:36"
+    },
+    {
+      "n": 2,
+      "title": "El Paso del Tiempo",
+      "duration": "6:09",
+      "guests": [
+        "Alejandro Orellana"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "La Despedida",
+      "duration": "5:00"
+    },
+    {
+      "n": 4,
+      "title": "Intuición",
+      "duration": "1:16",
+      "guests": [
+        "Valentina Marinkovic"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Mañana Tal Vez",
+      "duration": "5:51",
+      "guests": [
+        "Sergio Quijada"
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Fuego",
+      "duration": "2:04",
+      "guests": [
+        "Valentina Marinkovic"
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Un Rezo",
+      "duration": "3:58"
+    },
+    {
+      "n": 8,
+      "title": "Zenit",
+      "duration": "5:05"
+    },
+    {
+      "n": 9,
+      "title": "Ecos",
+      "duration": "1:10",
+      "guests": [
+        "Valentina Marinkovic"
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Una Cuota de Caos",
+      "duration": "5:27"
+    },
+    {
+      "n": 11,
+      "title": "Luz De Invierno",
+      "duration": "1:42"
+    },
+    {
+      "n": 12,
+      "title": "Sereno",
+      "duration": "4:00",
+      "guests": [
+        "Alejandro Orellana",
+        "Enrique Camhi"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "role": "Composición, saxo alto, flauta, producción",
+      "name": "Klaus B"
+    },
+    {
+      "role": "Trombón",
+      "name": "Pablo James"
+    },
+    {
+      "role": "Teclados",
+      "name": "Felamusic"
+    },
+    {
+      "role": "Guitarra eléctrica",
+      "name": "José Toledo"
+    },
+    {
+      "role": "Bajo",
+      "name": "Francisco Ruiz"
+    },
+    {
+      "role": "Batería",
+      "name": "Benjamín Plaza"
+    },
+    {
+      "role": "Voz (temas 4, 6 y 9)",
+      "name": "Valentina Marinkovic"
+    },
+    {
+      "role": "Percusión (temas 2 y 12)",
+      "name": "Alejandro Orellana"
+    },
+    {
+      "role": "Fliscorno (tema 5)",
+      "name": "Sergio Quijada"
+    },
+    {
+      "role": "Trompeta (tema 12)",
+      "name": "Enrique Camhi (ecamhi)"
+    },
+    {
+      "role": "Grabación (Estudio Vinilo)",
+      "name": "Martín Schlotfeldt"
+    },
+    {
+      "role": "Mezcla (Modos Estudio)",
+      "name": "Ticho Juan Faúndez"
+    },
+    {
+      "role": "Master",
+      "name": "Francisco Holzmann"
+    },
+    {
+      "role": "Diseño",
+      "name": "Seven Estudio"
+    },
+    {
+      "role": "Sello, difusión y prensa",
+      "name": "PHŌNÉ Records"
+    },
+    {
+      "role": "Distribución",
+      "name": "ONErpm"
+    }
+  ],
+  "links": [
+    {
+      "label": "Bandcamp",
+      "href": "https://klausb.bandcamp.com/album/una-cuota-de-caos"
+    },
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/us/album/una-cuota-de-caos/6831806325"
+    },
+    {
+      "label": "Spotify",
+      "href": "https://open.spotify.com/album/6vRSFFPSx4FQzSfcqX669K"
+    }
+  ]
+}

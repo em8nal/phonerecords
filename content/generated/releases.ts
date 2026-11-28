@@ -22,6 +22,7 @@ import r_klaus_b_memorias_mixtape from "../releases/klaus-b-memorias-mixtape.jso
 import r_klaus_b_quisiera_entender from "../releases/klaus-b-quisiera-entender.json" with { type: "json" };
 import r_klaus_b_those_days_far_away from "../releases/klaus-b-those-days-far-away.json" with { type: "json" };
 import r_klaus_b_un_rezo from "../releases/klaus-b-un-rezo.json" with { type: "json" };
+import r_klaus_b_una_cuota_de_caos from "../releases/klaus-b-una-cuota-de-caos.json" with { type: "json" };
 import r_klaus_b_viaje_sin_tiempo from "../releases/klaus-b-viaje-sin-tiempo.json" with { type: "json" };
 import r_klaus_b_viento_radiante from "../releases/klaus-b-viento-radiante.json" with { type: "json" };
 import r_newen_afrobeat_curiche from "../releases/newen-afrobeat-curiche.json" with { type: "json" };
@@ -57,6 +58,7 @@ export const releaseEntries: unknown[] = [
   r_klaus_b_quisiera_entender,
   r_klaus_b_those_days_far_away,
   r_klaus_b_un_rezo,
+  r_klaus_b_una_cuota_de_caos,
   r_klaus_b_viaje_sin_tiempo,
   r_klaus_b_viento_radiante,
   r_newen_afrobeat_curiche,

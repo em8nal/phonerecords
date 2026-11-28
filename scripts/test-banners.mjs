@@ -1,25 +1,33 @@
 // Prueba de ventanas del carrusel: pnpm test:banners  (node --import ./scripts/ts-resolve-hook.mjs scripts/test-banners.mjs)
 // Comprueba (FAIL):
-//   1. el orden exacto de slides en instantes clave (hora de Santiago: -03:00 de octubre a diciembre);
+//   1. el orden exacto de slides en instantes clave (hora de Santiago: -03:00 de octubre a enero);
 //   2. el CTA de La Fuerza y Un Rezo: Pre-save hasta el último segundo antes del estreno y Escuchar
-//      desde las 00:00;
-//   3. invariantes con barrido horario del 20-10 al 31-12 más ±1 s en cada borde (ventanas y
-//      estrenos): entre 1 y 4 slides, sin slug repetido y, desde el 21-10, una entrada por artista;
-//   4. por entrada: ventana no vacía; las ventanas de pre-save (endsAt ≤ estreno) empiezan antes del
-//      estreno y dicen "Pre-save"; las ventanas de un mismo slug son contiguas (sin huecos ni
-//      solapes); si secondaryHref es /releases/<slug>, la ficha existe y es la del mismo slug, y si
-//      la ficha tiene smartLink y el CTA no es YouTube, cta.href === smartLink; si el eyebrow lleva
-//      fecha, la lleva en los dos idiomas ("22 de octubre" / "October 22", nunca "22 October") y es
-//      el día de releaseDate.
+//      desde las 00:00; el del álbum ("Escuchar el álbum") y el del videoclip de Un Rezo ("Ver el
+//      videoclip");
+//   3. invariantes con barrido horario del 20-10-2026 al 02-01-2027 más ±1 s en cada borde
+//      (ventanas y estrenos): entre 1 y 4 slides, sin slug repetido, ninguna imagen (desktop o
+//      mobile) repetida entre los slides activos y, desde el 21-10, una entrada por artista, salvo
+//      los pares exactos de SAME_ARTIST_OK dentro de su ventana (álbum + videoclip de Un Rezo en
+//      diciembre);
+//   4. por entrada: ventana no vacía; las imágenes existen en public/; las ventanas de pre-save
+//      (endsAt ≤ estreno) empiezan antes del estreno y dicen "Pre-save"; las ventanas de un mismo
+//      slug son contiguas (sin huecos ni solapes); si secondaryHref es /releases/<slug>, la ficha
+//      existe y es la del mismo slug (o el slug del banner es "<slug>-videoclip"), y si la ficha
+//      tiene smartLink y el CTA no es YouTube ni una ficha de video del sitio (/videos/…),
+//      cta.href === smartLink; si el eyebrow lleva fecha, la lleva en los dos idiomas ("22 de
+//      octubre" / "October 22", nunca "22 October") y es el día de releaseDate.
 //   5. regla de fechas (lib/release-date.ts): un día completo se publica a las 00:00 de Santiago;
 //      una fecha parcial ("YYYY" / "YYYY-MM") solo cuando su período terminó, nunca por el reloj
 //      mientras siga en curso o en el futuro; las parciales pasadas siguen publicadas.
 //   6. eventos (lib/events.ts): próximas y pasadas se reparten por el día de hoy en Santiago, sin
 //      solaparse; el archivo va en orden ascendente.
-// Con --dias imprime el carrusel de cada día del 29-10 al 02-12 (a las 12:00) para el reporte:
+// Con --dias imprime el carrusel de cada día del 29-10 al 02-01 (a las 12:00) para el reporte:
 //   node --import ./scripts/ts-resolve-hook.mjs scripts/test-banners.mjs --dias
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { BANNER_ENTRIES, getActiveBanners, isReleased } from "../lib/banner.ts";
 import { releases } from "../lib/releases.ts";
+import { getVideo } from "../lib/videos.ts";
 import { events, getPastEvents, getUpcomingEvents } from "../lib/events.ts";
 import { isReleased as isReleasedDate, isUpcoming, releaseLiveMs, releaseStartMs } from "../lib/release-date.ts";
 
@@ -35,6 +43,7 @@ const EV = "rosario-lircay-en-vela";
 const CV = "con-fusion-cuantas-veces";
 const UR = "klaus-b-un-rezo";
 const UC = "klaus-b-una-cuota-de-caos";
+const URV = "klaus-b-un-rezo-videoclip";
 
 // --- 1. Orden por instante ---------------------------------------------------------------
 const cases = [
@@ -44,8 +53,14 @@ const cases = [
   ["2026-10-30T12:00:00-03:00", [LF, DT, EV, CV]],
   ["2026-11-05T12:00:00-03:00", [UR, LF, CV]],
   ["2026-11-20T12:00:00-03:00", [UC, LF, CV]],
-  ["2026-11-30T12:00:00-03:00", [UC, CV]],
-  ["2026-12-01T12:00:00-03:00", [UC]],
+  // P20: La Fuerza sigue hasta el 31-12 y desde el 01-12 entra el videoclip de Un Rezo, segundo.
+  ["2026-11-30T12:00:00-03:00", [UC, LF, CV]],
+  ["2026-11-30T23:59:59-03:00", [UC, LF, CV]],
+  ["2026-12-01T00:00:00-03:00", [UC, URV, LF]],
+  ["2026-12-01T12:00:00-03:00", [UC, URV, LF]],
+  ["2026-12-31T23:59:59-03:00", [UC, URV, LF]],
+  ["2027-01-01T00:00:00-03:00", [UC]],
+  ["2027-01-01T12:00:00-03:00", [UC]],
   // P19: Destellos de ti deja su lugar al pre-save de Un Rezo el 31-10; La Fuerza sigue primera.
   ["2026-10-29T12:00:00-03:00", [LF, DT, EV, CV]],
   ["2026-10-30T00:00:00-03:00", [LF, DT, EV, CV]],
@@ -78,6 +93,8 @@ const ctaCases = [
   [UR, "2026-10-31T00:00:00-03:00", PRE],
   [UR, "2026-11-04T23:59:59-03:00", PRE],
   [UR, "2026-11-05T00:00:00-03:00", LISTEN],
+  [UC, "2026-11-20T00:00:00-03:00", { es: "Escuchar el álbum", en: "Listen to the album" }],
+  [URV, "2026-12-01T00:00:00-03:00", { es: "Ver el videoclip", en: "Watch the video" }],
 ];
 for (const [slug, iso, expected] of ctaCases) {
   const got = ctaAt(slug, iso);
@@ -86,8 +103,13 @@ for (const [slug, iso, expected] of ctaCases) {
 
 // --- 3. Invariantes en el tiempo -----------------------------------------------------------
 const SWEEP_FROM = Date.parse("2026-10-20T00:00:00-03:00");
-const SWEEP_TO = Date.parse("2026-12-31T23:00:00-03:00");
+const SWEEP_TO = Date.parse("2027-01-02T00:00:00-03:00");
 const ONE_ARTIST_FROM = Date.parse("2026-10-21T00:00:00-03:00");
+// Únicas excepciones a "una entrada por artista": pares exactos de slugs, solo dentro de [from, to).
+// P20: en diciembre el álbum de Klaus B y el videoclip de Un Rezo van juntos (con fotos distintas).
+const SAME_ARTIST_OK = [
+  { slugs: [UC, URV], from: Date.parse("2026-12-01T00:00:00-03:00"), to: Date.parse("2027-01-01T00:00:00-03:00") },
+];
 const instants = new Set();
 for (let t = SWEEP_FROM; t <= SWEEP_TO; t += 3_600_000) instants.add(t);
 const borders = BANNER_ENTRIES.flatMap((b) => [Date.parse(b.startsAt), b.endsAt ? Date.parse(b.endsAt) : null, releaseLiveMs(b.releaseDate)]);
@@ -102,23 +124,45 @@ for (const t of [...instants].sort((a, b) => a - b)) {
   if (active.length < 1 || active.length > 4) violations.push(`${at}: ${active.length} slides`);
   const slugs = active.map((b) => b.slug);
   if (new Set(slugs).size !== slugs.length) violations.push(`${at}: slug repetido (${slugs.join(", ")})`);
-  const artistsNow = active.map((b) => b.artist);
-  if (t >= ONE_ARTIST_FROM && new Set(artistsNow).size !== artistsNow.length) violations.push(`${at}: artista repetido (${artistsNow.join(", ")})`);
+  if (t >= ONE_ARTIST_FROM) {
+    const byArtist = new Map();
+    for (const b of active) byArtist.set(b.artist, [...(byArtist.get(b.artist) ?? []), b.slug]);
+    for (const [artist, group] of byArtist) {
+      if (group.length < 2) continue;
+      const allowed = SAME_ARTIST_OK.some(
+        (p) => t >= p.from && t < p.to && group.length === p.slugs.length && p.slugs.every((s) => group.includes(s)),
+      );
+      if (!allowed) violations.push(`${at}: artista repetido (${artist}: ${group.join(", ")})`);
+    }
+  }
+  const images = active.flatMap((b) => [b.image.desktop, b.image.mobile]);
+  if (new Set(images).size !== images.length) violations.push(`${at}: imagen repetida (${slugs.join(", ")})`);
 }
 report(
-  `invariantes en ${instants.size} instantes (20-10 → 31-12, cada hora y ±1 s en cada borde): 1–4 slides, sin slug repetido, una entrada por artista desde el 21-10`,
+  `invariantes en ${instants.size} instantes (20-10 → 02-01, cada hora y ±1 s en cada borde): 1–4 slides, sin slug ni imagen repetidos, una entrada por artista desde el 21-10 (salvo SAME_ARTIST_OK)`,
   violations.length === 0,
   violations.slice(0, 5).join(" · ") + (violations.length > 5 ? ` (+${violations.length - 5})` : ""),
 );
 
 // --- 4. Reglas por entrada ---------------------------------------------------------------
 const releaseBySlug = new Map(releases.map((r) => [r.slug, r]));
+const PUBLIC_DIR = fileURLToPath(new URL("../public", import.meta.url));
 const entryProblems = [];
 for (const b of BANNER_ENTRIES) {
   const id = `${b.slug}@${b.startsAt}`;
   const start = Date.parse(b.startsAt);
   const end = b.endsAt ? Date.parse(b.endsAt) : Infinity;
   if (!(start < end)) entryProblems.push(`${id}: ventana vacía`);
+  for (const src of [b.image.desktop, b.image.mobile]) {
+    if (!existsSync(PUBLIC_DIR + src)) entryProblems.push(`${id}: falta public${src}`);
+  }
+  // CTA a una ficha de video del sitio: el video existe y ya está publicado cuando empieza el slide.
+  const vm = /^\/videos\/([^/?#]+)$/.exec(b.cta.href);
+  if (vm) {
+    const v = getVideo(vm[1]);
+    if (!v) entryProblems.push(`${id}: cta.href a un video que no existe (${vm[1]})`);
+    else if (!(releaseLiveMs(v.date) <= start)) entryProblems.push(`${id}: el video ${vm[1]} (${v.date}) sale después del inicio del slide`);
+  }
   const releaseAt = releaseLiveMs(b.releaseDate);
   if (releaseAt !== null && end <= releaseAt) {
     if (!(start < releaseAt)) entryProblems.push(`${id}: ventana de pre-save que no empieza antes del estreno`);
@@ -129,8 +173,14 @@ for (const b of BANNER_ENTRIES) {
     const r = releaseBySlug.get(m[1]);
     if (!r) entryProblems.push(`${id}: secondaryHref a una ficha que no existe (${m[1]})`);
     else {
-      if (m[1] !== b.slug) entryProblems.push(`${id}: secondaryHref a otra ficha (${m[1]})`);
-      if (r.smartLink && !/youtube\.com|youtu\.be/.test(b.cta.href) && b.cta.href !== r.smartLink) {
+      // Misma ficha: el slug del banner, o "<slug>-videoclip" (slide del video de esa ficha).
+      if (m[1] !== b.slug && b.slug !== `${m[1]}-videoclip`) entryProblems.push(`${id}: secondaryHref a otra ficha (${m[1]})`);
+      if (vm && getVideo(vm[1]) && getVideo(vm[1]).releaseSlug !== m[1]) {
+        entryProblems.push(`${id}: el video ${vm[1]} no es de la ficha ${m[1]}`);
+      }
+      // El smart link manda salvo que el CTA lleve a un video (YouTube o la ficha del video en el sitio).
+      const toVideo = /youtube\.com|youtu\.be/.test(b.cta.href) || b.cta.href.startsWith("/videos/");
+      if (r.smartLink && !toVideo && b.cta.href !== r.smartLink) {
         entryProblems.push(`${id}: cta.href ${b.cta.href} ≠ smartLink ${r.smartLink}`);
       }
     }
@@ -168,7 +218,7 @@ for (const [slug, entries] of bySlug) {
   }
 }
 report(
-  `reglas por entrada (${BANNER_ENTRIES.length}): ventanas no vacías, pre-save antes del estreno, ventanas contiguas por slug, ficha, smart link y fecha del eyebrow`,
+  `reglas por entrada (${BANNER_ENTRIES.length}): ventanas no vacías, imágenes en public/, video del CTA publicado, pre-save antes del estreno, ventanas contiguas por slug, ficha, smart link y fecha del eyebrow`,
   entryProblems.length === 0,
   entryProblems.join(" · "),
 );
@@ -305,7 +355,7 @@ report(
 // --- Tabla por día (--dias) --------------------------------------------------------------
 if (process.argv.includes("--dias")) {
   const first = Date.parse("2026-10-29T12:00:00-03:00");
-  const last = Date.parse("2026-12-02T12:00:00-03:00");
+  const last = Date.parse("2027-01-02T12:00:00-03:00");
   console.log("\nCarrusel por día (12:00, hora de Santiago):");
   for (let t = first; t <= last; t += 86_400_000) {
     const now = new Date(t);

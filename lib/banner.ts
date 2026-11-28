@@ -75,6 +75,18 @@ const EN_VELA_IMAGE = {
   },
 };
 
+// Foto de prensa "KLAUS B 1" (31-10) en B/N: la única horizontal de la serie. Distinta de IMAGE para
+// que los dos slides de Klaus B de diciembre no repitan foto. El recorte móvil va alineado a la
+// derecha (el perfil de la izquierda queda fuera), así que el alt no nombra el perfil.
+const UN_REZO_VIDEO_IMAGE = {
+  desktop: "/media/klaus-b/un-rezo-hero.jpg",
+  mobile: "/media/klaus-b/un-rezo-hero-mobile.jpg",
+  alt: {
+    es: "Klaus B en una foto de exposición múltiple: su rostro se repite varias veces mientras gira la cabeza; camisa oscura sobre fondo negro, en blanco y negro",
+    en: "Klaus B in a multiple-exposure photo: his face repeats several times as he turns his head; dark shirt against a black background, in black and white",
+  },
+};
+
 export const BANNER_ENTRIES: BannerEntry[] = [
   {
     // En Vela (Rosario Lircay) · segundo tras Destellos hasta su salida (va antes que La Fuerza por orden de estreno)
@@ -151,7 +163,8 @@ export const BANNER_ENTRIES: BannerEntry[] = [
     secondaryHref: "/releases/newen-afrobeat-la-fuerza",
   },
   {
-    // La Fuerza (Newen) · ya publicado: segundo tras Klaus B
+    // La Fuerza (Newen) · ya publicado: segundo tras Klaus B y, en diciembre, tercero tras el
+    // álbum y el videoclip de Un Rezo (p20: hasta el 31-12)
     slug: "newen-afrobeat-la-fuerza",
     priority: 2,
     artist: "Newen Afrobeat",
@@ -159,7 +172,7 @@ export const BANNER_ENTRIES: BannerEntry[] = [
     eyebrow: { es: "Nuevo single · 30 de octubre", en: "New single · October 30" },
     releaseDate: "2026-10-30",
     startsAt: "2026-11-05T00:00:00-03:00",
-    endsAt: "2026-11-30T00:00:00-03:00",
+    endsAt: "2027-01-01T00:00:00-03:00",
     image: LA_FUERZA_IMAGE,
     cta: {
       href: "https://orcd.co/npk70nb",
@@ -227,6 +240,8 @@ export const BANNER_ENTRIES: BannerEntry[] = [
     secondaryHref: "/releases/klaus-b-un-rezo",
   },
   {
+    // Una Cuota De Caos (Klaus B) · primero desde el 20-11, sin fin. La portada no va como imagen:
+    // su título choca con el h2, el recorte 4:5 la corta y la regla del sitio es B/N.
     slug: "klaus-b-una-cuota-de-caos",
     priority: 1,
     artist: "Klaus B",
@@ -236,12 +251,35 @@ export const BANNER_ENTRIES: BannerEntry[] = [
     startsAt: "2026-11-20T00:00:00-03:00",
     image: IMAGE,
     cta: {
-      // Relativo: el link final del álbum aún no existe; se prefija el idioma.
-      href: "/artistas/klaus-b",
-      beforeRelease: { es: "Ver artista", en: "View artist" },
-      afterRelease: { es: "Ver artista", en: "View artist" },
+      // Relativo (se prefija el idioma): la ficha del álbum, que lleva a las plataformas. Si la
+      // ficha suma un smartLink (ONErpm), este href pasa a ser ese smartLink (test:banners, regla 4).
+      href: "/releases/klaus-b-una-cuota-de-caos",
+      beforeRelease: { es: "Escuchar el álbum", en: "Listen to the album" },
+      afterRelease: { es: "Escuchar el álbum", en: "Listen to the album" },
     },
-    secondaryHref: "/artistas/klaus-b",
+    secondaryHref: "/releases/klaus-b-una-cuota-de-caos",
+  },
+  {
+    // Videoclip de Un Rezo (Klaus B, subido el 09-11) · segundo en diciembre, tras el álbum y antes
+    // de La Fuerza (misma prioridad; va antes por startsAt más reciente). Es el único caso de dos
+    // slides del mismo artista a la vez (test:banners, SAME_ARTIST_OK). releaseDate = día del video,
+    // que valida el eyebrow.
+    slug: "klaus-b-un-rezo-videoclip",
+    priority: 2,
+    artist: "Klaus B",
+    title: { es: "Un Rezo", en: "Un Rezo" },
+    eyebrow: { es: "Videoclip · 9 de noviembre", en: "Music video · November 9" },
+    releaseDate: "2026-11-09",
+    startsAt: "2026-12-01T00:00:00-03:00",
+    endsAt: "2027-01-01T00:00:00-03:00",
+    image: UN_REZO_VIDEO_IMAGE,
+    cta: {
+      // Relativo: la ficha del video en el sitio (se prefija el idioma).
+      href: "/videos/klaus-b-un-rezo",
+      beforeRelease: { es: "Ver el videoclip", en: "Watch the video" },
+      afterRelease: { es: "Ver el videoclip", en: "Watch the video" },
+    },
+    secondaryHref: "/releases/klaus-b-un-rezo",
   },
   {
     slug: "con-fusion-cuantas-veces",
