@@ -5,7 +5,7 @@ import { Navigation } from "@/components/landing/navigation";
 import { PageHero } from "@/components/phone/page-hero";
 import { FooterSection } from "@/components/landing/footer-section";
 import { getPastEvents, getUpcomingEvents } from "@/lib/events";
-import { toJsonLd } from "@/lib/schema";
+import { toJsonLd, toLang } from "@/lib/schema";
 import {
   EMPTY,
   UPCOMING,
@@ -45,8 +45,9 @@ export default async function EventosPage({
   params: Promise<LangParams>;
 }) {
   const { lang } = await params;
-  const isEs = lang === "es";
-  const locale = isEs ? "es" : "en";
+  // Mismo criterio que la metadata y el JSON-LD (toLang): un idioma desconocido cae a español.
+  const locale = toLang(lang);
+  const isEs = locale === "es";
   const events = getUpcomingEvents();
   const hasDates = events.length > 0;
   const empty = EMPTY[locale];
@@ -104,7 +105,10 @@ export default async function EventosPage({
                         {/* Fecha reprogramada: la original, en el formato corto del archivo. */}
                         {ev.previousDate && (
                           <p className="text-xs text-muted-foreground mb-1">
-                            {t.rescheduled} <time dateTime={ev.previousDate}>{shortDate(ev.previousDate, locale)}</time>
+                            {t.rescheduled}{" "}
+                            <time dateTime={ev.previousDate} className="whitespace-nowrap">
+                              {shortDate(ev.previousDate, locale)}
+                            </time>
                           </p>
                         )}
                         <div className="text-lg font-display">{cityName(ev, isEs)}</div>
@@ -114,12 +118,14 @@ export default async function EventosPage({
                         <div className="text-2xl font-display tracking-tight">{ev.venue}</div>
                         <Link
                           href={`/${lang}/artistas/${ev.artistSlug}`}
-                          className="text-sm text-muted-foreground hover:text-foreground transition-colors mt-1 inline-block"
+                          className={`text-sm text-muted-foreground hover:text-foreground transition-colors mt-1 inline-block ${LINK_FOCUS}`}
                         >
                           {ev.artistName}
                         </Link>
+                        {/* Nota con el token entero (5,39:1 sobre el fondo): al 80 % bajaba a 3,55:1 en
+                            12 px, bajo el 4,5:1 de WCAG 1.4.3. */}
                         {ev.notes?.[locale] && (
-                          <p className="text-xs text-muted-foreground/80 mt-2 leading-relaxed">
+                          <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
                             {ev.notes[locale]}
                           </p>
                         )}

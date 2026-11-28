@@ -530,6 +530,13 @@ for (const lang of LANGS) {
       !/>\s*Tickets\s*</.test(tickets),
     tickets.replace(/\s+/g, " ").slice(0, 160),
   );
+  // Contraste AA (WCAG 1.4.3): muted-foreground al 80 % da 3,55:1 en 12 px; el token entero, 5,39:1.
+  const artistLink = /<Link\b[^>]*href=\{`\/\$\{lang\}\/artistas\/\$\{ev\.artistSlug\}`\}[^>]*>/.exec(page)?.[0] ?? "";
+  report(
+    "eventos/page.tsx: sin text-muted-foreground/80 (contraste AA) y LINK_FOCUS en el enlace al artista de la fila próxima",
+    !page.includes("text-muted-foreground/80") && artistLink.includes("${LINK_FOCUS}"),
+    artistLink ? "" : "no se encontró el enlace al artista",
+  );
   report(
     'eventos-data.ts: "Reprogramado · antes:" / "Rescheduled · originally" y entradas "Entradas" / "Tickets" con el aviso de pestaña nueva del sitio',
     data.includes('"Reprogramado · antes:"') &&
