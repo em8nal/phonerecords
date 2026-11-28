@@ -1,6 +1,7 @@
 {
-  "slug": "newen-2026-09-09-london",
-  "date": "2026-09-09",
+  "slug": "newen-2027-08-11-london",
+  "date": "2027-08-11",
+  "previousDate": "2026-09-09",
   "artistSlug": "newen-afrobeat",
   "artistName": "Newen Afrobeat",
   "venue": "The Jazz Cafe",
@@ -10,7 +11,7 @@
   "status": "scheduled",
   "ticketsUrl": "https://thejazzcafe.com/event/newen-afrobeat-3/",
   "notes": {
-    "es": "Cuarta visita al Jazz Cafe · Doors 19:00–22:30 · Standing £22.50.",
-    "en": "Fourth visit to Jazz Cafe · Doors 19:00–22:30 · Standing £22.50."
+    "es": "Las entradas de la fecha original siguen válidas · Doors 19:00–22:30.",
+    "en": "Tickets from the original date remain valid · Doors 19:00–22:30."
   }
 }
