@@ -141,7 +141,7 @@ function singleItemLists(body) {
 }
 
 // ── A · El proveedor retirado ──
-const SKIP_DIRS = new Set(["node_modules", ".next", ".git", ".claude", ".agents", ".vercel", ".turbo"]);
+const SKIP_DIRS = new Set(["node_modules", ".next", ".git", ".claude", ".agents", ".vercel", ".turbo", ".superpowers", "graphify-out"]);
 const TEXT_EXT = /\.(?:[cm]?[jt]sx?|json|html?|txt|xml|css|ya?ml|svg|webmanifest|sh)$/i;
 function walk(rel) {
   const out = [];
