@@ -81,7 +81,8 @@ Videos, fechas de gira y journal no llevan `order`: `lib/videos.ts` ordena por f
 | `credits` | lista de `{ role, name }` | no | |
 | `links` | lista de `{ label, href }` | no | `label` en español o nombre de plataforma; las etiquetas en español necesitan su traducción en `LINK_LABEL_EN` (`lib/releases.ts`). |
 | `cover` | texto | no | `/releases/<slug>.jpg`. |
-| `featuredArtistSlugs` | lista de textos | no | Artistas del roster coacreditados. |
+| `featuredArtistSlugs` | lista de textos | no | Artistas del roster coacreditados: la ficha sale también en "Participaciones" de sus páginas y en "Aparece en" de /artistas. |
+| `participation` | `true` | no | El artista de `artistSlug` solo participa (feat., co-firma, productor o invitado) en la obra de un artista principal fuera del roster: va en "Participaciones" de su ficha y no en la discografía propia. Si no, se omite. |
 | `smartLink` | URL | no | Pre-save o enlace a todas las plataformas: maneja el botón principal de la ficha. |
 
 El video de la ficha no se escribe aquí: sale de `content/videos/` por `releaseSlug` (`releaseVideo`).
@@ -104,6 +105,8 @@ El video de la ficha no se escribe aquí: sale de `content/videos/` por `release
 | `description` | `{ es, en }` | sí | Texto propio, 80–160 palabras, párrafos separados por `\n\n`. |
 | `credits` | lista de `{ role, name }` | no | Solo lo que consta en la descripción oficial o en la ficha. |
 | `featured` | `true` | no | Va primero en la ficha del artista (máximo 6 por artista). Si no, se omite. |
+| `featuredArtistSlugs` | lista de textos | no | Otros artistas del roster que participan (invitado, músico, productor): el video sale en "Participaciones en video" de sus fichas. Nunca incluye `artistSlug`. |
+| `participation` | `true` | no | El artista de `artistSlug` participa en el video de otro artista principal (fuera del roster): va en "Participaciones en video" y no en "Videos". `artistName` sigue siendo el del roster; el autor va en `displayTitle` ("A Virar (de Mathias Kero)"). |
 | `thumb` | `"hqdefault"` | no | Solo si YouTube no tiene `maxresdefault` para ese video (comprobado con `curl -I`). |
 
 ## events
@@ -164,8 +167,8 @@ Procedencia de algunos datos, que antes iba como comentario junto al literal en 
 | `artists/newen-afrobeat.json` | `sameAs`: MusicBrainz (Group, CL, afrobeat; mismo canal de YouTube y Bandcamp) y Wikidata (P434 = ese MBID). |
 | `releases/rosario-lircay-en-vela.json` | Spotify: del smartlink; verificado con el oEmbed de Spotify (título "En Vela") el 24-10 y el 26-10-2026. |
 | `releases/newen-afrobeat-la-fuerza.json` | Apple Music verificado con iTunes Lookup el 29-10-2026 ("La Fuerza - Single", Newen Afrobeat, 2026-10-30, 1 tema). Spotify: álbum 7pDBGQqk3zOhnKhjz95SUZ, verificado con el oEmbed (título "La Fuerza") el 27 y el 28-11-2026; reemplazó a "Spotify (artista)". Bandcamp verificado el 28-11-2026. |
-| `releases/klaus-b-un-rezo.json` | Apple Music verificado con iTunes Lookup el 29-10-2026 ("Un Rezo - Single", Klaus B, 2026-11-05, 1 tema). Spotify: el single no aparece en las vías públicas (oEmbed y embed); se enlaza el tema del álbum, track/2bBKYQUdBbwPscBSnqS1Ou (oEmbed "Un Rezo", 27-11-2026), hasta tener el id del single. |
-| `releases/klaus-b-una-cuota-de-caos.json` | Apple Music 6831806325 (iTunes Lookup: 12 temas, 2026-11-20, ℗ Phoné Records/ONErpm), Spotify álbum 6vRSFFPSx4FQzSfcqX669K (oEmbed) y Bandcamp (JSON-LD: tracklist, créditos y descripción), verificados el 27 y el 28-11-2026. Sin `smartLink`: no hay uno verificado del álbum. |
+| `releases/klaus-b-un-rezo.json` | Apple Music verificado con iTunes Lookup el 29-10-2026 ("Un Rezo - Single", Klaus B, 2026-11-05, 1 tema). Spotify del single: album/7eNPTAr9k85YI4SD5Cka0Q (oEmbed "Un Rezo", 02-12-2026; reemplaza el puente al tema del álbum, track/2bBKYQUdBbwPscBSnqS1Ou). |
+| `releases/klaus-b-una-cuota-de-caos.json` | Apple Music 6831806325 (iTunes Lookup: 12 temas, 2026-11-20, ℗ Phoné Records/ONErpm), Spotify álbum 6vRSFFPSx4FQzSfcqX669K (oEmbed) y Bandcamp (JSON-LD: tracklist, créditos y descripción), verificados el 27 y el 28-11-2026. `smartLink` onerpm.link/753190526191 (200, `<title>Una Cuota de Caos</title>`, 02-12-2026); el CTA del slide del álbum en la portada es el mismo (test:banners, regla 4). El 02-12-2026 se quitó a Enrique Camhi de créditos y descripción: Claudio confirmó que el disco no lo menciona. |
 | `releases/klaus-b-destellos-de-ti.json` | Spotify: del smartlink; verificado con el oEmbed de Spotify (título "Destellos de Ti") el 24-10 y el 26-10-2026. |
 | `releases/con-fusion-cuantas-veces.json` | Enlaces en el orden estándar (Bandcamp · Discogs · Apple Music · Spotify · YouTube). Spotify sin verificar todavía (no hay smartlink y la API pública de song.link ya no responde). |
 | `videos/newen-afrobeat-no-les-creere.json` | `thumb`: sin maxresdefault (curl -I, 21-10-2026). |

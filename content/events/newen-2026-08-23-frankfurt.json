@@ -7,7 +7,7 @@
   "city": "Frankfurt",
   "country": "Alemania",
   "countryCode": "DE",
-  "status": "scheduled",
+  "status": "tentative",
   "ticketsUrl": "https://jazzmontez.de/events",
   "notes": {
     "es": "Programación del venue se publica más cerca de la fecha.",

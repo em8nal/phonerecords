@@ -67,6 +67,16 @@ export type Video = {
   /** Va primero en la sección de la ficha de artista (máx. 6 por artista). */
   featured?: boolean;
   /**
+   * Otros artistas del roster que participan (invitado, músico, productor): el video sale también
+   * en la sección "Participaciones" de sus fichas (02-12-2026). Nunca incluye `artistSlug`.
+   */
+  featuredArtistSlugs?: string[];
+  /**
+   * El artista de `artistSlug` participa en la obra de otro artista principal (fuera del roster): en
+   * su ficha va en "Participaciones" y no en "Videos". Sin valor = obra propia.
+   */
+  participation?: true;
+  /**
    * Mejor miniatura disponible en i.ytimg.com cuando NO existe `maxresdefault`
    * (subidas antiguas o de baja resolución; verificado con `curl -I`). La usan
    * OG, JSON-LD y el preload de la ficha; las facades caen a hq solas en cliente.
@@ -223,10 +233,32 @@ export function releaseVideo(
     )[0];
 }
 
-/** Videos de un artista para su ficha: publicados, destacados primero, hasta `limit`. */
+/** Obra propia de `artistSlug`: es su artista principal y no está marcada como participación. */
+export function isOwnVideo(v: Pick<Video, "artistSlug" | "participation">, artistSlug: string): boolean {
+  return v.artistSlug === artistSlug && !v.participation;
+}
+
+/** `artistSlug` participa en la obra de otro (marcada `participation` o en `featuredArtistSlugs`). */
+export function isVideoParticipation(
+  v: Pick<Video, "artistSlug" | "participation" | "featuredArtistSlugs">,
+  artistSlug: string,
+): boolean {
+  return v.artistSlug === artistSlug
+    ? Boolean(v.participation)
+    : (v.featuredArtistSlugs ?? []).includes(artistSlug);
+}
+
+/** Videos propios de un artista para su ficha: publicados, destacados primero, hasta `limit`. */
 export function pickArtistVideos(artistSlug: string, limit = 6, nowMs: number = Date.now()): Video[] {
-  const mine = getPublishedVideos(nowMs).filter((v) => v.artistSlug === artistSlug);
+  const mine = getPublishedVideos(nowMs).filter((v) => isOwnVideo(v, artistSlug));
   return [...mine.filter((v) => v.featured), ...mine.filter((v) => !v.featured)].slice(0, limit);
+}
+
+/** Participaciones de un artista en videos de otros: publicadas, la más reciente primero. */
+export function pickArtistParticipationVideos(artistSlug: string, limit = 6, nowMs: number = Date.now()): Video[] {
+  return getPublishedVideos(nowMs)
+    .filter((v) => isVideoParticipation(v, artistSlug))
+    .slice(0, limit);
 }
 
 export function youtubeThumb(id: string, q: "maxresdefault" | "hqdefault" = "maxresdefault"): string {

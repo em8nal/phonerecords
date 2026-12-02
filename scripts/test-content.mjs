@@ -113,6 +113,7 @@ const releaseSchema = z.strictObject({
   links: z.array(link).optional(),
   cover: cover.optional(),
   featuredArtistSlugs: z.array(str).optional(),
+  participation: z.literal(true).optional(),
   smartLink: https.optional(),
 });
 
@@ -131,6 +132,8 @@ const videoSchema = z.strictObject({
   description: localized,
   credits: z.array(credit).optional(),
   featured: z.boolean().optional(),
+  featuredArtistSlugs: z.array(str).optional(),
+  participation: z.literal(true).optional(),
   thumb: z.literal("hqdefault").optional(),
 });
 

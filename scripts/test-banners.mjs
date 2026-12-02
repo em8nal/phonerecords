@@ -2,8 +2,8 @@
 // Comprueba (FAIL):
 //   1. el orden exacto de slides en instantes clave (hora de Santiago: -03:00 de octubre a enero);
 //   2. el CTA de La Fuerza y Un Rezo: Pre-save hasta el último segundo antes del estreno y Escuchar
-//      desde las 00:00; el del álbum ("Escuchar el álbum") y el del videoclip de Un Rezo ("Ver el
-//      videoclip");
+//      desde las 00:00; el del álbum ("Escuchar disco"), el del videoclip de Un Rezo ("Ver video") y
+//      el de La Fuerza en diciembre ("Escuchar single");
 //   3. invariantes con barrido horario del 20-10-2026 al 02-01-2027 más ±1 s en cada borde
 //      (ventanas y estrenos): entre 1 y 4 slides, sin slug repetido, ninguna imagen (desktop o
 //      mobile) repetida entre los slides activos y, desde el 21-10, una entrada por artista, salvo
@@ -93,8 +93,10 @@ const ctaCases = [
   [UR, "2026-10-31T00:00:00-03:00", PRE],
   [UR, "2026-11-04T23:59:59-03:00", PRE],
   [UR, "2026-11-05T00:00:00-03:00", LISTEN],
-  [UC, "2026-11-20T00:00:00-03:00", { es: "Escuchar el álbum", en: "Listen to the album" }],
-  [URV, "2026-12-01T00:00:00-03:00", { es: "Ver el videoclip", en: "Watch the video" }],
+  [UC, "2026-11-20T00:00:00-03:00", { es: "Escuchar disco", en: "Listen to the album" }],
+  [URV, "2026-12-01T00:00:00-03:00", { es: "Ver video", en: "Watch video" }],
+  // 02-12 (pedido de Claudio): "Escuchar disco", "Ver video" o "Escuchar single", según corresponda.
+  [LF, "2026-12-02T12:00:00-03:00", { es: "Escuchar single", en: "Listen to the single" }],
 ];
 for (const [slug, iso, expected] of ctaCases) {
   const got = ctaAt(slug, iso);
@@ -153,9 +155,10 @@ for (const b of BANNER_ENTRIES) {
   const start = Date.parse(b.startsAt);
   const end = b.endsAt ? Date.parse(b.endsAt) : Infinity;
   if (!(start < end)) entryProblems.push(`${id}: ventana vacía`);
-  for (const src of [b.image.desktop, b.image.mobile]) {
+  for (const src of [b.image.desktop, b.image.mobile, ...(b.cover ? [b.cover.src] : [])]) {
     if (!existsSync(PUBLIC_DIR + src)) entryProblems.push(`${id}: falta public${src}`);
   }
+  if (b.cover && (!b.cover.alt.es || !b.cover.alt.en)) entryProblems.push(`${id}: portada sin alt en los dos idiomas`);
   // CTA a una ficha de video del sitio: el video existe y ya está publicado cuando empieza el slide.
   const vm = /^\/videos\/([^/?#]+)$/.exec(b.cta.href);
   if (vm) {
@@ -274,9 +277,9 @@ report(
     "no-fechas: releaseLiveMs null",
     releaseLiveMs("in production") === null && releaseLiveMs("0000-00-00") === null,
   );
-  const enViaje = releases.find((r) => r.slug === "ecamhi-en-viaje");
+  const enViaje = releases.find((r) => r.slug === "ecamhi-nova");
   report(
-    'datos: ecamhi-en-viaje ("2027") sigue próximo el 15-06-2027',
+    'datos: ecamhi-nova ("2027") sigue próximo el 15-06-2027',
     Boolean(enViaje) && isUpcoming(enViaje.releaseDate, P("2027-06-15T12:00:00-04:00")),
     enViaje?.releaseDate,
   );

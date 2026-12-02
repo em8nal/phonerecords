@@ -236,6 +236,18 @@ for (const v of videos) {
   else seenStart.set(key, v.slug);
 }
 
+// 02-12-2026: participaciones. featuredArtistSlugs existen en el roster y no repiten artistSlug;
+// `participation` solo `true`; ninguna ficha muestra más de 6 participaciones.
+{
+  const roster = new Set(artists.map((a) => a.slug));
+  const badFeat = videos.flatMap((v) =>
+    (v.featuredArtistSlugs ?? []).filter((s) => !roster.has(s) || s === v.artistSlug).map((s) => `${v.slug}:${s}`),
+  );
+  report("featuredArtistSlugs de videos: del roster y distintos del artista principal", badFeat.length === 0, list(badFeat));
+  const badPart = videos.filter((v) => v.participation !== undefined && v.participation !== true).map((v) => v.slug);
+  report("participation solo true", badPart.length === 0, list(badPart));
+}
+
 // Resumen por artista
 const perArtist = new Map();
 for (const v of videos) perArtist.set(v.artistSlug, (perArtist.get(v.artistSlug) ?? 0) + 1);

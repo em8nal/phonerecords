@@ -33,6 +33,12 @@ export type Release = {
   cover?: string;
   /** Co-credited roster artists; release appears under their filter too. */
   featuredArtistSlugs?: string[];
+  /**
+   * El artista de `artistSlug` participa (feat., co-firma, productor o invitado) en una obra cuyo
+   * artista principal no es del roster (p. ej. "Diego de la Noche feat. Enrique Camhi"). En su ficha
+   * va en "Participaciones" y no en la discografía propia (02-12-2026). Sin valor = obra propia.
+   */
+  participation?: true;
   /** Pre-save / listen smart link (e.g. ONErpm). Drives the primary button on the release page. */
   smartLink?: string;
   // Sin campo `video`: el video de la ficha sale de lib/videos.ts (releaseVideo, 16c).

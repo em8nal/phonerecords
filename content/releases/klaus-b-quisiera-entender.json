@@ -4,6 +4,10 @@
   "title": "Quisiera Entender feat. Newen Afrobeat",
   "artistSlug": "klaus-b",
   "artistName": "Klaus B",
+  "featuredArtistSlugs": [
+    "newen-afrobeat",
+    "ecamhi"
+  ],
   "releaseDate": "2023-07-11",
   "year": 2023,
   "type": "single",

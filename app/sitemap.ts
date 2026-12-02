@@ -45,7 +45,7 @@ const STATIC_LASTMOD: Record<StaticPath, string | undefined> = {
   // deploy), así que no toma fechas de "Aparece en": una colaboración futura ya está listada desde
   // el deploy y su fecha no es un cambio de la página. Al sumar una, actualizar esta fecha.
   // p20 (28-11): el álbum de Klaus B entra en "Aparece en" de ecamhi.
-  "/artistas": "2026-11-28",
+  "/artistas": "2026-12-02", // "Aparece en" con participaciones (02-12)
   "/manifiesto": "2026-10-26",
   "/sello": "2026-10-29",
   "/servicios": "2026-10-26", // pendiente 18: fecha del commit que crea la página
@@ -53,7 +53,7 @@ const STATIC_LASTMOD: Record<StaticPath, string | undefined> = {
   "/videos": "2026-10-26",
   "/eventos": undefined,
   "/contacto": "2026-10-26",
-  "/privacidad": "2026-11-28", // p20: privacidad v2 (Ley 21.719), igual a LAST_UPDATED
+  "/privacidad": "2026-12-02", // P0-2: vigencia de la Ley 21.719 al 15-10-2027 (Ley 21.855), igual a LAST_UPDATED
   "/press-kit": "2026-11-28",
 };
 

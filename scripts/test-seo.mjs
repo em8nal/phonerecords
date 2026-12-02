@@ -494,7 +494,12 @@ for (const lang of LANGS) {
     const upSlugs = new Set(up.map((ev) => ev.slug));
     const g2026 = groups.find((g) => g.year === "2026");
     const rows = g2026?.list ?? [];
-    report(
+    // P0-6 (02-12-2026): las 7 fechas de Europa 2026 pasaron a `tentative` (6) y `cancelled` (Manchester),
+    // así que el archivo real queda vacío y la sección no se muestra. Si alguna vuelve a `scheduled`,
+    // la regla original (grupo 2026 con su título) vuelve a exigirse.
+    if (past.length === 0) {
+      report(`[${lang}] /eventos: sin fechas tocadas confirmadas, archivo vacío`, groups.length === 0, `${groups.length} grupos`);
+    } else report(
       `[${lang}] /eventos: archivo ${years.join(", ")} con "${isEs ? "Archivo · Europa 2026" : "Archive · Europe 2026"}", filas ascendentes y sin fechas próximas`,
       same(groups.map((g) => g.year), ["2026"]) &&
         g2026?.title === (isEs ? "Archivo · Europa 2026" : "Archive · Europe 2026") &&
@@ -588,9 +593,11 @@ for (const lang of LANGS) {
   const { getAppearances, rosterJsonLd, rosterDescription, appearanceDate } = await import("../app/[lang]/artistas/roster-index.ts");
   const ap = getAppearances();
   const bySlug = new Map(ap.map((a) => [a.artist.slug, a.releases.map((r) => r.slug)]));
-  // Regla, en las dos direcciones: r aparece bajo s ⇔ s está en r.featuredArtistSlugs y s ≠ r.artistSlug.
+  // Regla, en las dos direcciones: r aparece bajo s ⇔ (s está en r.featuredArtistSlugs y s ≠ r.artistSlug)
+  // o (s = r.artistSlug y r.participation), 02-12-2026.
   const expected = new Map();
   for (const r of releases) {
+    if (r.participation) expected.set(r.artistSlug, [...(expected.get(r.artistSlug) ?? []), r.slug]);
     for (const s of r.featuredArtistSlugs ?? []) {
       if (s === r.artistSlug) continue;
       expected.set(s, [...(expected.get(s) ?? []), r.slug]);
@@ -599,10 +606,10 @@ for (const lang of LANGS) {
   const missing = [...expected].flatMap(([s, slugs]) => slugs.filter((x) => !bySlug.get(s)?.includes(x)).map((x) => `${s}:${x}`));
   const extra = ap.flatMap((a) =>
     a.releases
-      .filter((r) => r.artistSlug === a.artist.slug || !(r.featuredArtistSlugs ?? []).includes(a.artist.slug))
+      .filter((r) => (r.artistSlug === a.artist.slug ? !r.participation : !(r.featuredArtistSlugs ?? []).includes(a.artist.slug)))
       .map((r) => `${a.artist.slug}:${r.slug}`),
   );
-  report("getAppearances: featuredArtistSlugs en las dos direcciones, sin apariciones propias", missing.length === 0 && extra.length === 0, list([...missing, ...extra]));
+  report("getAppearances: featuredArtistSlugs y participation en las dos direcciones, sin obra propia", missing.length === 0 && extra.length === 0, list([...missing, ...extra]));
   const unsorted = ap.filter((a) => a.releases.some((r, i) => i > 0 && a.releases[i - 1].releaseDate < r.releaseDate)).map((a) => a.artist.slug);
   report("getAppearances: de la más reciente a la más antigua", unsorted.length === 0, list(unsorted));
   const order = ap.map((a) => artists.findIndex((x) => x.slug === a.artist.slug));

@@ -10,12 +10,13 @@ import { LABEL_EMAIL } from "@/lib/schema";
 
 type LangParams = { lang: string };
 
-// Versión 2: lo que la Ley 21.719 exige informar desde el 01-12-2026 (redactada en el lote 4,
+// Versión 2: lo que la Ley 21.719 exige informar (redactada en el lote 4; la Ley 21.855, DO 23-11-2026,
+// movió su entrada en vigor al 15-10-2027, corregido el 02-12-2026;
 // carril Q; publicable desde el p20, carril W). Confirmado el 28-11-2026: GA4 conserva los datos
 // 14 meses y es la única analítica que pide consentimiento. LAST_UPDATED es el día en que se
 // publica esta versión (AAAA-MM-DD, medianoche UTC); `test-privacidad.mjs` exige que no esté en el
 // futuro. Lo que queda para la revisión legal está en carrilQ-report.md y carrilW-report.md.
-const LAST_UPDATED = "2026-11-28";
+const LAST_UPDATED = "2026-12-02";
 const POLICY_VERSION = "2";
 
 export async function generateMetadata(
@@ -28,8 +29,8 @@ export async function generateMetadata(
     path: "/privacidad",
     title: isEs ? "Política de privacidad" : "Privacy policy",
     description: isEs
-      ? "Qué datos tratamos, para qué y tus derechos según la Ley 19.628, con las modificaciones de la Ley 21.719 (rigen desde el 1 de diciembre de 2026)."
-      : "What data PHŌNÉ Records processes, why, and your rights under Chile's Law 19.628 as amended by Law 21.719 (in force from 1 December 2026) and the GDPR.",
+      ? "Qué datos tratamos, para qué y tus derechos según la Ley 19.628, con las modificaciones de la Ley 21.719, que rigen desde el 15 de octubre de 2027."
+      : "What data PHŌNÉ Records processes, why, and your rights under Chile's Law 19.628 as amended by Law 21.719 (in force from 15 October 2027) and the GDPR.",
   });
 }
 
@@ -37,7 +38,7 @@ const copy = {
   es: {
     eyebrow: "Política de privacidad",
     headline: "Datos personales,\nde forma transparente.",
-    intro: `Esta política explica qué datos personales tratamos cuando visitas phonerecords.cl o nos escribes, para qué y con qué base, cuánto tiempo los guardamos y cómo ejercer tus derechos. Sigue la Ley 19.628 de Chile, con las modificaciones de la Ley 21.719 (rigen desde el 1 de diciembre de 2026), y el Reglamento General de Protección de Datos (RGPD) de la Unión Europea cuando aplique.`,
+    intro: `Esta política explica qué datos personales tratamos cuando visitas phonerecords.cl o nos escribes, para qué y con qué base, cuánto tiempo los guardamos y cómo ejercer tus derechos. Sigue la Ley 19.628 de Chile, con las modificaciones de la Ley 21.719 (rigen desde el 15 de octubre de 2027, según la Ley 21.855), y el Reglamento General de Protección de Datos (RGPD) de la Unión Europea cuando aplique.`,
     backHome: "Volver al inicio",
     version: "Versión",
     lastUpdated: "Última actualización",
@@ -139,7 +140,7 @@ Gratuidad: la rectificación, la supresión y la oposición son siempre gratuita
       },
       {
         title: "9 · Agencia de Protección de Datos Personales",
-        body: `Si rechazamos tu solicitud o no te respondemos dentro del plazo, puedes reclamar ante la Agencia de Protección de Datos Personales dentro de 30 días hábiles desde que recibas nuestra respuesta negativa o desde que venza el plazo para responder.`,
+        body: `Desde el 15 de octubre de 2027, cuando rigen las modificaciones de la Ley 21.719, si rechazamos tu solicitud o no te respondemos dentro del plazo, puedes reclamar ante la Agencia de Protección de Datos Personales dentro de 30 días hábiles desde que recibas nuestra respuesta negativa o desde que venza el plazo para responder.`,
       },
       {
         title: "10 · Seguridad",
@@ -162,7 +163,7 @@ El sitio no está dirigido a menores de 14 años. Si sabemos que recibimos datos
   en: {
     eyebrow: "Privacy policy",
     headline: "Personal data,\ntransparently.",
-    intro: `This policy explains what personal data we process when you visit phonerecords.cl or write to us, why and on what legal basis, how long we keep it and how to exercise your rights. It follows Chile's Law 19.628, as amended by Law 21.719 (in force from 1 December 2026), and the European Union's General Data Protection Regulation (GDPR) where applicable.`,
+    intro: `This policy explains what personal data we process when you visit phonerecords.cl or write to us, why and on what legal basis, how long we keep it and how to exercise your rights. It follows Chile's Law 19.628, as amended by Law 21.719 (in force from 15 October 2027, under Law 21.855), and the European Union's General Data Protection Regulation (GDPR) where applicable.`,
     backHome: "Back to home",
     version: "Version",
     lastUpdated: "Last updated",
@@ -261,7 +262,7 @@ No charge: rectification, erasure and objection are always free; access is free 
       },
       {
         title: "9 · Personal Data Protection Agency",
-        body: `If we reject your request or do not reply in time, you can file a complaint with the Personal Data Protection Agency (Agencia de Protección de Datos Personales) within 30 business days of receiving our negative answer or of the deadline to reply expiring.`,
+        body: `From 15 October 2027, when the Law 21.719 amendments take effect, if we reject your request or do not reply in time, you can file a complaint with the Personal Data Protection Agency (Agencia de Protección de Datos Personales) within 30 business days of receiving our negative answer or of the deadline to reply expiring.`,
       },
       {
         title: "10 · Security",

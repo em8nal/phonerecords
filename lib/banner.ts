@@ -44,6 +44,12 @@ export type BannerEntry = {
   };
   /** Ruta relativa sin prefijo de idioma, p. ej. "/releases/slug". */
   secondaryHref: string;
+  /**
+   * Portada del lanzamiento (cuadrada, en color: la única excepción a la regla B/N del sitio es el
+   * arte de los lanzamientos). Se muestra junto al título para que el slide se lea como el disco y
+   * no como un single con la misma foto. Opcional.
+   */
+  cover?: { src: string; alt: Localized };
 };
 
 const IMAGE = {
@@ -75,15 +81,14 @@ const EN_VELA_IMAGE = {
   },
 };
 
-// Foto de prensa "KLAUS B 1" (31-10) en B/N: la única horizontal de la serie. Distinta de IMAGE para
-// que los dos slides de Klaus B de diciembre no repitan foto. El recorte móvil va alineado a la
-// derecha (el perfil de la izquierda queda fuera), así que el alt no nombra el perfil.
+// Cuadro oficial del videoclip de Un Rezo (dir. Matías Burgos), en B/N, desde el 02-12. Reemplaza la
+// foto de prensa usada hasta el 01-12. El recorte móvil 4:5 va centrado en la bailarina. Sin nombre en el alt: no se identifica a nadie por la cara.
 const UN_REZO_VIDEO_IMAGE = {
-  desktop: "/media/klaus-b/un-rezo-hero.jpg",
-  mobile: "/media/klaus-b/un-rezo-hero-mobile.jpg",
+  desktop: "/media/klaus-b/un-rezo-video-hero.jpg",
+  mobile: "/media/klaus-b/un-rezo-video-hero-mobile.jpg",
   alt: {
-    es: "Klaus B en una foto de exposición múltiple: su rostro se repite varias veces mientras gira la cabeza; camisa oscura sobre fondo negro, en blanco y negro",
-    en: "Klaus B in a multiple-exposure photo: his face repeats several times as he turns his head; dark shirt against a black background, in black and white",
+    es: "Cuadro del videoclip de Un Rezo: una bailarina con vestido largo entre los árboles de un bosque, en blanco y negro",
+    en: "Still from the Un Rezo music video: a dancer in a long dress among the trees of a forest, in black and white",
   },
 };
 
@@ -177,7 +182,7 @@ export const BANNER_ENTRIES: BannerEntry[] = [
     cta: {
       href: "https://orcd.co/npk70nb",
       beforeRelease: { es: "Pre-save", en: "Pre-save" },
-      afterRelease: { es: "Escuchar", en: "Listen" },
+      afterRelease: { es: "Escuchar single", en: "Listen to the single" },
     },
     secondaryHref: "/releases/newen-afrobeat-la-fuerza",
   },
@@ -240,8 +245,8 @@ export const BANNER_ENTRIES: BannerEntry[] = [
     secondaryHref: "/releases/klaus-b-un-rezo",
   },
   {
-    // Una Cuota De Caos (Klaus B) · primero desde el 20-11, sin fin. La portada no va como imagen:
-    // su título choca con el h2, el recorte 4:5 la corta y la regla del sitio es B/N.
+    // Una Cuota De Caos (Klaus B) · primero desde el 20-11, sin fin. La portada no va de fondo (su
+    // título choca con el h2 y el recorte 4:5 la corta): desde el 02-12 va chica junto al título (`cover`).
     slug: "klaus-b-una-cuota-de-caos",
     priority: 1,
     artist: "Klaus B",
@@ -251,13 +256,16 @@ export const BANNER_ENTRIES: BannerEntry[] = [
     startsAt: "2026-11-20T00:00:00-03:00",
     image: IMAGE,
     cta: {
-      // Relativo (se prefija el idioma): la ficha del álbum, que lleva a las plataformas. Si la
-      // ficha suma un smartLink (ONErpm), este href pasa a ser ese smartLink (test:banners, regla 4).
-      href: "/releases/klaus-b-una-cuota-de-caos",
-      beforeRelease: { es: "Escuchar el álbum", en: "Listen to the album" },
-      afterRelease: { es: "Escuchar el álbum", en: "Listen to the album" },
+      // Smart link de ONErpm del álbum (P0-3, 02-12), igual al `smartLink` de la ficha (test:banners, regla 4).
+      href: "https://onerpm.link/753190526191",
+      beforeRelease: { es: "Escuchar disco", en: "Listen to the album" },
+      afterRelease: { es: "Escuchar disco", en: "Listen to the album" },
     },
     secondaryHref: "/releases/klaus-b-una-cuota-de-caos",
+    cover: {
+      src: "/releases/klaus-b-una-cuota-de-caos.jpg",
+      alt: { es: "Portada del álbum Una Cuota De Caos", en: "Una Cuota De Caos album cover" },
+    },
   },
   {
     // Videoclip de Un Rezo (Klaus B, subido el 09-11) · segundo en diciembre, tras el álbum y antes
@@ -276,8 +284,8 @@ export const BANNER_ENTRIES: BannerEntry[] = [
     cta: {
       // Relativo: la ficha del video en el sitio (se prefija el idioma).
       href: "/videos/klaus-b-un-rezo",
-      beforeRelease: { es: "Ver el videoclip", en: "Watch the video" },
-      afterRelease: { es: "Ver el videoclip", en: "Watch the video" },
+      beforeRelease: { es: "Ver video", en: "Watch video" },
+      afterRelease: { es: "Ver video", en: "Watch video" },
     },
     secondaryHref: "/releases/klaus-b-un-rezo",
   },

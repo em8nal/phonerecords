@@ -1,4 +1,5 @@
 // GENERADO por scripts/content-index.mjs desde content/videos/*.json. No editar: pnpm content:index.
+import v_con_fusion_a_virar_mathias_kero from "../videos/con-fusion-a-virar-mathias-kero.json" with { type: "json" };
 import v_con_fusion_cuantas_veces from "../videos/con-fusion-cuantas-veces.json" with { type: "json" };
 import v_con_fusion_la_banca_oido_alterno from "../videos/con-fusion-la-banca-oido-alterno.json" with { type: "json" };
 import v_con_fusion_que_aburrido from "../videos/con-fusion-que-aburrido.json" with { type: "json" };
@@ -9,6 +10,7 @@ import v_ecamhi_not_my_birthday from "../videos/ecamhi-not-my-birthday.json" wit
 import v_ecamhi_planet_earth from "../videos/ecamhi-planet-earth.json" with { type: "json" };
 import v_gestosimple_klaus_b_desde_la_emisora_estudios_del_maipo from "../videos/gestosimple-klaus-b-desde-la-emisora-estudios-del-maipo.json" with { type: "json" };
 import v_gestosimple_klaus_b_el_rayo_mas_calido from "../videos/gestosimple-klaus-b-el-rayo-mas-calido.json" with { type: "json" };
+import v_gestosimple_klaus_b_elevame_estudio_vinilo from "../videos/gestosimple-klaus-b-elevame-estudio-vinilo.json" with { type: "json" };
 import v_gestosimple_klaus_b_requiem_estudios_del_maipo from "../videos/gestosimple-klaus-b-requiem-estudios-del-maipo.json" with { type: "json" };
 import v_gestosimple_klaus_b_viaje_sin_tiempo from "../videos/gestosimple-klaus-b-viaje-sin-tiempo.json" with { type: "json" };
 import v_klaus_b_destellos_de_ti from "../videos/klaus-b-destellos-de-ti.json" with { type: "json" };
@@ -29,9 +31,11 @@ import v_newen_afrobeat_voraz_kaliningrad_city_jazz from "../videos/newen-afrobe
 import v_newen_afrobeat_zombie_seun_kuti from "../videos/newen-afrobeat-zombie-seun-kuti.json" with { type: "json" };
 import v_rosario_lircay_a_ti from "../videos/rosario-lircay-a-ti.json" with { type: "json" };
 import v_rosario_lircay_behind_the_scenes_la_piel from "../videos/rosario-lircay-behind-the-scenes-la-piel.json" with { type: "json" };
+import v_rosario_lircay_final_de_temporada_joaquin_alvarez from "../videos/rosario-lircay-final-de-temporada-joaquin-alvarez.json" with { type: "json" };
 import v_rosario_lircay_ya_me_tienes_visualizer from "../videos/rosario-lircay-ya-me-tienes-visualizer.json" with { type: "json" };
 
 export const videoEntries: unknown[] = [
+  v_con_fusion_a_virar_mathias_kero,
   v_con_fusion_cuantas_veces,
   v_con_fusion_la_banca_oido_alterno,
   v_con_fusion_que_aburrido,
@@ -42,6 +46,7 @@ export const videoEntries: unknown[] = [
   v_ecamhi_planet_earth,
   v_gestosimple_klaus_b_desde_la_emisora_estudios_del_maipo,
   v_gestosimple_klaus_b_el_rayo_mas_calido,
+  v_gestosimple_klaus_b_elevame_estudio_vinilo,
   v_gestosimple_klaus_b_requiem_estudios_del_maipo,
   v_gestosimple_klaus_b_viaje_sin_tiempo,
   v_klaus_b_destellos_de_ti,
@@ -62,5 +67,6 @@ export const videoEntries: unknown[] = [
   v_newen_afrobeat_zombie_seun_kuti,
   v_rosario_lircay_a_ti,
   v_rosario_lircay_behind_the_scenes_la_piel,
+  v_rosario_lircay_final_de_temporada_joaquin_alvarez,
   v_rosario_lircay_ya_me_tienes_visualizer,
 ];

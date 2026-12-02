@@ -23,6 +23,8 @@ export type CatalogEntry = {
   cover?: string;
   /** Slug if the entry has a /releases/[slug] detail page; otherwise undefined. */
   releaseSlug?: string;
+  /** `artistSlug` solo participa (Release.participation): en su ficha va en "Participaciones". */
+  participation?: boolean;
   /** External storefront/streaming URL for lightweight entries (no detail page). */
   externalHref?: string;
   externalKind?: "buy" | "listen";
@@ -81,6 +83,7 @@ function buildAllEntries(): CatalogEntry[] {
     label: r.label,
     cover: r.cover,
     releaseSlug: r.slug,
+    ...(r.participation ? { participation: true } : {}),
     upcoming: isUpcoming(r.releaseDate),
   }));
 

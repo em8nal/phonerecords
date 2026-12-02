@@ -7,10 +7,10 @@
   "city": "Frick",
   "country": "Suiza",
   "countryCode": "CH",
-  "status": "scheduled",
+  "status": "tentative",
   "ticketsUrl": "https://marktfest.ch/programm/",
   "notes": {
-    "es": "Marktfest Frick 2026 · Meck-Bühne · 22:30–00:15. Pase 3 días desde CHF 20.",
-    "en": "Marktfest Frick 2026 · Meck-Bühne · 22:30–00:15. 3-day pass from CHF 20."
+    "es": "Marktfest Frick 2026 · Meck-Bühne · 22:30–00:15.",
+    "en": "Marktfest Frick 2026 · Meck-Bühne · 22:30–00:15."
   }
 }

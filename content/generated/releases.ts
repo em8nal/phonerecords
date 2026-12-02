@@ -5,13 +5,11 @@ import r_con_fusion_cuantas_veces from "../releases/con-fusion-cuantas-veces.jso
 import r_con_fusion_que_aburrido from "../releases/con-fusion-que-aburrido.json" with { type: "json" };
 import r_con_fusion_unos_besos from "../releases/con-fusion-unos-besos.json" with { type: "json" };
 import r_con_fusion_verdad from "../releases/con-fusion-verdad.json" with { type: "json" };
-import r_ecamhi_en_viaje from "../releases/ecamhi-en-viaje.json" with { type: "json" };
-import r_ecamhi_fake_love from "../releases/ecamhi-fake-love.json" with { type: "json" };
 import r_ecamhi_fake_money from "../releases/ecamhi-fake-money.json" with { type: "json" };
 import r_ecamhi_gaviotas from "../releases/ecamhi-gaviotas.json" with { type: "json" };
 import r_ecamhi_laruz from "../releases/ecamhi-laruz.json" with { type: "json" };
 import r_ecamhi_mad_summer from "../releases/ecamhi-mad-summer.json" with { type: "json" };
-import r_ecamhi_move_to from "../releases/ecamhi-move-to.json" with { type: "json" };
+import r_ecamhi_nova from "../releases/ecamhi-nova.json" with { type: "json" };
 import r_ecamhi_ofrenda_de_amor from "../releases/ecamhi-ofrenda-de-amor.json" with { type: "json" };
 import r_klaus_b_de_noche from "../releases/klaus-b-de-noche.json" with { type: "json" };
 import r_klaus_b_destellos_de_ti from "../releases/klaus-b-destellos-de-ti.json" with { type: "json" };
@@ -41,13 +39,11 @@ export const releaseEntries: unknown[] = [
   r_con_fusion_que_aburrido,
   r_con_fusion_unos_besos,
   r_con_fusion_verdad,
-  r_ecamhi_en_viaje,
-  r_ecamhi_fake_love,
   r_ecamhi_fake_money,
   r_ecamhi_gaviotas,
   r_ecamhi_laruz,
   r_ecamhi_mad_summer,
-  r_ecamhi_move_to,
+  r_ecamhi_nova,
   r_ecamhi_ofrenda_de_amor,
   r_klaus_b_de_noche,
   r_klaus_b_destellos_de_ti,

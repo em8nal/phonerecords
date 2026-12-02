@@ -6,6 +6,14 @@ const nextConfig = {
   htmlLimitedBots: /[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight|GPTBot|OAI-SearchBot|ChatGPT-User|PerplexityBot|Perplexity-User|ClaudeBot|Claude-SearchBot|Claude-User|CCBot/i,
   async redirects() {
     return [
+      // 02-12-2026 (pedido de Claudio): ecamhi construye su perfil como "ecamhi" y omite sus discos como
+      // Enrique Camhi (Move To y Fake Love salen; sus colaboraciones quedan). Su EP "en viaje" se llama
+      // "Nova". Ficha, subrutas (imagen OG) y ruta sin idioma, en un solo salto.
+      { source: "/:lang(es|en)/releases/ecamhi-en-viaje", destination: "/:lang/releases/ecamhi-nova", permanent: true },
+      { source: "/:lang(es|en)/releases/ecamhi-en-viaje/:path+", destination: "/:lang/releases/ecamhi-nova/:path+", permanent: true },
+      { source: "/releases/ecamhi-en-viaje", destination: "/es/releases/ecamhi-nova", permanent: true },
+      { source: "/:lang(es|en)/releases/:slug(ecamhi-move-to|ecamhi-fake-love)/:path*", destination: "/:lang/artistas/ecamhi", permanent: true },
+      { source: "/releases/:slug(ecamhi-move-to|ecamhi-fake-love)", destination: "/es/artistas/ecamhi", permanent: true },
       // Andrés Abrigo salió del roster (21-10-2026): sus URLs van al roster y al press kit.
       { source: "/:lang(es|en)/artistas/andres-abrigo", destination: "/:lang/artistas", permanent: true },
       { source: "/press/:lang(es|en)/andres-abrigo", destination: "/:lang/press-kit", permanent: true },

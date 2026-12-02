@@ -151,8 +151,8 @@ export default async function ArtistPage({
   const isEs = lang === "es";
   const bio = isEs ? artist.bio.es : artist.bio.en;
   const labels = isEs
-    ? { back: "Volver al roster", releases: "Discografía", links: "Enlaces", origin: "Origen", genre: "Género", stats: "Métricas", listenSpotify: "Escuchar en Spotify", catalogue: "Catálogo", viewRelease: "Ver release", listen: "Escuchar", buy: "Comprar", newTab: " (se abre en pestaña nueva)" }
-    : { back: "Back to roster", releases: "Discography", links: "Links", origin: "Origin", genre: "Genre", stats: "Metrics", listenSpotify: "Listen on Spotify", catalogue: "Catalogue", viewRelease: "View release", listen: "Listen", buy: "Buy", newTab: " (opens in new tab)" };
+    ? { back: "Volver al roster", releases: "Discografía", appearances: "Participaciones", links: "Enlaces", origin: "Origen", genre: "Género", stats: "Métricas", listenSpotify: "Escuchar en Spotify", catalogue: "Catálogo", viewRelease: "Ver release", listen: "Escuchar", buy: "Comprar", newTab: " (se abre en pestaña nueva)" }
+    : { back: "Back to roster", releases: "Discography", appearances: "Appearances", links: "Links", origin: "Origin", genre: "Genre", stats: "Metrics", listenSpotify: "Listen on Spotify", catalogue: "Catalogue", viewRelease: "View release", listen: "Listen", buy: "Buy", newTab: " (opens in new tab)" };
   const numberLocale = isEs ? "es-CL" : "en-US";
   const url = `https://phonerecords.cl/${lang}/artistas/${slug}`;
   const spotifyArtistId = extractSpotifyArtistId(artist.links);
@@ -163,6 +163,80 @@ export default async function ArtistPage({
   const hero = getArtistHero(slug);
   const portrait = getArtistPortrait(slug);
 
+  const renderEntry = (r: (typeof allEntries)[number]) => {
+                  const release = r.releaseSlug ? getRelease(r.releaseSlug) : undefined;
+                  const richActions = pickReleaseActions(release?.links, release?.smartLink);
+                  // Compose final listen + buy. Lightweight entries (no rich record) fall back to externalHref.
+                  let listenAction: ActionLink | undefined = richActions.listen;
+                  let buyAction: ActionLink | undefined = richActions.buy;
+                  if (!buyAction && r.externalHref && (r.externalKind ?? "buy") === "buy") {
+                    buyAction = { href: r.externalHref, kind: "buy" };
+                  }
+                  if (!listenAction && r.externalHref && r.externalKind === "listen") {
+                    listenAction = { href: r.externalHref, kind: "listen" };
+                  }
+                  const titleNode = (
+                    <span className="font-display text-lg group-hover:translate-x-1 transition-transform inline-block">
+                      {r.title}
+                    </span>
+                  );
+                  return (
+                    <div
+                      key={r.key}
+                      className="group grid grid-cols-12 gap-4 py-6 border-b border-foreground/10 hover:bg-foreground/[0.02] transition-colors px-2 -mx-2"
+                    >
+                      <div className="col-span-6 sm:col-span-2 font-mono text-sm text-muted-foreground self-center">
+                        {r.year || r.releaseDate.slice(0, 7)}
+                      </div>
+                      <div className="col-span-12 sm:col-span-5 order-3 sm:order-none">
+                        {r.releaseSlug ? (
+                          <Link href={`/${lang}/releases/${r.releaseSlug}`}>{titleNode}</Link>
+                        ) : (
+                          titleNode
+                        )}
+                        {(r.artistSlug !== slug || r.participation) && (
+                          <div className="text-sm text-muted-foreground mt-1">{r.artistName}</div>
+                        )}
+                        {r.format && r.format !== "—" && (
+                          <div className="text-sm text-muted-foreground mt-1">{r.format}</div>
+                        )}
+                      </div>
+                      <div className="col-span-12 sm:col-span-3 text-sm text-muted-foreground self-center order-4 sm:order-none">
+                        {r.label && <div className="font-mono text-xs uppercase tracking-wider">{r.label}</div>}
+                        {r.notes && <div className="mt-1">{r.notes}</div>}
+                      </div>
+                      <div className="col-span-6 sm:col-span-2 self-center order-2 sm:order-none">
+                        <div className="flex flex-col sm:items-end gap-1.5">
+                          {listenAction && (
+                            <a
+                              href={listenAction.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center gap-1.5 px-3.5 h-9 text-xs font-mono font-bold uppercase tracking-widest rounded-full bg-foreground text-background hover:bg-foreground/85 transition-colors w-full sm:w-auto"
+                            >
+                              <span aria-hidden="true">▶</span>
+                              {listenAction.href.includes("onerpm.link") && isUpcoming(r.releaseDate) ? "Pre-save" : labels.listen}
+                              <span className="sr-only">{` — ${r.title}${labels.newTab}`}</span>
+                            </a>
+                          )}
+                          {buyAction && (
+                            <a
+                              href={buyAction.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center gap-1.5 px-3.5 h-9 text-xs font-mono font-bold uppercase tracking-widest rounded-full border border-foreground/20 text-foreground hover:bg-foreground hover:text-background transition-colors w-full sm:w-auto"
+                            >
+                              {labels.buy}
+                              <span className="sr-only">{` — ${r.title}${labels.newTab}`}</span>
+                              <ExternalLink className="w-3 h-3" aria-hidden />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+  };
+
   // Schema.org JSON-LD: MusicGroup + BreadcrumbList for rich snippets.
   // @id estable e igual en ES y EN (la url sí va por idioma); el mismo que usa el
   // `member` del sello en la portada y el `byArtist` de las fichas de lanzamiento.
@@ -170,7 +244,10 @@ export default async function ArtistPage({
   const origin = splitOrigin(artist.origin);
   // `album` solo con los lanzamientos propios: las colaboraciones (otro artista
   // principal) ya cuelgan del grafo de ese artista.
-  const ownEntries = allEntries.filter((e) => e.artistSlug === slug);
+  // 02-12-2026: las participaciones (Release.participation, o figurar en featuredArtistSlugs de otro)
+  // van en su propia sección y no cuentan como obra propia.
+  const ownEntries = allEntries.filter((e) => e.artistSlug === slug && !e.participation);
+  const appearanceEntries = allEntries.filter((e) => !(e.artistSlug === slug && !e.participation));
   // Enlaces de la ficha + MusicBrainz y Wikidata (que no se muestran).
   const sameAs = artistSameAs(artist);
   const schema = {
@@ -450,8 +527,8 @@ export default async function ArtistPage({
             </section>
           )}
 
-          {/* Full discography — rich entries link to detail pages, lightweight ones don't */}
-          {allEntries.length > 0 ? (
+          {/* Discografía propia — rich entries link to detail pages, lightweight ones don't */}
+          {ownEntries.length > 0 ? (
             <section className="mb-20">
               <div className="flex items-baseline justify-between mb-12">
                 <h2 className="text-3xl lg:text-5xl font-display tracking-tight">
@@ -464,86 +541,32 @@ export default async function ArtistPage({
                   {labels.catalogue} →
                 </Link>
               </div>
-              <div className="border-t border-foreground/10">
-                {allEntries.map((r) => {
-                  const release = r.releaseSlug ? getRelease(r.releaseSlug) : undefined;
-                  const richActions = pickReleaseActions(release?.links, release?.smartLink);
-                  // Compose final listen + buy. Lightweight entries (no rich record) fall back to externalHref.
-                  let listenAction: ActionLink | undefined = richActions.listen;
-                  let buyAction: ActionLink | undefined = richActions.buy;
-                  if (!buyAction && r.externalHref && (r.externalKind ?? "buy") === "buy") {
-                    buyAction = { href: r.externalHref, kind: "buy" };
-                  }
-                  if (!listenAction && r.externalHref && r.externalKind === "listen") {
-                    listenAction = { href: r.externalHref, kind: "listen" };
-                  }
-                  const titleNode = (
-                    <span className="font-display text-lg group-hover:translate-x-1 transition-transform inline-block">
-                      {r.title}
-                    </span>
-                  );
-                  return (
-                    <div
-                      key={r.key}
-                      className="group grid grid-cols-12 gap-4 py-6 border-b border-foreground/10 hover:bg-foreground/[0.02] transition-colors px-2 -mx-2"
-                    >
-                      <div className="col-span-6 sm:col-span-2 font-mono text-sm text-muted-foreground self-center">
-                        {r.year || r.releaseDate.slice(0, 7)}
-                      </div>
-                      <div className="col-span-12 sm:col-span-5 order-3 sm:order-none">
-                        {r.releaseSlug ? (
-                          <Link href={`/${lang}/releases/${r.releaseSlug}`}>{titleNode}</Link>
-                        ) : (
-                          titleNode
-                        )}
-                        {r.artistSlug !== slug && (
-                          <div className="text-sm text-muted-foreground mt-1">{r.artistName}</div>
-                        )}
-                        {r.format && r.format !== "—" && (
-                          <div className="text-sm text-muted-foreground mt-1">{r.format}</div>
-                        )}
-                      </div>
-                      <div className="col-span-12 sm:col-span-3 text-sm text-muted-foreground self-center order-4 sm:order-none">
-                        {r.label && <div className="font-mono text-xs uppercase tracking-wider">{r.label}</div>}
-                        {r.notes && <div className="mt-1">{r.notes}</div>}
-                      </div>
-                      <div className="col-span-6 sm:col-span-2 self-center order-2 sm:order-none">
-                        <div className="flex flex-col sm:items-end gap-1.5">
-                          {listenAction && (
-                            <a
-                              href={listenAction.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-1.5 px-3.5 h-9 text-xs font-mono font-bold uppercase tracking-widest rounded-full bg-foreground text-background hover:bg-foreground/85 transition-colors w-full sm:w-auto"
-                            >
-                              <span aria-hidden="true">▶</span>
-                              {listenAction.href.includes("onerpm.link") && isUpcoming(r.releaseDate) ? "Pre-save" : labels.listen}
-                              <span className="sr-only">{` — ${r.title}${labels.newTab}`}</span>
-                            </a>
-                          )}
-                          {buyAction && (
-                            <a
-                              href={buyAction.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-1.5 px-3.5 h-9 text-xs font-mono font-bold uppercase tracking-widest rounded-full border border-foreground/20 text-foreground hover:bg-foreground hover:text-background transition-colors w-full sm:w-auto"
-                            >
-                              {labels.buy}
-                              <span className="sr-only">{` — ${r.title}${labels.newTab}`}</span>
-                              <ExternalLink className="w-3 h-3" aria-hidden />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+              <div className="border-t border-foreground/10">{ownEntries.map(renderEntry)}</div>
+            </section>
+          ) : null}
+
+          {/* Participaciones en obras de otros artistas (02-12-2026) */}
+          {appearanceEntries.length > 0 ? (
+            <section className="mb-20">
+              <div className="flex items-baseline justify-between mb-12">
+                <h2 className="text-3xl lg:text-5xl font-display tracking-tight">
+                  {labels.appearances}
+                </h2>
+                <Link
+                  href={`/${lang}/catalogo`}
+                  className="font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {labels.catalogue} →
+                </Link>
               </div>
+              <div className="border-t border-foreground/10">{appearanceEntries.map(renderEntry)}</div>
             </section>
           ) : null}
 
           {/* Videos del artista (hasta 6 facades), justo después de la discografía; null si no tiene */}
           <ArtistVideosSection artistSlug={slug} lang={uiLang} />
+          {/* Participaciones en videos de otros (02-12-2026); null si no tiene */}
+          <ArtistVideosSection artistSlug={slug} lang={uiLang} mode="appearances" />
         </article>
 
         {/* Grilla de cierre: los demás artistas del roster (plan §5.7.5) */}

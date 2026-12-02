@@ -150,7 +150,10 @@ export default async function VideoPage({
           name: "PHŌNÉ Records",
           logo: { "@type": "ImageObject", url: "https://phonerecords.cl/brand/phone-logotipo.png" },
         },
-        creator: { "@type": "MusicGroup", name: v.artistName, url: artistUrl },
+        // Participación (02-12-2026): la obra es de otro artista principal; el del roster va como contributor.
+        ...(v.participation
+          ? { contributor: { "@type": "MusicGroup", name: v.artistName, url: artistUrl } }
+          : { creator: { "@type": "MusicGroup", name: v.artistName, url: artistUrl } }),
         ...(release
           ? {
               about: {

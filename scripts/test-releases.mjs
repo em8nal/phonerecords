@@ -129,7 +129,7 @@ report("spotifyRefFromLinks ignora perfiles /artist/", artistOnly === null);
 // sección "Escuchar" lleva a todas las plataformas', "Qobuz (hi-res)".
 // - \b de JS solo reconoce ASCII: ninguna regex termina en una vocal con tilde seguida de \b.
 // - Fuera a propósito: "próximo", "upcoming", "prepara" y "actualmente". Describen proyectos sin
-//   fecha ("en viaje", 2027; "los próximos conciertos") que no caducan en un día conocido.
+//   fecha ("Nova", 2027; "los próximos conciertos") que no caducan en un día conocido.
 // - "llegará", "se lanzará", "se publicará" y "se estrenará" se exigen con tilde: sin ella son el
 //   pretérito de subjuntivo ("un día después de que la canción llegara a plataformas el 22 de
 //   octubre"), que narra algo ya pasado. "saldrá" y "estará" no tienen ese doble: van con o sin tilde.

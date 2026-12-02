@@ -1,0 +1,64 @@
+{
+  "slug": "gestosimple-klaus-b-elevame-estudio-vinilo",
+  "youtubeId": "6q11MDu5Efk",
+  "title": "Gestosimple & Klaus B - ELÉVAME Feat Senciyo Samuel Huiza / Vivo en Estudio Vinilo",
+  "displayTitle": {
+    "es": "Elévame (con Gestosimple), en vivo en Estudio Vinilo",
+    "en": "Elévame (with Gestosimple), live at Estudio Vinilo"
+  },
+  "artistSlug": "klaus-b",
+  "artistName": "Klaus B",
+  "kind": "sesion",
+  "date": "2024-01-18",
+  "recordedYear": 2023,
+  "durationSec": 312,
+  "featuredArtistSlugs": [
+    "ecamhi"
+  ],
+  "description": {
+    "es": "Sesión en vivo de \"Elévame\", tema del dúo Gestosimple & Klaus B con la voz de Senciyo Samuel Huiza, grabada en diciembre de 2023 en Estudio Vinilo y publicada el 18 de enero de 2024 en el canal del dúo.\n\nGestosimple rapea y Klaus B toca saxo alto, produce y mezcla. Completan la banda ecamhi en trompeta, Felamusic en teclados, José Ignacio Toledo en guitarra eléctrica y Benjamín Astroza en bajo. Las cámaras son de Daniela Rakos, Cristián Gáspar y Tomás Marinkovic, con sonido en vivo de Ángel Marín e iluminación de Martín Feres.\n\nEs la misma sala donde Klaus B grabó después, en 2026, su álbum Una Cuota De Caos.",
+    "en": "Live session of \"Elévame\", a track by the duo Gestosimple & Klaus B with vocals by Senciyo Samuel Huiza, recorded in December 2023 at Estudio Vinilo and published on January 18, 2024 on the duo's channel.\n\nGestosimple raps while Klaus B plays alto saxophone, produces and mixes. The band is completed by ecamhi on trumpet, Felamusic on keys, José Ignacio Toledo on electric guitar and Benjamín Astroza on bass. Daniela Rakos, Cristián Gáspar and Tomás Marinkovic shot it, with live sound by Ángel Marín and lighting by Martín Feres.\n\nIt is the same room where Klaus B later recorded his 2026 album Una Cuota De Caos."
+  },
+  "credits": [
+    {
+      "role": "Rap",
+      "name": "Gestosimple"
+    },
+    {
+      "role": "Saxo alto, producción y mezcla",
+      "name": "Klaus B"
+    },
+    {
+      "role": "Voz",
+      "name": "Senciyo Samuel Huiza"
+    },
+    {
+      "role": "Trompeta",
+      "name": "ecamhi"
+    },
+    {
+      "role": "Teclados",
+      "name": "Felamusic"
+    },
+    {
+      "role": "Guitarra eléctrica",
+      "name": "José Ignacio Toledo"
+    },
+    {
+      "role": "Bajo eléctrico",
+      "name": "Benjamín Astroza"
+    },
+    {
+      "role": "Cámaras",
+      "name": "Daniela Rakos, Cristián Gáspar, Tomás Marinkovic"
+    },
+    {
+      "role": "Sonido en vivo",
+      "name": "Ángel Marín"
+    },
+    {
+      "role": "Iluminación",
+      "name": "Martín Feres"
+    }
+  ]
+}

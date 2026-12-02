@@ -12,7 +12,8 @@ export type Appearance = { artist: Artist; releases: Release[] };
 
 /**
  * "Aparece en": por artista del roster (en el orden de `artists`), los lanzamientos de otros
- * artistas donde figura en `featuredArtistSlugs`, del más reciente al más antiguo. Un artista
+ * artistas donde figura en `featuredArtistSlugs`, más los suyos marcados `participation` (obra de
+ * un artista principal fuera del roster, 02-12-2026), del más reciente al más antiguo. Un artista
  * nunca "aparece" en un lanzamiento propio, y los artistas sin apariciones no se listan.
  */
 export function getAppearances(): Appearance[] {
@@ -20,7 +21,11 @@ export function getAppearances(): Appearance[] {
     .map((artist) => ({
       artist,
       releases: releases
-        .filter((r) => r.artistSlug !== artist.slug && (r.featuredArtistSlugs ?? []).includes(artist.slug))
+        .filter((r) =>
+          r.artistSlug === artist.slug
+            ? Boolean(r.participation)
+            : (r.featuredArtistSlugs ?? []).includes(artist.slug),
+        )
         // ISO (también parcial: "2023", "2026-04") ordena bien como texto; empate → orden de los datos.
         .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate)),
     }))
