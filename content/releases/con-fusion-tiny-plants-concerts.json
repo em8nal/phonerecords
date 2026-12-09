@@ -1,0 +1,60 @@
+{
+  "slug": "con-fusion-tiny-plants-concerts",
+  "order": 420,
+  "title": "Tiny Plants Concerts",
+  "artistSlug": "con-fusion",
+  "artistName": "Fat Lady, Con.fusión & Fat Jota feat. Epilef.rabi",
+  "releaseDate": "2023-12-02",
+  "year": 2023,
+  "type": "live",
+  "format": "EP en vivo · 4 temas · digital",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/97/35/39/973539c1-a2a0-2b46-6dc8-c2fb1205d65c/0.jpg/1000x1000bb.jpg",
+  "description": {
+    "es": "EP en vivo de cuatro temas a nombre de Fat Lady, Con.fusión y Fat Jota, con Epilef.rabi como invitado, publicado el 2 de diciembre de 2023 (℗ 2023 Fat Jota). Los temas son \"Vuelo\", \"Aua\", \"Lento\" y \"Lo Que Ves\", en el mismo orden del set de Con.fusión con Fat Jota en el capítulo 05 de Tiny Plants Concerts, grabado el 21 de octubre de 2023 en Casa Hiedra según la descripción del video oficial del ciclo.\n\nReúne canciones de la etapa con Fat Jota: \"Lento\" y \"Vuelo\" vienen del EP \"Verdad\" (2018), \"Aua\" es el single \"Aüa\" (2021) y \"Lo Que Ves\" abre \"Señales\" (2022), el disco de Fat Jota en el que Con.fusión es invitada.",
+    "en": "Four-track live EP credited to Fat Lady, Con.fusión and Fat Jota, with Epilef.rabi as a guest, released on December 2, 2023 (℗ 2023 Fat Jota). The tracks are \"Vuelo\", \"Aua\", \"Lento\" and \"Lo Que Ves\", in the same order as the set by Con.fusión with Fat Jota in chapter 05 of Tiny Plants Concerts, recorded on October 21, 2023 at Casa Hiedra according to the description of the series' official video.\n\nIt gathers songs from the period with Fat Jota: \"Lento\" and \"Vuelo\" come from the EP \"Verdad\" (2018), \"Aua\" is the single \"Aüa\" (2021) and \"Lo Que Ves\" opens \"Señales\" (2022), the Fat Jota album on which Con.fusión is a guest."
+  },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "Vuelo",
+      "duration": "3:40",
+      "guests": [
+        "Epilef.rabi"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Aua",
+      "duration": "4:11",
+      "guests": [
+        "Epilef.rabi"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Lento",
+      "duration": "3:53",
+      "guests": [
+        "Epilef.rabi"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Lo Que Ves",
+      "duration": "4:42",
+      "guests": [
+        "Epilef.rabi"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/tiny-plants-concerts-feat-epilef-rabi-ep/1719156631"
+    },
+    {
+      "label": "Spotify",
+      "href": "https://open.spotify.com/album/0FRTRra2YAGxjResoCScGS"
+    }
+  ]
+}

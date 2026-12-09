@@ -1,0 +1,44 @@
+{
+  "slug": "rosario-lircay-a-ti",
+  "order": 11,
+  "title": "a ti",
+  "artistSlug": "rosario-lircay",
+  "artistName": "Rosario Lircay",
+  "releaseDate": "2026-06-26",
+  "year": 2026,
+  "type": "single",
+  "format": "Single · digital",
+  "label": "seda.wav",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/8c/c1/188cc1b3-279c-abff-6810-5054fb6627d0/artwork.jpg/1000x1000bb.jpg",
+  "description": {
+    "es": "\"a ti\" es un single de Rosario Lircay publicado el 26 de junio de 2026 por seda.wav (℗ 2026 seda.wav). Es un solo tema de 3:05 y el segundo adelanto de \"La Piel\", su álbum debut, entre \"ya me tienes\" (abril de 2026) y \"En Vela\" (23 de octubre de 2026), su primer lanzamiento con PHŌNÉ Records.\n\nSu videoclip oficial se publicó el 25 de julio de 2026 en el canal de la artista. En los metadatos de las plataformas, Pablo Trangol y Chalo Gonzalez figuran acreditados junto a ella.",
+    "en": "\"a ti\" is a single by Rosario Lircay, released on June 26, 2026 on seda.wav (℗ 2026 seda.wav). It is a single track of 3:05 and the second single from \"La Piel\", her debut album, between \"ya me tienes\" (April 2026) and \"En Vela\" (October 23, 2026), her first release with PHŌNÉ Records.\n\nIts official music video was published on July 25, 2026 on the artist's channel. In the platforms' metadata, Pablo Trangol and Chalo Gonzalez are credited alongside her."
+  },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "a ti",
+      "duration": "3:05"
+    }
+  ],
+  "credits": [
+    {
+      "role": "℗",
+      "name": "2026 seda.wav"
+    }
+  ],
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/a-ti-single/6780959605"
+    },
+    {
+      "label": "Spotify",
+      "href": "https://open.spotify.com/album/22OFWwmhHWWOiHIxrzGmjL"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/watch?v=7HFurHmwCcs"
+    }
+  ]
+}

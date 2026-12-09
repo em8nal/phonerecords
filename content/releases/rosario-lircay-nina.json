@@ -1,0 +1,44 @@
+{
+  "slug": "rosario-lircay-nina",
+  "order": 13,
+  "title": "Nina",
+  "artistSlug": "rosario-lircay",
+  "artistName": "Rosario Lircay",
+  "releaseDate": "2020-10-02",
+  "year": 2020,
+  "type": "single",
+  "format": "Single · digital",
+  "label": "Fat Jota",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c2/b4/ba/c2b4ba5c-a2f7-6655-c76c-46e3bc19512f/0.jpg/1000x1000bb.jpg",
+  "description": {
+    "es": "\"Nina\" es un single de Rosario Lircay publicado el 2 de octubre de 2020 por Fat Jota (℗ 2020 Fat Jota). Es un solo tema de 4:26 y el lanzamiento más antiguo a su nombre en las plataformas. Según los metadatos de la distribuidora, la producción es de Felipe Catrilef.",
+    "en": "\"Nina\" is a single by Rosario Lircay, released on October 2, 2020 on Fat Jota (℗ 2020 Fat Jota). It is a single track of 4:26 and the earliest release under her name on streaming platforms. According to the distributor's metadata, it was produced by Felipe Catrilef."
+  },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "Nina",
+      "duration": "4:26"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Producción",
+      "name": "Felipe Catrilef"
+    },
+    {
+      "role": "℗",
+      "name": "2020 Fat Jota"
+    }
+  ],
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/nina-single/1530783846"
+    },
+    {
+      "label": "Spotify",
+      "href": "https://open.spotify.com/album/7gSEfFNoA1G44u5eZVjpkp"
+    }
+  ]
+}

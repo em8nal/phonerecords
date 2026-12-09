@@ -8,7 +8,7 @@
   "year": 2025,
   "type": "single",
   "format": "Single · digital",
-  "cover": "https://f4.bcbits.com/img/a4131860185_10.jpg",
+  "cover": "/releases/klaus-b-those-days-far-away.jpg",
   "description": {
     "es": "Single co-producido con Lister Rossel (Mr.Li, Londres), con MC Seven Star (Orlando) y MC Racecar (París) como voces invitadas. Mueve el catálogo de Klaus hacia el formato hip-hop colaborativo trans-continental: tres ciudades, tres voces, una base hecha en Santiago. Master de Sebastián Pangal y Klaus B. Anuncia la dirección del proyecto post-mixtape Memorias y consolida la red internacional alrededor del sonido neo-soul jazz de Klaus.",
     "en": "Single co-produced with Lister Rossel (Mr.Li, London), with MC Seven Star (Orlando) and MC Racecar (Paris) as guest vocalists. Moves Klaus's catalogue toward trans-continental collaborative hip-hop: three cities, three voices, one base made in Santiago. Mastering by Sebastián Pangal and Klaus B. Announces the project's direction post-Memorias mixtape and consolidates the international network around Klaus's neo-soul jazz sound."
@@ -50,7 +50,11 @@
   "links": [
     {
       "label": "Bandcamp",
-      "href": "https://klausb.bandcamp.com/track/those-days-far-away-feat-mr-li-seven-star-racecar"
+      "href": "https://klausb.bandcamp.com/track/those-days-far-away"
+    },
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/us/album/those-days-far-away-feat-seven-star-racecar-single/1851332345"
     },
     {
       "label": "Spotify",

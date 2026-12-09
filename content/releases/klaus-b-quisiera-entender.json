@@ -12,10 +12,10 @@
   "year": 2023,
   "type": "single",
   "format": "Single · digital",
-  "cover": "https://f4.bcbits.com/img/a2824675677_10.jpg",
+  "cover": "/releases/klaus-b-quisiera-entender.jpg",
   "description": {
-    "es": "Single producido entre 2022 y 2023, después de los viajes en gira de Newen Afrobeat a Lagos. Reúne la sección de bronces completa de Newen —incluido ecamhi en trompeta— sobre una base hip-hop jazz que Klaus construye desde el vocoder y la flauta. Es el cruce más explícito entre el universo afrobeat de Newen y el lenguaje neo-soul instrumental de Klaus, y uno de los primeros singles que tematiza la conexión entre ambos proyectos.",
-    "en": "Single produced between 2022 and 2023, after Newen Afrobeat's touring trips to Lagos. Gathers Newen's full brass section — including ecamhi on trumpet — over a hip-hop jazz base Klaus builds from vocoder and flute. The most explicit crossing between Newen's afrobeat universe and Klaus's instrumental neo-soul language, and one of the first singles to thematize the connection between both projects."
+    "es": "Single producido entre 2022 y 2023, después de los viajes en gira de Newen Afrobeat a Lagos. Reúne la sección de bronces completa de Newen —incluido ecamhi en trompeta— sobre una base hip-hop jazz que Klaus construye desde el vocoder y el saxo alto. Es el cruce más explícito entre el universo afrobeat de Newen y el lenguaje neo-soul instrumental de Klaus, y uno de los primeros singles que tematiza la conexión entre ambos proyectos.",
+    "en": "Single produced between 2022 and 2023, after Newen Afrobeat's touring trips to Lagos. Gathers Newen's full brass section — including ecamhi on trumpet — over a hip-hop jazz base Klaus builds from vocoder and alto sax. The most explicit crossing between Newen's afrobeat universe and Klaus's instrumental neo-soul language, and one of the first singles to thematize the connection between both projects."
   },
   "credits": [
     {
@@ -66,7 +66,11 @@
   "links": [
     {
       "label": "Bandcamp",
-      "href": "https://klausb.bandcamp.com/track/quisiera-entender-feat-newen-afrobeat"
+      "href": "https://klausb.bandcamp.com/track/quisiera-entender"
+    },
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/us/album/quisiera-entender-feat-newen-afrobeat-single/1717534526"
     },
     {
       "label": "Spotify",

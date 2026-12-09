@@ -306,14 +306,12 @@ const NEUTRAL = [
 // Textos actuales de los estrenos de 2026 (lib/releases.ts y lib/videos.ts, corrección del 29-10):
 // tienen que existir tal cual en los datos (se comprueba abajo, con temporalFields) y pasar limpios.
 const NEUTRAL_DATA = [
-  'y su primer lanzamiento con PHŌNÉ Records, publicado el viernes 23 de octubre de 2026; el enlace de la sección "Escuchar" lleva a todas las plataformas.',
-  'and her first release with PHŌNÉ Records, published on Friday, October 23, 2026; the link in the "Listen" section takes you to all platforms.',
-  '"La Fuerza" es un single de Newen Afrobeat editado con PHŌNÉ Records, con fecha de lanzamiento el viernes 30 de octubre de 2026.',
-  "El tema dura 4:44 y se publica como single digital, también en alta resolución (24 bits / 48 kHz) en Qobuz.",
-  'El enlace de la sección "Escuchar" lleva a todas las plataformas.',
-  '"La Fuerza" ("The Force") is a single by Newen Afrobeat on PHŌNÉ Records, with a release date of Friday, October 30, 2026.',
-  "The track runs 4:44 and is released as a digital single, also in high resolution (24-bit / 48 kHz) on Qobuz.",
-  'The link in the "Listen" section takes you to all platforms.',
+  'y su primer lanzamiento con PHŌNÉ Records, publicado el viernes 23 de octubre de 2026.',
+  'and her first release with PHŌNÉ Records, published on Friday, October 23, 2026.',
+  '"La Fuerza" es un single de Newen Afrobeat editado con PHŌNÉ Records y publicado el viernes 30 de octubre de 2026.',
+  "El tema dura 4:44 y salió como single digital, también en alta resolución (24 bits / 48 kHz) en Qobuz.",
+  '"La Fuerza" ("The Force") is a single by Newen Afrobeat on PHŌNÉ Records, released on Friday, October 30, 2026.',
+  "The track runs 4:44 and came out as a digital single, also in high resolution (24-bit / 48 kHz) on Qobuz.",
   // p20: Un Rezo en pasado, con el álbum ya publicado y el videoclip del 09-11.
   '"Un Rezo" es un single de Klaus B publicado el jueves 5 de noviembre de 2026, dos semanas después de "Destellos de ti".',
   'Fue el segundo adelanto del álbum "Una Cuota De Caos", publicado el viernes 20 de noviembre de 2026, en el que ocupa el séptimo lugar.',

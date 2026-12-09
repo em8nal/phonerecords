@@ -32,9 +32,11 @@ import v_newen_afrobeat_upside_down_tony_allen_paris_2015 from "../videos/newen-
 import v_newen_afrobeat_voraz_kaliningrad_city_jazz from "../videos/newen-afrobeat-voraz-kaliningrad-city-jazz.json" with { type: "json" };
 import v_newen_afrobeat_zombie_seun_kuti from "../videos/newen-afrobeat-zombie-seun-kuti.json" with { type: "json" };
 import v_rosario_lircay_a_ti from "../videos/rosario-lircay-a-ti.json" with { type: "json" };
+import v_rosario_lircay_bajo_el_sol_celeste_shaw from "../videos/rosario-lircay-bajo-el-sol-celeste-shaw.json" with { type: "json" };
 import v_rosario_lircay_behind_the_scenes_la_piel from "../videos/rosario-lircay-behind-the-scenes-la-piel.json" with { type: "json" };
 import v_rosario_lircay_en_vela from "../videos/rosario-lircay-en-vela.json" with { type: "json" };
 import v_rosario_lircay_final_de_temporada_joaquin_alvarez from "../videos/rosario-lircay-final-de-temporada-joaquin-alvarez.json" with { type: "json" };
+import v_rosario_lircay_sentimental_joaquin_alvarez from "../videos/rosario-lircay-sentimental-joaquin-alvarez.json" with { type: "json" };
 import v_rosario_lircay_tu_mirar_neyun from "../videos/rosario-lircay-tu-mirar-neyun.json" with { type: "json" };
 import v_rosario_lircay_ya_me_tienes_visualizer from "../videos/rosario-lircay-ya-me-tienes-visualizer.json" with { type: "json" };
 
@@ -72,9 +74,11 @@ export const videoEntries: unknown[] = [
   v_newen_afrobeat_voraz_kaliningrad_city_jazz,
   v_newen_afrobeat_zombie_seun_kuti,
   v_rosario_lircay_a_ti,
+  v_rosario_lircay_bajo_el_sol_celeste_shaw,
   v_rosario_lircay_behind_the_scenes_la_piel,
   v_rosario_lircay_en_vela,
   v_rosario_lircay_final_de_temporada_joaquin_alvarez,
+  v_rosario_lircay_sentimental_joaquin_alvarez,
   v_rosario_lircay_tu_mirar_neyun,
   v_rosario_lircay_ya_me_tienes_visualizer,
 ];

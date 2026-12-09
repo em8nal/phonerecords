@@ -1,0 +1,45 @@
+{
+  "slug": "rosario-lircay-bajo-el-sol-en-vivo",
+  "order": 16,
+  "title": "Bajo el Sol (En Vivo)",
+  "artistSlug": "rosario-lircay",
+  "artistName": "David Deflores & Celeste Shaw feat. Natalia Ramirez, Javi Vinot, Rosario Lircay, Manuela Paz, Francisca Schmidt, Stefania Tomarello & Julia Grisenti",
+  "releaseDate": "2020-12-11",
+  "year": 2020,
+  "type": "single",
+  "format": "Single · digital",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d7/29/0c/d7290cc1-265b-b3c9-fd74-67a89476c1a9/195448926002.jpg/1000x1000bb.jpg",
+  "participation": true,
+  "description": {
+    "es": "Single en vivo de David Deflores y Celeste Shaw, publicado en las plataformas el 11 de diciembre de 2020 (℗ 2020 David Deflores), con Rosario Lircay entre las siete cantoras que acredita el título como invitadas. Según la descripción del video oficial, la música es de David Deflores y la letra de David Deflores y Celeste Shaw; se grabó en plano secuencia de video y audio, con arreglo de voces de Celeste Shaw y Diego Calderón. Dura 4:19. En la obra de Rosario es una participación en la canción de otros artistas.",
+    "en": "Live single by David Deflores and Celeste Shaw, released on digital platforms on December 11, 2020 (℗ 2020 David Deflores), with Rosario Lircay among the seven singers credited as guests in the title. According to the official video's description, the music is by David Deflores and the lyrics by David Deflores and Celeste Shaw; it was recorded as a single take of video and audio, with vocal arrangements by Celeste Shaw and Diego Calderón. It runs 4:19. In Rosario's catalogue it is an appearance on a song by other artists."
+  },
+  "credits": [
+    {
+      "role": "Música",
+      "name": "David Deflores"
+    },
+    {
+      "role": "Letra",
+      "name": "David Deflores, Celeste Shaw"
+    },
+    {
+      "role": "Arreglo de voces",
+      "name": "Celeste Shaw, Diego Calderón"
+    },
+    {
+      "role": "Audio",
+      "name": "Rodrigo Batarce"
+    },
+    {
+      "role": "Mezcla",
+      "name": "Antu Sekai"
+    }
+  ],
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/bajo-el-sol-en-vivo-feat-natalia-ramirez-javi-vinot/1540510616"
+    }
+  ]
+}

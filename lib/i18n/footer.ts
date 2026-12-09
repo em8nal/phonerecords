@@ -36,7 +36,7 @@ export const footer = {
     newsletterBlurb: "Releases and shows, before anyone else.",
     socialLabel: "Label social media",
     opensInNewTab: "(opens in new tab)",
-    copyright: "© 2026 PHŌNÉ Records. All rights reserved.",
+    copyright: "© {year} PHŌNÉ Records. All rights reserved.",
   },
   // Misma forma que `en` (lo exigen TranslationsShapeCheck y test:i18n).
   es: {
@@ -73,6 +73,6 @@ export const footer = {
     newsletterBlurb: "Lanzamientos y conciertos, antes que nadie.",
     socialLabel: "Redes del sello",
     opensInNewTab: "(se abre en pestaña nueva)",
-    copyright: "© 2026 PHŌNÉ Records. Todos los derechos reservados.",
+    copyright: "© {year} PHŌNÉ Records. Todos los derechos reservados.",
   },
 } as const;

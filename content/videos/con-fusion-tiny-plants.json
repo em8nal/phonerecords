@@ -12,8 +12,24 @@
   "kind": "sesion",
   "date": "2026-06-29",
   "durationSec": 1008,
+  "recordedYear": 2023,
+  "releaseSlug": "con-fusion-tiny-plants-concerts",
   "description": {
-    "es": "Sesión en vivo de Con.fusión y Fat Jota para Tiny Plants Concerts, según indica el título del video. Dura casi 17 minutos y se publicó en el canal de la artista el 29 de junio de 2026, el día en que subió buena parte de su archivo. El video no trae descripción, créditos ni fecha de grabación, así que no se puede fijar cuándo se tocó ni describir su realización.\n\nMuestra a la dupla Con.fusión y Fat Jota tocando en vivo con el repertorio de su etapa de lo-fi hip hop. Junto con \"Zul Marino\", filmado en Europa en 2022, es parte de lo publicado de esa colaboración en el canal.\n\nPara quien llega desde \"Cuántas veces\", es la mejor forma de escuchar de dónde viene la voz del proyecto.",
-    "en": "Live session by Con.fusión and Fat Jota for Tiny Plants Concerts, as the video's title states. It runs almost 17 minutes and was published on the artist's channel on June 29, 2026, the day she uploaded a large part of her archive. The video carries no description, credits or recording date, so when it was played cannot be established, nor can its production be described.\n\nIt shows the Con.fusión and Fat Jota duo playing live with the repertoire of their lo-fi hip hop period. Together with \"Zul Marino\", shot in Europe in 2022, it is part of what has been published of that collaboration on the channel.\n\nFor anyone arriving from \"Cuántas veces\", it is the best way to hear where the project's voice comes from."
-  }
+    "es": "Sesión en vivo de Con.fusión con Fat Jota para Tiny Plants Concerts, un ciclo de conciertos íntimos entre \"plantas diminutas\". Se grabó el 21 de octubre de 2023 en Casa Hiedra, en el capítulo 05 del ciclo, según la descripción del video original, que el canal Tiny Plants Concerts publicó el 24 de noviembre de 2023. Esta copia, de la misma duración, se subió al canal de la artista el 29 de junio de 2026.\n\nEl set tiene cuatro temas: \"Vuelo\", \"Aüa\", \"Lento\" y \"Lo que ves\". Los mismos cuatro, en ese orden, forman el EP en vivo \"Tiny Plants Concerts\", publicado el 2 de diciembre de 2023 a nombre de Fat Lady, Con.fusión y Fat Jota, con Epilef.rabi como invitado.\n\nLa dirección audiovisual y la edición son de Roberto Ormazábal; el registro y el sonido en vivo, de Rodrigo Muñoz y Rodolfo Gonzales, y la gestión y la producción general, de Mario Ormazábal.",
+    "en": "Live session by Con.fusión with Fat Jota for Tiny Plants Concerts, a series of intimate concerts among \"tiny plants\". It was recorded on October 21, 2023 at Casa Hiedra, in chapter 05 of the series, according to the description of the original video, which the Tiny Plants Concerts channel published on November 24, 2023. This copy, of the same length, was uploaded to the artist's channel on June 29, 2026.\n\nThe set has four songs: \"Vuelo\", \"Aüa\", \"Lento\" and \"Lo que ves\". The same four, in that order, make up the live EP \"Tiny Plants Concerts\", released on December 2, 2023 under the names of Fat Lady, Con.fusión and Fat Jota, with Epilef.rabi as a guest.\n\nAudiovisual direction and editing are by Roberto Ormazábal; live recording and sound by Rodrigo Muñoz and Rodolfo Gonzales, and management and general production by Mario Ormazábal."
+  },
+  "credits": [
+    {
+      "role": "Dirección audiovisual y edición",
+      "name": "Roberto Ormazábal"
+    },
+    {
+      "role": "Registro y sonido en vivo",
+      "name": "Rodrigo Muñoz y Rodolfo Gonzales"
+    },
+    {
+      "role": "Gestión y producción general",
+      "name": "Mario Ormazábal"
+    }
+  ]
 }

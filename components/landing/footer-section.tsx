@@ -18,6 +18,12 @@ const LABEL_SOCIAL = [
 // ("/sello" → "/es/sello", "#features" → "/es#features").
 const localize = (lang: Language, href: string) => `/${lang}${href}`;
 
+// Año del © en hora de Santiago, calculado al renderizar (09-12-2026: antes era "2026" fijo y
+// vencía el 01-01). La página estática puede traer el año del último render; el cliente lo corrige
+// al hidratar, por eso el <p> lleva suppressHydrationWarning.
+const YEAR_FORMAT = new Intl.DateTimeFormat("en-US", { timeZone: "America/Santiago", year: "numeric" });
+const currentYear = () => YEAR_FORMAT.format(new Date());
+
 // Foco visible en el rojo PHŌNÉ (único acento). Enlaces: ≥24 px de alto táctil.
 const FOCUS =
   "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-background";
@@ -117,8 +123,8 @@ export function FooterSection() {
 
         {/* Barra inferior */}
         <div className="py-8 border-t border-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-base text-muted-foreground">
-            {t.footer.copyright}
+          <p className="text-base text-muted-foreground" suppressHydrationWarning>
+            {t.footer.copyright.replace("{year}", currentYear())}
           </p>
 
           <p className="text-base text-muted-foreground">Santiago de Chile</p>

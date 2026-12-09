@@ -1,0 +1,50 @@
+{
+  "slug": "rosario-lircay-sentimental-joaquin-alvarez",
+  "youtubeId": "0qM1n4y31n0",
+  "title": "Joaquin Alvarez - Sentimental (videoclip 2019)",
+  "displayTitle": {
+    "es": "Sentimental (de Joaquín Álvarez)",
+    "en": "Sentimental (by Joaquín Álvarez)"
+  },
+  "artistSlug": "rosario-lircay",
+  "artistName": "Rosario Lircay",
+  "kind": "videoclip",
+  "date": "2019-08-23",
+  "durationSec": 221,
+  "releaseSlug": "rosario-lircay-paisajes-de-un-futuro",
+  "participation": true,
+  "description": {
+    "es": "Videoclip de \"Sentimental\", canción de Joaquín Álvarez, publicado el 23 de agosto de 2019 en el canal del autor, un año antes de que el tema abriera su EP \"Paisajes de un Futuro\" (28 de agosto de 2020).\n\nSegún la descripción oficial, lo dirige Fredy Soto Villar, con Alvaro Mesías como asistente de dirección. En lo musical, la descripción destaca las voces de Rosario Lircay; Bruno Cancino toca guitarra acústica y guitarra de 12 cuerdas, Alberto Urrutia y Borosolido hacen coros, Williams Martinez mezcla en Estudio Cerro y Chalo Gonzales masteriza en Chtestudios.\n\nRosario Lircay vuelve a colaborar con Joaquín Álvarez en \"Final de Temporada\" (2025). En su obra, este video es una participación en la canción de otro artista.",
+    "en": "Music video for \"Sentimental\", a song by Joaquín Álvarez, published on August 23, 2019 on the songwriter's channel, a year before the track opened his EP \"Paisajes de un Futuro\" (August 28, 2020).\n\nAccording to the official description, Fredy Soto Villar directed it, with Alvaro Mesías as assistant director. On the musical side, the description highlights Rosario Lircay's vocals; Bruno Cancino plays acoustic and 12-string guitar, Alberto Urrutia and Borosolido sing backing vocals, Williams Martinez mixed it at Estudio Cerro and Chalo Gonzales mastered it at Chtestudios.\n\nRosario Lircay works with Joaquín Álvarez again on \"Final de Temporada\" (2025). In her catalogue, this video is an appearance on another artist's song."
+  },
+  "credits": [
+    {
+      "role": "Dirección",
+      "name": "Fredy Soto Villar"
+    },
+    {
+      "role": "Asistente de dirección",
+      "name": "Alvaro Mesías"
+    },
+    {
+      "role": "Voces",
+      "name": "Rosario Lircay"
+    },
+    {
+      "role": "Guitarra acústica y guitarra de 12 cuerdas",
+      "name": "Bruno Cancino"
+    },
+    {
+      "role": "Coros",
+      "name": "Alberto Urrutia, Borosolido"
+    },
+    {
+      "role": "Mezcla (Estudio Cerro)",
+      "name": "Williams Martinez"
+    },
+    {
+      "role": "Master (Chtestudios)",
+      "name": "Chalo Gonzales"
+    }
+  ]
+}

@@ -14,6 +14,9 @@ const nextConfig = {
       { source: "/releases/ecamhi-en-viaje", destination: "/es/releases/ecamhi-nova", permanent: true },
       { source: "/:lang(es|en)/releases/:slug(ecamhi-move-to|ecamhi-fake-love)/:path*", destination: "/:lang/artistas/ecamhi", permanent: true },
       { source: "/releases/:slug(ecamhi-move-to|ecamhi-fake-love)", destination: "/es/artistas/ecamhi", permanent: true },
+      // "Akan So" (Badvibeskiller) salió el 09-12-2026: Deezer acredita a otro "Confusion" (homónimo).
+      { source: "/:lang(es|en)/releases/con-fusion-akan-so/:path*", destination: "/:lang/artistas/con-fusion", permanent: true },
+      { source: "/releases/con-fusion-akan-so", destination: "/es/artistas/con-fusion", permanent: true },
       // Andrés Abrigo salió del roster (21-10-2026): sus URLs van al roster y al press kit.
       { source: "/:lang(es|en)/artistas/andres-abrigo", destination: "/:lang/artistas", permanent: true },
       { source: "/press/:lang(es|en)/andres-abrigo", destination: "/:lang/press-kit", permanent: true },

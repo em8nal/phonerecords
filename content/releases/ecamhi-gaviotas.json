@@ -3,7 +3,7 @@
   "order": 210,
   "title": "Gaviotas (feat. Felipe Montero & Enrique Camhi)",
   "artistSlug": "ecamhi",
-  "artistName": "Diego de la Noche feat. Enrique Camhi",
+  "artistName": "Diego de la Noche feat. Felipe Montero & Enrique Camhi",
   "releaseDate": "2022-11-09",
   "year": 2022,
   "type": "single",
@@ -11,13 +11,28 @@
   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/1d/19/c3/1d19c399-c5a2-a510-0f2d-9e83855fea82/artwork.jpg/1000x1000bb.jpg",
   "participation": true,
   "description": {
-    "es": "Aparición de Enrique Camhi (ecamhi) como trompetista invitado en Gaviotas, single de Diego de la Noche con Felipe Montero. La trompeta de Camhi opera sobre una base de pop electrónico de cámara, demostrando la versatilidad del instrumento fuera del marco jazz/afrobeat habitual. Publicado en simultáneo con Laruz como parte de una entrega doble. Es una de las primeras apariciones documentadas de Camhi como sesionista fuera del ecosistema PHŌNÉ.",
-    "en": "Appearance of Enrique Camhi (ecamhi) as guest trumpeter on Gaviotas, a Diego de la Noche single with Felipe Montero. Camhi's trumpet operates over a chamber electronic-pop base, demonstrating the instrument's versatility outside the usual jazz/afrobeat frame. Released alongside Laruz as part of a double drop. One of the first documented appearances of Camhi as session player outside the PHŌNÉ ecosystem."
+    "es": "Single de Diego de la Noche con Felipe Montero y Enrique Camhi (ecamhi) como invitados, publicado el 9 de noviembre de 2022 (℗ 2022 Independiente). Es un solo tema de algo más de cinco minutos, que Apple Music titula \"Gaviotas (feat. Felipe Montero & Enrique Camhi) [Radio Edit]\" y clasifica como reggae.\n\nSalió el mismo día que \"Laruz\", otro single de Diego de la Noche con Enrique Camhi como invitado.",
+    "en": "Single by Diego de la Noche featuring Felipe Montero and Enrique Camhi (ecamhi), released on November 9, 2022 (℗ 2022 Independiente). It is a single track of just over five minutes, which Apple Music titles \"Gaviotas (feat. Felipe Montero & Enrique Camhi) [Radio Edit]\" and files under reggae.\n\nIt came out the same day as \"Laruz\", another Diego de la Noche single featuring Enrique Camhi."
   },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "Gaviotas [Radio Edit]",
+      "duration": "5:16",
+      "guests": [
+        "Felipe Montero",
+        "Enrique Camhi"
+      ]
+    }
+  ],
   "links": [
     {
       "label": "Apple Music",
       "href": "https://music.apple.com/us/album/gaviotas-feat-felipe-montero-enrique-camhi-radio-edit/1654207363"
+    },
+    {
+      "label": "Spotify",
+      "href": "https://open.spotify.com/album/0zSfO8dEl2EmPwCy3cCk4J"
     }
   ]
 }

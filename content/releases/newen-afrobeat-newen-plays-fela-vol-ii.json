@@ -1,0 +1,103 @@
+{
+  "slug": "newen-afrobeat-newen-plays-fela-vol-ii",
+  "order": 45,
+  "title": "Newen Plays Fela (Vol. II)",
+  "artistSlug": "newen-afrobeat",
+  "artistName": "Newen Afrobeat",
+  "featuredArtistSlugs": [
+    "ecamhi",
+    "klaus-b"
+  ],
+  "releaseDate": "2021-10-22",
+  "year": 2021,
+  "type": "ep",
+  "format": "EP · 2 temas · digital",
+  "label": "Lichens Family",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/de/3f/d4/de3fd40d-143c-5578-e9f0-16f145a5f5a8/8445162518758.jpg/1000x1000bb.jpg",
+  "description": {
+    "es": "Segundo volumen de Newen Plays Fela, publicado el 22 de octubre de 2021 y acreditado a Newen Afrobeat y Seun Kuti. Son dos composiciones de Fela Kuti en 21 minutos: \"Coffin for Head of State\", grabada en Santuario Sónico por Juan Pablo Quezada (Prabha), y \"Zombie\", grabada en Estudios La Makinita por Cristian Zamora (Pini), con Seun Kuti en voz principal y saxo alto.\n\nLa mezcla y el master son de Jorge \"Pluto\" Abarca, el arte y el diseño de Ghariokwu Lemi, la producción musical de Newen Afrobeat y la producción ejecutiva de Tino Canessa (Lichens Family). En la sección de bronces de los dos temas tocan dos artistas del roster de PHŌNÉ: Enrique Camhi (ecamhi) en trompeta y Klaus Brantmayer (Klaus B) en saxo alto.",
+    "en": "Second volume of Newen Plays Fela, released on October 22, 2021 and credited to Newen Afrobeat and Seun Kuti. It holds two Fela Kuti compositions over 21 minutes: \"Coffin for Head of State\", recorded at Santuario Sónico by Juan Pablo Quezada (Prabha), and \"Zombie\", recorded at Estudios La Makinita by Cristian Zamora (Pini), with Seun Kuti on lead vocals and alto sax.\n\nMixing and mastering are by Jorge \"Pluto\" Abarca, art and design by Ghariokwu Lemi, music production by Newen Afrobeat and executive production by Tino Canessa (Lichens Family). Two PHŌNÉ roster artists play in the horn section on both tracks: Enrique Camhi (ecamhi) on trumpet and Klaus Brantmayer (Klaus B) on alto sax."
+  },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "Coffin for Head of State",
+      "duration": "9:49",
+      "composer": "Fela Kuti"
+    },
+    {
+      "n": 2,
+      "title": "Zombie",
+      "duration": "11:14",
+      "composer": "Fela Kuti"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Voz principal y saxo alto (Zombie)",
+      "name": "Seun Kuti"
+    },
+    {
+      "role": "Voz",
+      "name": "Fran Ri"
+    },
+    {
+      "role": "Trompeta",
+      "name": "Enrique Camhi, Maururu SanchezFlores, Diego González"
+    },
+    {
+      "role": "Saxo alto",
+      "name": "Klaus Brantmayer"
+    },
+    {
+      "role": "Saxo tenor",
+      "name": "Marcelo Morales"
+    },
+    {
+      "role": "Saxo barítono",
+      "name": "Aldo Gómez"
+    },
+    {
+      "role": "Grabación (Coffin for Head of State)",
+      "name": "Juan Pablo Quezada (Prabha) · Santuario Sónico"
+    },
+    {
+      "role": "Grabación (Zombie)",
+      "name": "Cristian Zamora (Pini) · Estudios La Makinita"
+    },
+    {
+      "role": "Mezcla y master",
+      "name": "Jorge \"Pluto\" Abarca"
+    },
+    {
+      "role": "Arte y diseño",
+      "name": "Ghariokwu Lemi"
+    },
+    {
+      "role": "Producción musical",
+      "name": "Newen Afrobeat"
+    },
+    {
+      "role": "Producción ejecutiva",
+      "name": "Tino Canessa (Lichens Family)"
+    },
+    {
+      "role": "℗",
+      "name": "2021 Lichens Family"
+    }
+  ],
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/newen-plays-fela-vol-ii-ep/1588963954"
+    },
+    {
+      "label": "Spotify",
+      "href": "https://open.spotify.com/album/69XfEHDG3lKXvSk4OQnaRk"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/watch?v=olaEPw_P1ok"
+    }
+  ]
+}

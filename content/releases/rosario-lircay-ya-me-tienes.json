@@ -1,0 +1,84 @@
+{
+  "slug": "rosario-lircay-ya-me-tienes",
+  "order": 12,
+  "title": "ya me tienes",
+  "artistSlug": "rosario-lircay",
+  "artistName": "Rosario Lircay",
+  "releaseDate": "2026-04-10",
+  "year": 2026,
+  "type": "single",
+  "format": "Single · digital",
+  "label": "seda.wav",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/37/d9/2d/37d92df1-40f3-1a96-72c2-9f26a0212133/artwork.jpg/1000x1000bb.jpg",
+  "description": {
+    "es": "\"ya me tienes\" es un single de Rosario Lircay publicado el 10 de abril de 2026 por seda.wav (℗ 2026 seda.wav) y el primer adelanto de \"La Piel\", su álbum debut. Es un solo tema de 1:53, con letra en español e inglés.\n\nSegún la descripción oficial de su visualizer, publicado el 14 de abril de 2026, la canción la produjeron Fresco Fresco y la propia Rosario Lircay y se grabó en La Salitrera, con Marcos Fauré como ingeniero de grabación. Tocan Pau en bajo, Nacho Barrientos en guitarras, Pablo Trangol en batería y Fresco Fresco en sintetizadores; la mezcla es de Fresco Fresco y el master de Chalo G.",
+    "en": "\"ya me tienes\" is a single by Rosario Lircay, released on April 10, 2026 on seda.wav (℗ 2026 seda.wav), and the first single from \"La Piel\", her debut album. It is a single track of 1:53, with lyrics in Spanish and English.\n\nAccording to the official description of its visualizer, published on April 14, 2026, the song was produced by Fresco Fresco and Rosario Lircay herself and recorded at La Salitrera, with Marcos Fauré as recording engineer. Pau plays bass, Nacho Barrientos guitars, Pablo Trangol drums and Fresco Fresco synths; it was mixed by Fresco Fresco and mastered by Chalo G."
+  },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "ya me tienes",
+      "duration": "1:53"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Producción",
+      "name": "Fresco Fresco, Rosario Lircay"
+    },
+    {
+      "role": "Voz",
+      "name": "Rosario Lircay"
+    },
+    {
+      "role": "Bajo",
+      "name": "Pau"
+    },
+    {
+      "role": "Guitarras",
+      "name": "Nacho Barrientos"
+    },
+    {
+      "role": "Batería",
+      "name": "Pablo Trangol"
+    },
+    {
+      "role": "Sintetizadores",
+      "name": "Fresco Fresco"
+    },
+    {
+      "role": "Grabación (La Salitrera)",
+      "name": "Fresco Fresco, Marcos Fauré, volker.wav"
+    },
+    {
+      "role": "Ingeniero de grabación",
+      "name": "Marcos Fauré"
+    },
+    {
+      "role": "Mezcla",
+      "name": "Fresco Fresco"
+    },
+    {
+      "role": "Master",
+      "name": "Chalo G"
+    },
+    {
+      "role": "℗",
+      "name": "2026 seda.wav"
+    }
+  ],
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/ya-me-tienes-single/1885689900"
+    },
+    {
+      "label": "Spotify",
+      "href": "https://open.spotify.com/album/5UJkUobQykhIELbIdmtsA3"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/watch?v=KE76q5V9t48"
+    }
+  ]
+}

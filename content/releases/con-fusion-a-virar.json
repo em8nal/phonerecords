@@ -1,0 +1,44 @@
+{
+  "slug": "con-fusion-a-virar",
+  "order": 440,
+  "title": "A Virar",
+  "artistSlug": "con-fusion",
+  "artistName": "Mathias Kero & Con.fusión",
+  "releaseDate": "2022-02-08",
+  "year": 2022,
+  "type": "single",
+  "format": "Single · digital",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a4/ad/7b/a4ad7b51-fb41-fcbd-e91a-87a3aeff04c0/artwork.jpg/1000x1000bb.jpg",
+  "participation": true,
+  "description": {
+    "es": "Single de Mathias Kero con Con.fusión, publicado el 8 de febrero de 2022. Dura 4:24. Según la descripción del video oficial, la letra y la composición son de Mathias Kero y Con.fusión; la producción, la mezcla y el master, de Pablo Trangol, y el video animado, de Camila Anaïs. Para Con.fusión es una participación: el single va a nombre de Mathias Kero, con ella como invitada.",
+    "en": "Single by Mathias Kero with Con.fusión, released on February 8, 2022. It runs 4:24. According to the official video's description, lyrics and composition are by Mathias Kero and Con.fusión; production, mixing and mastering by Pablo Trangol, and the animated video by Camila Anaïs. For Con.fusión it is an appearance: the single is credited to Mathias Kero, with her as a guest."
+  },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "A Virar",
+      "duration": "4:24"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Letra y composición",
+      "name": "Mathias Kero y Con.fusión"
+    },
+    {
+      "role": "Producción, mezcla y master",
+      "name": "Pablo Trangol"
+    },
+    {
+      "role": "Video",
+      "name": "Camila Anaïs"
+    }
+  ],
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/a-virar-feat-con-fusi%C3%B3n-single/1609744856"
+    }
+  ]
+}

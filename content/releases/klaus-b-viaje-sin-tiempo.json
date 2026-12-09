@@ -4,11 +4,14 @@
   "title": "Viaje Sin Tiempo",
   "artistSlug": "klaus-b",
   "artistName": "Gestosimple & Klaus B",
+  "featuredArtistSlugs": [
+    "ecamhi"
+  ],
   "releaseDate": "2024-06-12",
   "year": 2024,
   "type": "album",
   "format": "Álbum · 12 temas · digital",
-  "cover": "https://f4.bcbits.com/img/a0044868647_10.jpg",
+  "cover": "/releases/klaus-b-viaje-sin-tiempo.jpg",
   "description": {
     "es": "Primer LP largo del dúo Gestosimple & Klaus B. Doce tracks con featurings de Fran Ri, DJ Dacel, Valentina Marinkovic, Cidtronyck, Celeste Shaw, Wagabond, Senciyo Samuel HuiZa y 22Ruzz. Articula la red de productores que comparten el lenguaje rap-jazz / future funk en Santiago de Chile, con Klaus como punto de convergencia técnica. Es el disco más extendido del catálogo Klaus y el manifiesto colectivo del proyecto Gestosimple.",
     "en": "First long LP from the duo Gestosimple & Klaus B. Twelve tracks featuring Fran Ri, DJ Dacel, Valentina Marinkovic, Cidtronyck, Celeste Shaw, Wagabond, Senciyo Samuel HuiZa and 22Ruzz. Articulates the network of producers sharing the rap-jazz / future funk language in Santiago de Chile, with Klaus as technical convergence point. Klaus's most extended record and the collective manifesto of the Gestosimple project."
@@ -83,12 +86,20 @@
     {
       "role": "Flauta · alto sax · vocoder · composición · producción",
       "name": "Klaus B"
+    },
+    {
+      "role": "Trompeta y arreglos adicionales (temas 1, 3, 6 y 11)",
+      "name": "Enrique Camhi (ecamhi)"
     }
   ],
   "links": [
     {
       "label": "Bandcamp",
       "href": "https://klausb.bandcamp.com/album/viaje-sin-tiempo"
+    },
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/us/album/viaje-sin-tiempo/1745776989"
     },
     {
       "label": "Spotify",

@@ -8,7 +8,7 @@
   "year": 2014,
   "type": "album",
   "format": "Álbum · 7 temas · CD + digital",
-  "cover": "https://f4.bcbits.com/img/a1477748070_10.jpg",
+  "cover": "/releases/newen-afrobeat-debut.jpg",
   "description": {
     "es": "Álbum debut de Newen Afrobeat, publicado de forma independiente el 22 de junio de 2014 en CD de edición limitada y en digital. Siete temas en 57 minutos, de \"Santiago\" a \"Que Sabemos\".",
     "en": "Newen Afrobeat's debut album, self-released on June 22, 2014 as a limited-edition CD and digitally. Seven tracks over 57 minutes, from \"Santiago\" to \"Que Sabemos\"."
@@ -60,8 +60,16 @@
       "href": "https://www.discogs.com/release/8178920-Newen-Afrobeat-Newen-Afrobeat"
     },
     {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/newen-afrobeat/1614024456"
+    },
+    {
       "label": "Spotify",
       "href": "https://open.spotify.com/album/7kbrxZhgajOSi6rT5o3pkC"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/watch?v=x6R-A_VcdU4"
     }
   ]
 }

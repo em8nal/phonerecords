@@ -1,0 +1,47 @@
+{
+  "slug": "newen-afrobeat-no-les-creere",
+  "order": 47,
+  "title": "No Les Creeré",
+  "artistSlug": "newen-afrobeat",
+  "artistName": "Newen Afrobeat",
+  "releaseDate": "2020-04-10",
+  "year": 2020,
+  "type": "single",
+  "format": "Single · digital",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0b/12/47/0b12476b-6ae3-dfc2-a266-c3725cd0d183/8445162040648.jpg/1000x1000bb.jpg",
+  "description": {
+    "es": "Single de Newen Afrobeat publicado el 10 de abril de 2020, el mismo día que su videoclip oficial. El tema dura 4:18, se grabó en estudios CHT y lo mezcló y masterizó Juan Pablo Quezada (Prabha) en Santuario Sónico.\n\nEl video, dirigido y montado por Alejandro \"Negro\" Espinoza, se construyó con imágenes del estallido social chileno de octubre de 2019, y el texto que lo acompaña lo dedica a las protestas de ese período y a la represión que siguió.",
+    "en": "Single by Newen Afrobeat released on April 10, 2020, the same day as its official music video. The track runs 4:18, was recorded at CHT studios and was mixed and mastered by Juan Pablo Quezada (Prabha) at Santuario Sónico.\n\nThe video, directed and edited by Alejandro \"Negro\" Espinoza, was built from footage of the Chilean social uprising of October 2019, and the text accompanying it dedicates it to the protests of that period and the repression that followed."
+  },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "No Les Creeré",
+      "duration": "4:18"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Grabación",
+      "name": "Estudios CHT"
+    },
+    {
+      "role": "Mezcla y master",
+      "name": "Juan Pablo Quezada (Prabha) · Santuario Sónico"
+    },
+    {
+      "role": "℗",
+      "name": "2020 Newen Afrobeat"
+    }
+  ],
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/no-les-creer%C3%A9-single/1501739343"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/watch?v=Xq8IgOcJ2qQ"
+    }
+  ]
+}

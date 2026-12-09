@@ -1,0 +1,29 @@
+{
+  "slug": "rosario-lircay-paisajes-de-un-futuro",
+  "order": 18,
+  "title": "Paisajes de un Futuro",
+  "artistSlug": "rosario-lircay",
+  "artistName": "Joaquín Álvarez",
+  "releaseDate": "2020-08-28",
+  "year": 2020,
+  "type": "ep",
+  "format": "EP · 6 temas · digital",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/02/e9/7f/02e97f7b-2f0c-d4c9-2202-1b8a4c090e81/195497068265.jpg/1000x1000bb.jpg",
+  "participation": true,
+  "description": {
+    "es": "EP de seis temas de Joaquín Álvarez, publicado el 28 de agosto de 2020. Según los metadatos de la distribuidora, Rosario Lircay canta los coros de \"Sentimental\", el tema que lo abre, con Leonel García como invitado; la composición y la letra son de Joaquín Álvarez, que lo produjo junto a Turra Medina. En la obra de Rosario es una participación en el disco de otro artista.",
+    "en": "Six-track EP by Joaquín Álvarez, released on August 28, 2020. According to the distributor's metadata, Rosario Lircay sings backing vocals on \"Sentimental\", the opening track, which features Leonel García; music and lyrics are by Joaquín Álvarez, who produced it with Turra Medina. In Rosario's catalogue it is an appearance on another artist's record."
+  },
+  "credits": [
+    {
+      "role": "Coros en \"Sentimental\"",
+      "name": "Rosario Lircay"
+    }
+  ],
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/paisajes-de-un-futuro-ep/1528260660"
+    }
+  ]
+}

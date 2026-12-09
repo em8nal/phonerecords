@@ -1,0 +1,26 @@
+{
+  "slug": "rosario-lircay-carnada",
+  "order": 14,
+  "title": "Carnada",
+  "artistSlug": "rosario-lircay",
+  "artistName": "La Hipocresía Mató al Gato",
+  "releaseDate": "2026-10-08",
+  "year": 2026,
+  "type": "album",
+  "format": "Álbum · 8 temas · digital",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d1/39/37/d13937c3-a2d1-4420-c293-0264d472c8b6/0.jpg/1000x1000bb.jpg",
+  "participation": true,
+  "featuredArtistSlugs": [
+    "con-fusion"
+  ],
+  "description": {
+    "es": "Álbum de ocho temas de La Hipocresía Mató al Gato, publicado el 8 de octubre de 2026 (℗ 2026 La Hipocresía Mató al Gato). Según los metadatos de la distribuidora, Rosario Lircay figura entre los músicos de cuatro temas, \"Tú y Yo en la Nube\", \"Lucy\", \"De Mí\" y \"Hace Tiempo Que No Estás\", acreditada junto a Laura Squella y Catalina Aguilera. En esos temas, la producción es de Nicolás Roa y Tomas Cordero y el master de Chalo González. En la obra de Rosario es una participación en el disco de otro artista.",
+    "en": "Eight-track album by La Hipocresía Mató al Gato, released on October 8, 2026 (℗ 2026 La Hipocresía Mató al Gato). According to the distributor's metadata, Rosario Lircay is among the musicians on four tracks, \"Tú y Yo en la Nube\", \"Lucy\", \"De Mí\" and \"Hace Tiempo Que No Estás\", credited alongside Laura Squella and Catalina Aguilera. On those tracks, production is by Nicolás Roa and Tomas Cordero and mastering by Chalo González. In Rosario's catalogue it is an appearance on another artist's record."
+  },
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/carnada/6814623527"
+    }
+  ]
+}

@@ -3,17 +3,29 @@
   "order": 240,
   "title": "Mad Summer",
   "artistSlug": "ecamhi",
-  "artistName": "Alejandro Camhi & Enrique Camhi",
-  "releaseDate": "2024-07-03",
+  "artistName": "Alejandro Camhi",
+  "releaseDate": "2024-06-17",
   "year": 2024,
   "type": "single",
   "format": "Single · digital",
   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ce/a0/f2/cea0f2b6-47f9-8d1e-5646-a29f601424be/artwork.jpg/1000x1000bb.jpg",
   "participation": true,
   "description": {
-    "es": "Single firmado por Alejandro Camhi y Enrique Camhi —dúo familiar— publicado en julio 2024. Es la única colaboración documentada entre ambos hermanos: electrónica estival con trompeta encima, pieza corta y sin gancho convencional, hecha para escucha de estación más que para playlist. Funciona como entrada secundaria al catálogo de ecamhi y como documento personal del eje familiar dentro de su práctica musical.",
-    "en": "Single signed by Alejandro Camhi and Enrique Camhi —familial duo— released July 2024. The only documented collaboration between the brothers: summery electronics with trumpet on top, a short piece without conventional hook, made for seasonal listening rather than for playlist. Functions as secondary entry into the ecamhi catalogue and as personal document of the familial axis within his musical practice."
+    "es": "Single de Alejandro Camhi publicado en junio de 2024 (℗ 2024 Alejandro Camhi), con dos temas que Apple Music clasifica como ambient.\n\nEnrique Camhi (ecamhi) firma junto a Alejandro Camhi el primer tema, \"Mad Summer\", de casi nueve minutos. El segundo, \"A Bit Lighter\", es solo de Alejandro Camhi.",
+    "en": "Single by Alejandro Camhi released in June 2024 (℗ 2024 Alejandro Camhi), with two tracks that Apple Music files under ambient.\n\nEnrique Camhi (ecamhi) shares the credit with Alejandro Camhi on the first track, \"Mad Summer\", which runs almost nine minutes. The second, \"A Bit Lighter\", is by Alejandro Camhi alone."
   },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "Mad Summer",
+      "duration": "8:51"
+    },
+    {
+      "n": 2,
+      "title": "A Bit Lighter",
+      "duration": "7:33"
+    }
+  ],
   "links": [
     {
       "label": "Apple Music",

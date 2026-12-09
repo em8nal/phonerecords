@@ -1,0 +1,33 @@
+{
+  "slug": "con-fusion-zulmarino",
+  "order": 410,
+  "title": "Zulmarino",
+  "artistSlug": "con-fusion",
+  "artistName": "Con.fusión & Fat Jota",
+  "releaseDate": "2024-05-24",
+  "year": 2024,
+  "type": "single",
+  "format": "Single · digital",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/d3/c8/1ed3c831-5cc2-7b24-cf7e-e9ad4085a7fd/0.jpg/1000x1000bb.jpg",
+  "description": {
+    "es": "Single de Con.fusión y Fat Jota, publicado el 24 de mayo de 2024 (℗ 2024 Fat Jota). Dura 3:00.\n\nSu videoclip oficial, titulado \"Zul Marino\", se filmó en Europa en 2022 con dirección de Bárbara Lafuente, según la descripción del video, y se publicó en el canal de YouTube de la artista el 29 de junio de 2026. El tema aparece también en el single \"Fat Lady\" (2024), de la banda del mismo nombre, con Con.fusión, Fat Jota y Epilef.rabi como invitados.",
+    "en": "Single by Con.fusión and Fat Jota, released on May 24, 2024 (℗ 2024 Fat Jota). It runs 3:00.\n\nIts official music video, titled \"Zul Marino\", was shot in Europe in 2022 and directed by Bárbara Lafuente, according to the video's description, and was published on the artist's YouTube channel on June 29, 2026. The song also appears on the single \"Fat Lady\" (2024), by the band of the same name, with Con.fusión, Fat Jota and Epilef.rabi as guests."
+  },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "Zulmarino",
+      "duration": "3:00"
+    }
+  ],
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/zulmarino-single/1747958212"
+    },
+    {
+      "label": "Spotify",
+      "href": "https://open.spotify.com/album/2nAjrUoLnVndYy7A3LzolZ"
+    }
+  ]
+}

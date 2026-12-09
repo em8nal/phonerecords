@@ -4,11 +4,14 @@
   "title": "Curiche",
   "artistSlug": "newen-afrobeat",
   "artistName": "Newen Afrobeat",
+  "featuredArtistSlugs": [
+    "ecamhi"
+  ],
   "releaseDate": "2019-05-10",
   "year": 2019,
   "type": "album",
   "format": "Álbum · 7 temas · CD + digital",
-  "cover": "https://f4.bcbits.com/img/a2154521327_10.jpg",
+  "cover": "/releases/newen-afrobeat-curiche.jpg",
   "description": {
     "es": "Segundo álbum de larga duración, de 48 minutos. Documenta la exploración continua del afrobeat y los viajes a Lagos, Nigeria para estudiar con maestros del género. Tematiza desigualdad, migración, rol femenino, culturas indígenas. Grabado, mezclado y masterizado en Santuario Sónico, Santiago de Chile. Participaciones de Oghene Kologbo, Enrique Camhi (ecamhi) y Diego Alarcón.",
     "en": "Second full-length album, 48 minutes long. Documents the continued exploration of afrobeat music and travels to Lagos, Nigeria to study with masters of the genre. Themes: inequality, migration, women's roles, indigenous cultures. Recorded, mixed and mastered at Santuario Sónico, Santiago, Chile. Participations by Oghene Kologbo, Enrique Camhi (ecamhi) and Diego Alarcón."
@@ -60,8 +63,16 @@
       "href": "https://www.discogs.com/release/22496618-Newen-Afrobeat-Curiche"
     },
     {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/curiche/1612714438"
+    },
+    {
       "label": "Spotify",
       "href": "https://open.spotify.com/album/6lhHBFeEds0AxMPKbVZD7U"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/watch?v=uE2wK1D23Hs"
     }
   ]
 }

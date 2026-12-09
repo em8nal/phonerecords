@@ -11,9 +11,32 @@
   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4d/5f/c4/4d5fc454-7958-7218-cfc5-fe5922a2da7a/199502158057_cover.jpg/1000x1000bb.jpg",
   "participation": true,
   "description": {
-    "es": "Single firmado por 4Yo4U y Enrique Camhi, publicado en agosto 2025. La trompeta de Camhi se inserta sobre una base de electrónica contemporánea: trompeta filtrada, sintetizadores densos, ausencia de gancho pop. Documenta el desplazamiento de Camhi hacia colaboraciones con productores más jóvenes y la expansión de su trompeta a circuitos electrónicos no jazz.",
-    "en": "Single signed by 4Yo4U and Enrique Camhi, released August 2025. Camhi's trumpet inserts itself over a contemporary electronic base: filtered trumpet, dense synths, absence of pop hook. Documents Camhi's drift toward collaborations with younger producers and the expansion of his trumpet into non-jazz electronic circuits."
+    "es": "Single de 4Yo4U y Enrique Camhi (ecamhi), publicado el 22 de agosto de 2025, con tres temas de música electrónica: \"Smuggle\", \"Fake Money\" y \"Markpeter\".\n\nSegún los metadatos de las plataformas, la producción, los arreglos y la composición de los tres temas son de Johnny Irie Gene Coolman y Enrique Camhi.",
+    "en": "Single by 4Yo4U and Enrique Camhi (ecamhi), released on August 22, 2025, with three electronic tracks: \"Smuggle\", \"Fake Money\" and \"Markpeter\".\n\nAccording to the platform metadata, production, arrangement and composition of all three tracks are by Johnny Irie Gene Coolman and Enrique Camhi."
   },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "Smuggle",
+      "duration": "8:44"
+    },
+    {
+      "n": 2,
+      "title": "Fake Money",
+      "duration": "6:21"
+    },
+    {
+      "n": 3,
+      "title": "Markpeter",
+      "duration": "7:45"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Producción, arreglos y composición",
+      "name": "Johnny Irie Gene Coolman, Enrique Camhi"
+    }
+  ],
   "links": [
     {
       "label": "Apple Music",
