@@ -1,0 +1,25 @@
+{
+  "slug": "ecamhi-nova-single",
+  "order": 260,
+  "title": "nova",
+  "artistSlug": "ecamhi",
+  "artistName": "ecamhi feat. Klaus B, Felipe Montero Venegas & Terroritmo",
+  "featuredArtistSlugs": [
+    "klaus-b"
+  ],
+  "releaseDate": "2025-04-25",
+  "year": 2025,
+  "type": "single",
+  "format": "Single · digital",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/30/41/5630416e-7c4f-f577-c70b-397f048e9924/7300344438693.jpg/1000x1000bb.jpg",
+  "description": {
+    "es": "Single de ecamhi con Klaus B, Felipe Montero Venegas y Terroritmo como invitados (℗ 2025 ecamhi). Es un solo tema de cuatro minutos y medio. No forma parte del EP \"Nova\".",
+    "en": "Single by ecamhi featuring Klaus B, Felipe Montero Venegas and Terroritmo (℗ 2025 ecamhi). It is a single track of about four and a half minutes. It is not part of the \"Nova\" EP."
+  },
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/nova-feat-klaus-b-felipe-montero-venegas-terroritmo-single/1810164749"
+    }
+  ]
+}

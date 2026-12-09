@@ -1,0 +1,23 @@
+{
+  "slug": "rosario-lircay-no-necesito-mas",
+  "order": 15,
+  "title": "No necesito mas",
+  "artistSlug": "rosario-lircay",
+  "artistName": "Low Criss feat. Rosario Lircay",
+  "releaseDate": "2021-10-22",
+  "year": 2021,
+  "type": "single",
+  "format": "Single · digital",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/85/17/0a/85170a75-4774-c087-bf39-e2b89444505a/15b25aaf-e23f-4414-ba9e-3c18f8d0204e.jpg/1000x1000bb.jpg",
+  "participation": true,
+  "description": {
+    "es": "Single de Low Criss con Rosario Lircay como invitada, publicado el 22 de octubre de 2021. Es un solo tema de algo más de tres minutos y medio. En la obra de Rosario es una participación: la canción pertenece a Low Criss y ella aparece acreditada con un feat.",
+    "en": "Single by Low Criss featuring Rosario Lircay as a guest, released on October 22, 2021. It is a single track of just over three and a half minutes. In Rosario's catalogue it is an appearance: the song belongs to Low Criss and she is credited as a featured artist."
+  },
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/no-necesito-mas-feat-rosario-lircay-single/1589219156"
+    }
+  ]
+}

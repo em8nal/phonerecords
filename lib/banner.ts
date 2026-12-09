@@ -290,6 +290,38 @@ export const BANNER_ENTRIES: BannerEntry[] = [
     secondaryHref: "/releases/klaus-b-un-rezo",
   },
   {
+    // La Receta del Caldo (GESTOSIMPLE, con Klaus B y ecamhi) · pedido de Claudio del 09-12. Segundo
+    // tras el álbum de Klaus B (misma prioridad que el videoclip y La Fuerza; va antes por startsAt).
+    // Fondo: la portada desenfocada y oscurecida (arte del lanzamiento, en color); la portada nítida
+    // va chica junto al título (`cover`). `artist` es el principal, así que no repite artista con Klaus B.
+    slug: "klaus-b-la-receta-del-caldo",
+    priority: 2,
+    artist: "GESTOSIMPLE · feat. Klaus B & ecamhi",
+    title: { es: "La Receta del Caldo", en: "La Receta del Caldo" },
+    eyebrow: { es: "Álbum · 12 de diciembre", en: "Album · December 12" },
+    releaseDate: "2026-12-12",
+    startsAt: "2026-12-09T00:00:00-03:00",
+    endsAt: "2027-01-13T00:00:00-03:00",
+    image: {
+      desktop: "/media/gestosimple/la-receta-del-caldo-hero.jpg",
+      mobile: "/media/gestosimple/la-receta-del-caldo-hero-mobile.jpg",
+      alt: {
+        es: "Portada de La Receta del Caldo, desenfocada",
+        en: "La Receta del Caldo cover art, blurred",
+      },
+    },
+    cta: {
+      href: "https://music.apple.com/cl/album/la-receta-del-caldo/6830882443",
+      beforeRelease: { es: "Pre-save", en: "Pre-save" },
+      afterRelease: { es: "Escuchar disco", en: "Listen to the album" },
+    },
+    secondaryHref: "/releases/klaus-b-la-receta-del-caldo",
+    cover: {
+      src: "/releases/klaus-b-la-receta-del-caldo.jpg",
+      alt: { es: "Portada del álbum La Receta del Caldo", en: "La Receta del Caldo album cover" },
+    },
+  },
+  {
     slug: "con-fusion-cuantas-veces",
     priority: 3, // 21-10: baja un puesto para dejar primero lo que está por salir
     artist: "Con.fusión",

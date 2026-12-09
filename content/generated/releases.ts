@@ -1,16 +1,25 @@
 // GENERADO por scripts/content-index.mjs desde content/releases/*.json. No editar: pnpm content:index.
+import r_con_fusion_akan_so from "../releases/con-fusion-akan-so.json" with { type: "json" };
 import r_con_fusion_aua from "../releases/con-fusion-aua.json" with { type: "json" };
 import r_con_fusion_borboleta from "../releases/con-fusion-borboleta.json" with { type: "json" };
+import r_con_fusion_conjunto_instrumental from "../releases/con-fusion-conjunto-instrumental.json" with { type: "json" };
 import r_con_fusion_cuantas_veces from "../releases/con-fusion-cuantas-veces.json" with { type: "json" };
+import r_con_fusion_del_dicho_al_hecho from "../releases/con-fusion-del-dicho-al-hecho.json" with { type: "json" };
+import r_con_fusion_dio_no_existe from "../releases/con-fusion-dio-no-existe.json" with { type: "json" };
+import r_con_fusion_errores_irrepetibles from "../releases/con-fusion-errores-irrepetibles.json" with { type: "json" };
+import r_con_fusion_infinito from "../releases/con-fusion-infinito.json" with { type: "json" };
 import r_con_fusion_que_aburrido from "../releases/con-fusion-que-aburrido.json" with { type: "json" };
+import r_con_fusion_un_lugar_sin_nombre from "../releases/con-fusion-un-lugar-sin-nombre.json" with { type: "json" };
 import r_con_fusion_unos_besos from "../releases/con-fusion-unos-besos.json" with { type: "json" };
 import r_con_fusion_verdad from "../releases/con-fusion-verdad.json" with { type: "json" };
 import r_ecamhi_fake_money from "../releases/ecamhi-fake-money.json" with { type: "json" };
 import r_ecamhi_gaviotas from "../releases/ecamhi-gaviotas.json" with { type: "json" };
 import r_ecamhi_laruz from "../releases/ecamhi-laruz.json" with { type: "json" };
 import r_ecamhi_mad_summer from "../releases/ecamhi-mad-summer.json" with { type: "json" };
+import r_ecamhi_nova_single from "../releases/ecamhi-nova-single.json" with { type: "json" };
 import r_ecamhi_nova from "../releases/ecamhi-nova.json" with { type: "json" };
 import r_ecamhi_ofrenda_de_amor from "../releases/ecamhi-ofrenda-de-amor.json" with { type: "json" };
+import r_ecamhi_tambalea from "../releases/ecamhi-tambalea.json" with { type: "json" };
 import r_klaus_b_de_noche from "../releases/klaus-b-de-noche.json" with { type: "json" };
 import r_klaus_b_destellos_de_ti from "../releases/klaus-b-destellos-de-ti.json" with { type: "json" };
 import r_klaus_b_el_secreto from "../releases/klaus-b-el-secreto.json" with { type: "json" };
@@ -31,21 +40,33 @@ import r_newen_afrobeat_la_fuerza from "../releases/newen-afrobeat-la-fuerza.jso
 import r_newen_afrobeat_liverpool_session from "../releases/newen-afrobeat-liverpool-session.json" with { type: "json" };
 import r_newen_afrobeat_newen_plays_fela_vinyl_2023 from "../releases/newen-afrobeat-newen-plays-fela-vinyl-2023.json" with { type: "json" };
 import r_newen_afrobeat_newen_plays_fela from "../releases/newen-afrobeat-newen-plays-fela.json" with { type: "json" };
+import r_newen_afrobeat_veranito_de_san_juan from "../releases/newen-afrobeat-veranito-de-san-juan.json" with { type: "json" };
 import r_rosario_lircay_en_vela from "../releases/rosario-lircay-en-vela.json" with { type: "json" };
+import r_rosario_lircay_final_de_temporada from "../releases/rosario-lircay-final-de-temporada.json" with { type: "json" };
+import r_rosario_lircay_no_necesito_mas from "../releases/rosario-lircay-no-necesito-mas.json" with { type: "json" };
 
 export const releaseEntries: unknown[] = [
+  r_con_fusion_akan_so,
   r_con_fusion_aua,
   r_con_fusion_borboleta,
+  r_con_fusion_conjunto_instrumental,
   r_con_fusion_cuantas_veces,
+  r_con_fusion_del_dicho_al_hecho,
+  r_con_fusion_dio_no_existe,
+  r_con_fusion_errores_irrepetibles,
+  r_con_fusion_infinito,
   r_con_fusion_que_aburrido,
+  r_con_fusion_un_lugar_sin_nombre,
   r_con_fusion_unos_besos,
   r_con_fusion_verdad,
   r_ecamhi_fake_money,
   r_ecamhi_gaviotas,
   r_ecamhi_laruz,
   r_ecamhi_mad_summer,
+  r_ecamhi_nova_single,
   r_ecamhi_nova,
   r_ecamhi_ofrenda_de_amor,
+  r_ecamhi_tambalea,
   r_klaus_b_de_noche,
   r_klaus_b_destellos_de_ti,
   r_klaus_b_el_secreto,
@@ -66,5 +87,8 @@ export const releaseEntries: unknown[] = [
   r_newen_afrobeat_liverpool_session,
   r_newen_afrobeat_newen_plays_fela_vinyl_2023,
   r_newen_afrobeat_newen_plays_fela,
+  r_newen_afrobeat_veranito_de_san_juan,
   r_rosario_lircay_en_vela,
+  r_rosario_lircay_final_de_temporada,
+  r_rosario_lircay_no_necesito_mas,
 ];

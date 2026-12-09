@@ -1,0 +1,26 @@
+{
+  "slug": "con-fusion-del-dicho-al-hecho",
+  "order": 390,
+  "title": "Del Dicho al Hecho",
+  "artistSlug": "con-fusion",
+  "artistName": "Terrible",
+  "featuredArtistSlugs": [
+    "ecamhi"
+  ],
+  "releaseDate": "2025-06-10",
+  "year": 2025,
+  "type": "album",
+  "format": "Álbum · 10 temas · digital",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c6/d7/fc/c6d7fcec-4299-6091-fc90-82bebe9f1242/0.jpg/1000x1000bb.jpg",
+  "participation": true,
+  "description": {
+    "es": "Álbum de diez temas de Terrible, publicado el 10 de junio de 2025, con títulos tomados de refranes. Con.fusión y ecamhi son invitados en \"Como Se Vive Se Muere\", el sexto tema. Para los dos artistas del sello es una participación en el disco de otro artista.",
+    "en": "Ten-track album by Terrible, released on June 10, 2025, with titles taken from Spanish proverbs. Con.fusión and ecamhi guest on \"Como Se Vive Se Muere\", the sixth track. For both label artists it is an appearance on another artist's album."
+  },
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/del-dicho-al-hecho/1819205254"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "ecamhi-tambalea",
+  "order": 255,
+  "title": "Tambalea",
+  "artistSlug": "ecamhi",
+  "artistName": "Valentina Marinkovic",
+  "featuredArtistSlugs": [
+    "klaus-b"
+  ],
+  "releaseDate": "2025-11-27",
+  "year": 2025,
+  "type": "ep",
+  "format": "EP · 5 temas · digital",
+  "cover": "https://f4.bcbits.com/img/a2149110578_10.jpg",
+  "participation": true,
+  "description": {
+    "es": "EP de cinco temas de Valentina Marinkovic, publicado el 27 de noviembre de 2025. Según los créditos de Bandcamp, Enrique Camhi (ecamhi) toca trompeta y Klaus B, acreditado como Klaus Brantmayer, toca saxo alto y flauta, y los dos firman la coproducción y la composición musical. La producción y la mezcla son de Claudio Quiñones. Para los dos artistas del sello es una participación en el disco de otra artista.",
+    "en": "Five-track EP by Valentina Marinkovic, released on November 27, 2025. According to the Bandcamp credits, Enrique Camhi (ecamhi) plays trumpet and Klaus B, credited as Klaus Brantmayer, plays alto sax and flute, and both share co-production and musical composition. Production and mixing are by Claudio Quiñones. For both label artists it is an appearance on another artist's record."
+  },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "Perdida en el viento",
+      "duration": "3:27"
+    },
+    {
+      "n": 2,
+      "title": "Tambalea",
+      "duration": "3:38"
+    },
+    {
+      "n": 3,
+      "title": "En ti",
+      "duration": "4:11",
+      "guests": [
+        "Rulo"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Interludio",
+      "duration": "1:36"
+    },
+    {
+      "n": 5,
+      "title": "Cordillera",
+      "duration": "4:09"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Producción musical y mezcla",
+      "name": "Claudio Quiñones"
+    },
+    {
+      "role": "Composición y letras",
+      "name": "Valentina Marinkovic, Claudio Quiñones"
+    },
+    {
+      "role": "Coproducción y composición musical",
+      "name": "Klaus Brantmayer, Enrique Camhi"
+    },
+    {
+      "role": "Saxo alto y flauta",
+      "name": "Klaus Brantmayer"
+    },
+    {
+      "role": "Trompeta",
+      "name": "Enrique Camhi"
+    },
+    {
+      "role": "Pianos",
+      "name": "Felipe Choupay"
+    },
+    {
+      "role": "Bajo eléctrico",
+      "name": "Francisco Ruiz"
+    },
+    {
+      "role": "Guitarras",
+      "name": "José Ignacio Toledo, Estudios Bilbao"
+    },
+    {
+      "role": "Batería",
+      "name": "Tito Gevert"
+    },
+    {
+      "role": "Master",
+      "name": "Chalo González"
+    }
+  ],
+  "links": [
+    {
+      "label": "Bandcamp",
+      "href": "https://valentinamarinkovic.bandcamp.com/album/tambalea"
+    }
+  ]
+}

@@ -44,6 +44,7 @@ const CV = "con-fusion-cuantas-veces";
 const UR = "klaus-b-un-rezo";
 const UC = "klaus-b-una-cuota-de-caos";
 const URV = "klaus-b-un-rezo-videoclip";
+const RC = "klaus-b-la-receta-del-caldo";
 
 // --- 1. Orden por instante ---------------------------------------------------------------
 const cases = [
@@ -58,9 +59,13 @@ const cases = [
   ["2026-11-30T23:59:59-03:00", [UC, LF, CV]],
   ["2026-12-01T00:00:00-03:00", [UC, URV, LF]],
   ["2026-12-01T12:00:00-03:00", [UC, URV, LF]],
-  ["2026-12-31T23:59:59-03:00", [UC, URV, LF]],
-  ["2027-01-01T00:00:00-03:00", [UC]],
-  ["2027-01-01T12:00:00-03:00", [UC]],
+  // 09-12 (pedido de Claudio): La Receta del Caldo segunda, hasta el 12-01.
+  ["2026-12-08T23:59:59-03:00", [UC, URV, LF]],
+  ["2026-12-09T00:00:00-03:00", [UC, RC, URV, LF]],
+  ["2026-12-31T23:59:59-03:00", [UC, RC, URV, LF]],
+  ["2027-01-01T00:00:00-03:00", [UC, RC]],
+  ["2027-01-01T12:00:00-03:00", [UC, RC]],
+  ["2027-01-13T00:00:00-03:00", [UC]],
   // P19: Destellos de ti deja su lugar al pre-save de Un Rezo el 31-10; La Fuerza sigue primera.
   ["2026-10-29T12:00:00-03:00", [LF, DT, EV, CV]],
   ["2026-10-30T00:00:00-03:00", [LF, DT, EV, CV]],
@@ -97,6 +102,8 @@ const ctaCases = [
   [URV, "2026-12-01T00:00:00-03:00", { es: "Ver video", en: "Watch video" }],
   // 02-12 (pedido de Claudio): "Escuchar disco", "Ver video" o "Escuchar single", según corresponda.
   [LF, "2026-12-02T12:00:00-03:00", { es: "Escuchar single", en: "Listen to the single" }],
+  [RC, "2026-12-11T23:59:59-03:00", PRE],
+  [RC, "2026-12-12T00:00:00-03:00", { es: "Escuchar disco", en: "Listen to the album" }],
 ];
 for (const [slug, iso, expected] of ctaCases) {
   const got = ctaAt(slug, iso);
@@ -105,7 +112,7 @@ for (const [slug, iso, expected] of ctaCases) {
 
 // --- 3. Invariantes en el tiempo -----------------------------------------------------------
 const SWEEP_FROM = Date.parse("2026-10-20T00:00:00-03:00");
-const SWEEP_TO = Date.parse("2027-01-02T00:00:00-03:00");
+const SWEEP_TO = Date.parse("2027-01-14T00:00:00-03:00"); // 09-12: cubre el fin de La Receta del Caldo (13-01)
 const ONE_ARTIST_FROM = Date.parse("2026-10-21T00:00:00-03:00");
 // Únicas excepciones a "una entrada por artista": pares exactos de slugs, solo dentro de [from, to).
 // P20: en diciembre el álbum de Klaus B y el videoclip de Un Rezo van juntos (con fotos distintas).

@@ -1,0 +1,33 @@
+{
+  "slug": "rosario-lircay-tu-mirar-neyun",
+  "youtubeId": "0tAqhT6d_M8",
+  "title": "Neyün - Tu Mirar (feat. Rosario Lircay)",
+  "displayTitle": {
+    "es": "Tu Mirar (de Neyün)",
+    "en": "Tu Mirar (by Neyün)"
+  },
+  "artistSlug": "rosario-lircay",
+  "artistName": "Rosario Lircay",
+  "kind": "videoclip",
+  "date": "2020-01-26",
+  "durationSec": 224,
+  "participation": true,
+  "description": {
+    "es": "\"Tu Mirar\" es una canción de la banda Neyün con Rosario Lircay como invitada, según el título oficial del video, publicado el 26 de enero de 2020 en el canal de YouTube de Neyün.\n\nSegún la descripción del video, el tema se grabó y masterizó en La Quinta Estudios y la mezcla es de Sellocrudo. El video es de Fernanda Caicedo. Dura algo menos de cuatro minutos.\n\nEn la obra de Rosario Lircay es una participación temprana: la canción pertenece a Neyün y ella aparece como invitada, años antes de sus singles con PHŌNÉ.",
+    "en": "\"Tu Mirar\" is a song by the band Neyün featuring Rosario Lircay as a guest, according to the official title of the video, published on January 26, 2020 on Neyün's YouTube channel.\n\nAccording to the video description, the track was recorded and mastered at La Quinta Estudios and mixed by Sellocrudo. The video is by Fernanda Caicedo. It runs just under four minutes.\n\nIn Rosario Lircay's catalogue it is an early appearance: the song belongs to Neyün and she joins as a guest, years before her singles with PHŌNÉ."
+  },
+  "credits": [
+    {
+      "role": "Video",
+      "name": "Fernanda Caicedo"
+    },
+    {
+      "role": "Grabación y master",
+      "name": "La Quinta Estudios"
+    },
+    {
+      "role": "Mezcla",
+      "name": "Sellocrudo"
+    }
+  ]
+}

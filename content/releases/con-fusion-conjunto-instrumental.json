@@ -1,0 +1,23 @@
+{
+  "slug": "con-fusion-conjunto-instrumental",
+  "order": 380,
+  "title": "Conjunto Instrumental",
+  "artistSlug": "con-fusion",
+  "artistName": "didgo",
+  "releaseDate": "2026-11-13",
+  "year": 2026,
+  "type": "album",
+  "format": "Álbum · 11 temas · digital",
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dc/96/22/dc96221c-acd4-bb57-8c7f-5bef40f48403/708208389407_cover.jpg/1000x1000bb.jpg",
+  "participation": true,
+  "description": {
+    "es": "Álbum de once temas de didgo, publicado el 13 de noviembre de 2026, con un invitado distinto en cada canción. Con.fusión aparece en \"Ver\", el noveno tema. En su obra es una participación en el disco de otro artista.",
+    "en": "Eleven-track album by didgo, released on November 13, 2026, with a different guest on each song. Con.fusión appears on \"Ver\", the ninth track. In her catalogue it is an appearance on another artist's album."
+  },
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/conjunto-instrumental/6827290235"
+    }
+  ]
+}

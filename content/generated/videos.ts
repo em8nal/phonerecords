@@ -2,6 +2,7 @@
 import v_con_fusion_a_virar_mathias_kero from "../videos/con-fusion-a-virar-mathias-kero.json" with { type: "json" };
 import v_con_fusion_cuantas_veces from "../videos/con-fusion-cuantas-veces.json" with { type: "json" };
 import v_con_fusion_la_banca_oido_alterno from "../videos/con-fusion-la-banca-oido-alterno.json" with { type: "json" };
+import v_con_fusion_positivo_pesimismo_matiah_chinaski from "../videos/con-fusion-positivo-pesimismo-matiah-chinaski.json" with { type: "json" };
 import v_con_fusion_que_aburrido from "../videos/con-fusion-que-aburrido.json" with { type: "json" };
 import v_con_fusion_sesiones_bugambilia from "../videos/con-fusion-sesiones-bugambilia.json" with { type: "json" };
 import v_con_fusion_tiny_plants from "../videos/con-fusion-tiny-plants.json" with { type: "json" };
@@ -34,12 +35,14 @@ import v_rosario_lircay_a_ti from "../videos/rosario-lircay-a-ti.json" with { ty
 import v_rosario_lircay_behind_the_scenes_la_piel from "../videos/rosario-lircay-behind-the-scenes-la-piel.json" with { type: "json" };
 import v_rosario_lircay_en_vela from "../videos/rosario-lircay-en-vela.json" with { type: "json" };
 import v_rosario_lircay_final_de_temporada_joaquin_alvarez from "../videos/rosario-lircay-final-de-temporada-joaquin-alvarez.json" with { type: "json" };
+import v_rosario_lircay_tu_mirar_neyun from "../videos/rosario-lircay-tu-mirar-neyun.json" with { type: "json" };
 import v_rosario_lircay_ya_me_tienes_visualizer from "../videos/rosario-lircay-ya-me-tienes-visualizer.json" with { type: "json" };
 
 export const videoEntries: unknown[] = [
   v_con_fusion_a_virar_mathias_kero,
   v_con_fusion_cuantas_veces,
   v_con_fusion_la_banca_oido_alterno,
+  v_con_fusion_positivo_pesimismo_matiah_chinaski,
   v_con_fusion_que_aburrido,
   v_con_fusion_sesiones_bugambilia,
   v_con_fusion_tiny_plants,
@@ -72,5 +75,6 @@ export const videoEntries: unknown[] = [
   v_rosario_lircay_behind_the_scenes_la_piel,
   v_rosario_lircay_en_vela,
   v_rosario_lircay_final_de_temporada_joaquin_alvarez,
+  v_rosario_lircay_tu_mirar_neyun,
   v_rosario_lircay_ya_me_tienes_visualizer,
 ];

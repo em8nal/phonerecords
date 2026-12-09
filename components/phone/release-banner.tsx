@@ -89,10 +89,12 @@ function BannerSlide({ banner, lang, now, titleId, first }: BannerSlideProps) {
         className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-black/60 to-transparent md:block"
       />
 
-      <div className="relative z-10 mx-auto flex h-full max-w-[1400px] items-end px-6 pb-28 md:pb-10 lg:px-12 lg:pb-16">
+      <div className="relative z-10 mx-auto flex h-full max-w-[1400px] items-end px-6 pb-28 md:pb-10 lg:px-12 lg:pb-16 [@media(min-width:1024px)_and_(max-height:800px)]:pb-8">
         <div className="max-w-3xl">
           {banner.cover && (
             // Portada del disco (color): distingue el slide del álbum del de un single con la misma foto.
+            // 144 px solo en escritorio con más de 860 px de alto: en pantallas bajas (1440×810, 1366×768) la
+            // portada grande más el título en dos líneas no caben en el 70svh del carrusel (09-12).
             // getImageProps ya entrega srcSet optimizado, como la foto del slide.
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -101,11 +103,11 @@ function BannerSlide({ banner, lang, now, titleId, first }: BannerSlideProps) {
                 alt: banner.cover.alt[lang],
                 width: 288,
                 height: 288,
-                sizes: "(min-width: 1024px) 144px, (min-width: 768px) 112px, 88px",
+                sizes: "(min-width: 1024px) and (min-height: 861px) 144px, (min-width: 768px) 112px, 88px",
                 loading: first ? "eager" : "lazy",
               }).props}
               alt={banner.cover.alt[lang]}
-              className="mb-6 h-[88px] w-[88px] rounded-sm object-cover shadow-2xl ring-1 ring-white/15 md:h-28 md:w-28 lg:h-36 lg:w-36"
+              className="mb-6 h-[88px] w-[88px] rounded-sm object-cover shadow-2xl ring-1 ring-white/15 md:h-28 md:w-28 [@media(min-width:1024px)_and_(min-height:861px)]:h-36 [@media(min-width:1024px)_and_(min-height:861px)]:w-36 [@media(min-width:768px)_and_(max-height:860px)]:mb-4"
             />
           )}
           {banner.eyebrow && (
