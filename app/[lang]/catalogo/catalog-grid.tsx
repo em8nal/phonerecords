@@ -1,5 +1,6 @@
 "use client";
 
+import { releaseFormatLabel } from "@/lib/release-format";
 import { Suspense, useMemo, useState, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
@@ -282,7 +283,7 @@ function CatalogGridView({
                   {dateLabel}
                 </div>
                 <div className="hidden sm:block sm:col-span-3 font-mono text-xs uppercase tracking-wider text-muted-foreground/70 truncate">
-                  {r.label || r.format.split(" · ")[0]}
+                  {r.label || releaseFormatLabel(r.format, lang).split(" · ")[0]}
                 </div>
               </Link>
             );
@@ -334,7 +335,7 @@ function CatalogGridView({
                 </div>
                 <div className="p-6 lg:p-8">
                   <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-3">
-                    {dateLabel} · {r.format.split(" · ")[0]}
+                    {dateLabel} · {releaseFormatLabel(r.format, lang).split(" · ")[0]}
                   </div>
                   <h2 className="text-xl lg:text-2xl font-display tracking-tight mb-1 group-hover:translate-x-1 transition-transform">
                     {r.title}

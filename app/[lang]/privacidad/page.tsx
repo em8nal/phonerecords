@@ -16,7 +16,7 @@ type LangParams = { lang: string };
 // 14 meses y es la única analítica que pide consentimiento. LAST_UPDATED es el día en que se
 // publica esta versión (AAAA-MM-DD, medianoche UTC); `test-privacidad.mjs` exige que no esté en el
 // futuro. Lo que queda para la revisión legal está en carrilQ-report.md y carrilW-report.md.
-const LAST_UPDATED = "2026-12-02";
+const LAST_UPDATED = "2026-12-09";
 const POLICY_VERSION = "2";
 
 export async function generateMetadata(
@@ -76,13 +76,13 @@ No vendemos ni alquilamos tus datos, no los usamos para publicidad ni los compar
 
 Siempre, sin necesidad de consentimiento:
 — Una cookie técnica llamada "phone_lang" para recordar tu preferencia de idioma (ES o EN). Esta cookie vive un año y se elimina cuando borras las cookies de tu navegador.
-— Una cookie técnica llamada "phone_consent" que guarda tu decisión sobre la analítica ("granted" si aceptas, "denied" si rechazas) para no volver a preguntarte. Misma duración.
+— Una cookie técnica llamada "phone_consent" que guarda tu decisión sobre la analítica y los reproductores de Spotify ("granted" si aceptas, "denied" si rechazas) para no volver a preguntarte. Misma duración.
 — Vercel Web Analytics, que cuenta visitas sin almacenar la dirección IP, sin huella digital, sin cookies de seguimiento. No usa cookies.
 — Vercel Speed Insights, que mide rendimiento de carga (LCP, INP, CLS) sin cookies.
 
 Sin tu consentimiento (si rechazas o aún no decides), Google Tag Manager y Google Analytics 4 se cargan igualmente, pero en modo de consentimiento (Consent Mode de Google) con el almacenamiento de analítica denegado: no guardan cookies ni identificadores de analítica y solo reciben datos técnicos, sin cookies ni identificadores persistentes; Google puede recibir datos técnicos como la página visitada.
 
-Solo con tu consentimiento (si aceptas en el banner de cookies), Google Analytics 4, cargado mediante Google Tag Manager, activa cookies e identificadores de analítica (por ejemplo "_ga" y "_ga_*") para medir cómo se usa el sitio (páginas vistas, origen del tráfico, tipo de dispositivo).
+Solo con tu consentimiento (si aceptas en el banner de cookies), Google Analytics 4, cargado mediante Google Tag Manager, activa cookies e identificadores de analítica (por ejemplo "_ga" y "_ga_*") para medir cómo se usa el sitio (páginas vistas, origen del tráfico, tipo de dispositivo). Con tu consentimiento, además, los reproductores de Spotify se cargan solos al mostrarse en la página, sin esperar a que pulses "Escuchar en Spotify", y Spotify puede establecer sus propias cookies.
 
 Cómo cambiar tu decisión: puedes borrar las cookies de este sitio en tu navegador o usar el botón al final de esta sección, que elimina "phone_consent" y vuelve a mostrar el banner. Retirar el consentimiento no afecta lo que tratamos antes con tu consentimiento.`,
         consentButton: "Cambiar mi decisión de cookies",
@@ -94,7 +94,7 @@ Cómo cambiar tu decisión: puedes borrar las cookies de este sitio en tu navega
 — Neon (a través de Vercel): la base de datos Postgres donde se guardan las suscripciones al newsletter.
 — Zoho: el correo por el que recibimos los mensajes del formulario de contacto y el respaldo de las suscripciones.
 — Google: Google Tag Manager y Google Analytics 4 (con cookies solo si aceptas), y YouTube cuando cargas un video. Política: policies.google.com/privacy.
-— Spotify: los reproductores de las fichas de artista y de lanzamiento cargan contenido directamente desde Spotify cuando interactúas con ellos, y Spotify puede establecer sus propias cookies. Política: spotify.com/legal/privacy-policy.
+— Spotify: los reproductores de las fichas de artista y de lanzamiento cargan contenido directamente desde Spotify al mostrarse el reproductor si aceptaste las cookies, o cuando interactúas con ellos si no las aceptaste, y Spotify puede establecer sus propias cookies. Política: spotify.com/legal/privacy-policy.
 
 Los videos de YouTube se insertan con el dominio de privacidad mejorada (youtube-nocookie.com) y el reproductor se carga solo cuando pulsas reproducir. Desde ese momento YouTube/Google recibe datos técnicos y, si reproduces el video, puede guardar cookies o almacenamiento local.
 
@@ -201,13 +201,13 @@ We do not sell or rent your data, use it for advertising or share it with third 
 
 Always, no consent needed:
 — A technical cookie called "phone_lang" to remember your language preference (ES or EN). This cookie lives one year and is deleted when you clear your browser cookies.
-— A technical cookie called "phone_consent" that stores your analytics decision ("granted" if you accept, "denied" if you reject) so we don't ask again. Same duration.
+— A technical cookie called "phone_consent" that stores your decision on analytics and the Spotify players ("granted" if you accept, "denied" if you reject) so we don't ask again. Same duration.
 — Vercel Web Analytics, which counts visits without storing the IP address, without fingerprinting, without tracking cookies. It uses no cookies.
 — Vercel Speed Insights, which measures load performance (LCP, INP, CLS) without cookies.
 
 Without your consent (if you reject or haven't decided yet), Google Tag Manager and Google Analytics 4 still load, but in consent mode (Google Consent Mode) with analytics storage denied: they do not store analytics cookies or identifiers and only receive technical data, without cookies or persistent identifiers; Google may receive technical data such as the page visited.
 
-Only with your consent (if you accept in the cookie banner), Google Analytics 4, loaded through Google Tag Manager, activates analytics cookies and identifiers (for example "_ga" and "_ga_*") to measure how the site is used (page views, traffic source, device type).
+Only with your consent (if you accept in the cookie banner), Google Analytics 4, loaded through Google Tag Manager, activates analytics cookies and identifiers (for example "_ga" and "_ga_*") to measure how the site is used (page views, traffic source, device type). With your consent, the Spotify players also load on their own when they appear on the page, without waiting for you to press "Listen on Spotify", and Spotify may set its own cookies.
 
 How to change your decision: you can clear this site's cookies in your browser or use the button at the end of this section, which removes "phone_consent" and shows the banner again. Withdrawing consent does not affect what we processed earlier with your consent.`,
         consentButton: "Change my cookie choice",
@@ -219,7 +219,7 @@ How to change your decision: you can clear this site's cookies in your browser o
 — Neon (through Vercel): the Postgres database where newsletter subscriptions are stored.
 — Zoho: the email service through which we receive contact form messages and the backup of subscriptions.
 — Google: Google Tag Manager and Google Analytics 4 (with cookies only if you accept), and YouTube when you load a video. Policy: policies.google.com/privacy.
-— Spotify: the players on artist and release pages load content directly from Spotify when you interact with them, and Spotify may set its own cookies. Policy: spotify.com/legal/privacy-policy.
+— Spotify: the players on artist and release pages load content directly from Spotify when the player appears if you accepted cookies, or when you interact with them if you did not, and Spotify may set its own cookies. Policy: spotify.com/legal/privacy-policy.
 
 YouTube videos are embedded using the privacy-enhanced domain (youtube-nocookie.com) and the player loads only when you press play. From then on YouTube/Google receives technical data and, if you play the video, may store cookies or local storage.
 

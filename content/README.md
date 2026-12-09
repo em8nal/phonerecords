@@ -57,7 +57,7 @@ Videos, fechas de gira y journal no llevan `order`: `lib/videos.ts` ordena por f
 | `origin` | texto | sí | "Ciudad, País" y, si corresponde, " · año de formación". |
 | `role` | `{ es, en }` | sí | Formación o instrumento principal ("Datos clave" de la ficha). |
 | `bio` | `{ es, en }` | sí | La primera oración dice quién es, de dónde y desde cuándo (`pnpm test:roster`). |
-| `links` | lista de `{ label, href }` | sí | Perfiles en el orden Spotify · Apple Music · YouTube · Bandcamp · SoundCloud · Instagram · TikTok · Discogs, con esas etiquetas. |
+| `links` | lista de `{ label, href }` | sí | Perfiles en el orden Spotify · Apple Music · Deezer · YouTube · Bandcamp · SoundCloud · Instagram · TikTok · Discogs, con esas etiquetas. |
 | `sameAs` | lista de URLs | no | MusicBrainz y Wikidata, solo coincidencias inequívocas. |
 | `releases` | lista de objetos | no | Solo lanzamientos **sin** ficha propia: `{ year, title, format?, label?, notes?, href?, hrefKind?: "buy" o "listen", cover? }`. `year` es texto ("2026-06", "in production"). |
 | `stats` | `{ spotifyFollowers?, monthlyListeners?, youtubeSubs? }` | no | Enteros. |

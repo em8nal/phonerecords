@@ -114,6 +114,9 @@ export function releaseLinkLabel(label: string, lang: string): string {
   return Object.hasOwn(LINK_LABEL_EN, label) ? LINK_LABEL_EN[label] : label;
 }
 
+// Formato único (09-12-2026): patrón y etiqueta EN en un módulo sin datos, apto para componentes cliente.
+export { RELEASE_FORMAT_RE, releaseFormatLabel } from "./release-format";
+
 /** Nombre del sello tal como aparece en `label` cuando PHŌNÉ edita el lanzamiento. */
 export const PHONE_LABEL = "PHŌNÉ Records";
 

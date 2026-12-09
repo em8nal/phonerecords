@@ -53,7 +53,7 @@ const STATIC_LASTMOD: Record<StaticPath, string | undefined> = {
   "/videos": "2026-10-26",
   "/eventos": undefined,
   "/contacto": "2026-10-26",
-  "/privacidad": "2026-12-02", // P0-2: vigencia de la Ley 21.719 al 15-10-2027 (Ley 21.855), igual a LAST_UPDATED
+  "/privacidad": "2026-12-09", // 09-12: Spotify abierto con consentimiento (antes P0-2, 02-12); igual a LAST_UPDATED
   "/press-kit": "2026-11-28",
 };
 

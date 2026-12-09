@@ -1,0 +1,118 @@
+{
+  "slug": "klaus-b-la-receta-del-caldo",
+  "order": 87,
+  "title": "La Receta del Caldo",
+  "artistSlug": "klaus-b",
+  "artistName": "GESTOSIMPLE",
+  "featuredArtistSlugs": [
+    "ecamhi"
+  ],
+  "releaseDate": "2026-12-12",
+  "year": 2026,
+  "type": "album",
+  "format": "Álbum · 13 temas · digital",
+  "cover": "/releases/klaus-b-la-receta-del-caldo.jpg",
+  "participation": true,
+  "description": {
+    "es": "\"La Receta del Caldo\" es un álbum de GESTOSIMPLE con fecha de publicación el 12 de diciembre de 2026, según su ficha en Apple Music, editado por el propio artista. Reúne trece temas, entre ellos \"Antes de Partir\" y \"Cali\", que salieron como singles en diciembre de 2025.\n\nDos artistas de PHŌNÉ participan como invitados. Klaus B aparece en \"Engolosinao\", junto a Jamez Manuel y ecamhi, y en \"Fire\", con Nuhna. ecamhi está en \"Engolosinao\" y en \"Vamos a Jugar\", con Solo Di Medina. El cruce sigue la sociedad de Klaus B con Gestosimple, con quien firmó el álbum Viaje Sin Tiempo como dúo.",
+    "en": "\"La Receta del Caldo\" is an album by GESTOSIMPLE dated December 12, 2026 on Apple Music, self-released by the artist. It gathers thirteen tracks, including \"Antes de Partir\" and \"Cali\", which came out as singles in December 2025.\n\nTwo PHŌNÉ artists appear as guests. Klaus B features on \"Engolosinao\", alongside Jamez Manuel and ecamhi, and on \"Fire\", with Nuhna. ecamhi is on \"Engolosinao\" and on \"Vamos a Jugar\", with Solo Di Medina. The crossover continues Klaus B's partnership with Gestosimple, with whom he signed the album Viaje Sin Tiempo as a duo."
+  },
+  "tracklist": [
+    {
+      "n": 1,
+      "title": "Me Celebro",
+      "duration": "2:16"
+    },
+    {
+      "n": 2,
+      "title": "Spike Glee",
+      "duration": "3:42"
+    },
+    {
+      "n": 3,
+      "title": "Cali",
+      "duration": "3:28",
+      "guests": [
+        "JEM"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Antes de Partir",
+      "duration": "3:22"
+    },
+    {
+      "n": 5,
+      "title": "Engolosinao",
+      "duration": "2:59",
+      "guests": [
+        "Jamez Manuel",
+        "Klaus B",
+        "ecamhi"
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Estoy Áca",
+      "duration": "2:52"
+    },
+    {
+      "n": 7,
+      "title": "Vamos a Jugar",
+      "duration": "3:32",
+      "guests": [
+        "Solo Di Medina",
+        "ecamhi"
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Lrcd",
+      "duration": "3:36"
+    },
+    {
+      "n": 9,
+      "title": "Fire",
+      "duration": "3:43",
+      "guests": [
+        "Nuhna",
+        "Klaus B"
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Bailar",
+      "duration": "3:24",
+      "guests": [
+        "Valentina Marinkovic"
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Estoy Tranquilo",
+      "duration": "3:14",
+      "guests": [
+        "Franz Mesko"
+      ]
+    },
+    {
+      "n": 12,
+      "title": "Love The Keys",
+      "duration": "3:31",
+      "guests": [
+        "Rapalavein"
+      ]
+    },
+    {
+      "n": 13,
+      "title": "Un Respiro",
+      "duration": "3:14"
+    }
+  ],
+  "links": [
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/cl/album/la-receta-del-caldo/6830882443"
+    }
+  ]
+}

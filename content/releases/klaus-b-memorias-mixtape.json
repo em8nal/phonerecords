@@ -7,7 +7,7 @@
   "releaseDate": "2025-11-17",
   "year": 2025,
   "type": "mixtape",
-  "format": "LP / Mixtape · 15 tracks",
+  "format": "Mixtape · 15 temas · digital",
   "cover": "https://f4.bcbits.com/img/a2195737014_10.jpg",
   "description": {
     "es": "Mixtape de 15 tracks que funciona como archivo personal: piezas compuestas y grabadas a lo largo de varios años que Klaus reúne en un solo objeto. Cruza nu-jazz, hip-hop jazz, neo-soul instrumental, vocoder y flauta. No es álbum convencional sino documento vivo de una práctica continua, presentado como mixtape porque ese formato permite la heterogeneidad que el LP cerrado no admite. Master de Victor Sáez y Chalo G.",
@@ -106,12 +106,12 @@
   ],
   "links": [
     {
-      "label": "Apple Music",
-      "href": "https://music.apple.com/us/album/memorias-mixtape/1854040694"
-    },
-    {
       "label": "Bandcamp",
       "href": "https://klausb.bandcamp.com/album/memorias-mixtape"
+    },
+    {
+      "label": "Apple Music",
+      "href": "https://music.apple.com/us/album/memorias-mixtape/1854040694"
     },
     {
       "label": "Spotify",

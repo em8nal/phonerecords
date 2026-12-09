@@ -16,6 +16,7 @@ export type ArtistLink = {
 export type ArtistPlatform =
   | "spotify"
   | "apple-music"
+  | "deezer"
   | "youtube"
   | "bandcamp"
   | "soundcloud"
@@ -28,8 +29,8 @@ const hostIs = (...domains: string[]) => (host: string) =>
 
 /**
  * Plataformas de los enlaces del artista, en el orden del estándar del 21-10 (plan 11a):
- * Spotify · Apple Music · YouTube · Bandcamp · SoundCloud · Instagram · TikTok, y Discogs al
- * final. `links` sigue este orden y usa estas etiquetas (lo vigila `pnpm test:roster`).
+ * Spotify · Apple Music · Deezer (09-12-2026) · YouTube · Bandcamp · SoundCloud · Instagram · TikTok,
+ * y Discogs al final. `links` sigue este orden y usa estas etiquetas (lo vigila `pnpm test:roster`).
  * `official`: perfil propio del artista, que lleva `rel="me"`. Discogs no lo es: es una ficha
  * de base de datos que cualquiera edita, y `rel="me"` afirma identidad.
  */
@@ -41,6 +42,7 @@ export const ARTIST_PLATFORMS: readonly {
 }[] = [
   { id: "spotify", label: "Spotify", matchHost: hostIs("spotify.com"), official: true },
   { id: "apple-music", label: "Apple Music", matchHost: hostIs("music.apple.com"), official: true },
+  { id: "deezer", label: "Deezer", matchHost: hostIs("deezer.com"), official: true },
   { id: "youtube", label: "YouTube", matchHost: hostIs("youtube.com", "youtu.be"), official: true },
   { id: "bandcamp", label: "Bandcamp", matchHost: hostIs("bandcamp.com"), official: true },
   { id: "soundcloud", label: "SoundCloud", matchHost: hostIs("soundcloud.com"), official: true },

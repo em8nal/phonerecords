@@ -11,6 +11,7 @@ import {
   releaseTitle,
   isPhoneRelease,
   releaseLinkLabel,
+  releaseFormatLabel,
 } from "@/lib/releases";
 import { getArtist } from "@/lib/artists";
 import { SpotifyEmbed } from "@/components/spotify-embed";
@@ -167,13 +168,27 @@ export default async function ReleasePage({
           ? "https://schema.org/EPRelease"
           : "https://schema.org/AlbumRelease",
         ...(recordLabel ? { recordLabel } : {}),
-        byArtist: {
-          "@type": "MusicGroup",
-          "@id": artistLdId(release.artistSlug),
-          name: artistName,
-          url: `${SITE}/${lang}/artistas/${release.artistSlug}`,
-        },
-        ...(artistName !== release.artistName ? { creditText: release.artistName } : {}),
+        // Participación (02/09-12-2026): la obra es de otro artista principal (fuera del roster); el
+        // del roster va como contributor y no como byArtist.
+        ...(release.participation
+          ? {
+              byArtist: { "@type": "MusicGroup", name: release.artistName },
+              contributor: {
+                "@type": "MusicGroup",
+                "@id": artistLdId(release.artistSlug),
+                name: artistName,
+                url: `${SITE}/${lang}/artistas/${release.artistSlug}`,
+              },
+            }
+          : {
+              byArtist: {
+                "@type": "MusicGroup",
+                "@id": artistLdId(release.artistSlug),
+                name: artistName,
+                url: `${SITE}/${lang}/artistas/${release.artistSlug}`,
+              },
+              ...(artistName !== release.artistName ? { creditText: release.artistName } : {}),
+            }),
         numTracks: release.tracklist?.length,
         ...(release.tracklist
           ? {
@@ -226,7 +241,7 @@ export default async function ReleasePage({
                 {labels.releaseDate}:{" "}
                 <time dateTime={release.releaseDate}>{formatFullDate(release.releaseDate, uiLang)}</time>
               </span>
-              <span>{labels.format}: {release.format}</span>
+              <span>{labels.format}: {releaseFormatLabel(release.format, lang)}</span>
               {release.label && <span>{labels.label}: {release.label}</span>}
             </div>
             {/* Compartir (17g): bajo el hero y su CTA; no cambia el LCP (la portada del hero). */}

@@ -274,7 +274,8 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const off = Object.entries(EXPECTED).filter(([slug, id]) => ids[discogs.findIndex((d) => d.slug === slug)] !== id).map(([s]) => s);
   report("Discogs: las 5 fichas de Newen Afrobeat con su edición (Plays Fela digital ≠ vinilo 2023)", off.length === 0, list(off));
 
-  const STANDARD = ["Bandcamp", "Discogs", "Apple Music", "Spotify", "YouTube"];
+  // 09-12-2026: un solo orden para los enlaces de todas las fichas (antes solo Newen), con el smart link primero.
+  const STANDARD = ["Todas las plataformas", "Bandcamp", "Discogs", "Qobuz (hi-res)", "Apple Music", "Spotify", "YouTube"];
   const outOfOrder = (r) => {
     const idx = (r.links ?? []).map((l) => STANDARD.indexOf(l.label)).filter((i) => i >= 0);
     return idx.some((v, i) => i > 0 && v < idx[i - 1]);
@@ -282,7 +283,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const newen = releases.filter((r) => r.artistSlug === "newen-afrobeat" && outOfOrder(r)).map((r) => r.slug);
   report("orden estándar Bandcamp · Discogs · Apple Music · Spotify · YouTube en las fichas de Newen Afrobeat", newen.length === 0, list(newen));
   const rest = releases.filter((r) => r.artistSlug !== "newen-afrobeat" && outOfOrder(r)).map((r) => r.slug);
-  if (rest.length) warn("orden estándar de enlaces en otras fichas (fuera del carril O)", list(rest));
+  report("orden estándar de enlaces en todas las demás fichas", rest.length === 0, list(rest));
 }
 
 process.exit(ok ? 0 : 1);

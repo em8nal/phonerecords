@@ -33,6 +33,7 @@ import { z } from "zod";
 import { COLLECTIONS, ENTRY_FILE_RE, IGNORED_FILES, buildIndexes, currentMode, indexPath, renderIndex } from "./content-index.mjs";
 import { artists, LEGACY_ARTIST_SLUGS } from "../lib/artists.ts";
 import { releases } from "../lib/releases.ts";
+import { RELEASE_FORMAT_RE } from "../lib/release-format.ts";
 import { videos, VIDEO_KINDS } from "../lib/videos.ts";
 import { events } from "../lib/events.ts";
 import { journalPieces, publishMs, JOURNAL_FORMATS, JOURNAL_BLOCK_TYPES } from "../lib/journal.ts";
@@ -61,7 +62,7 @@ const cover = str.regex(/^(\/|https:\/\/)\S+$/, "ruta local (/…) o URL https:/
 const artistRelease = z.strictObject({
   year: str,
   title: str,
-  format: str.optional(),
+  format: z.string().regex(RELEASE_FORMAT_RE, "formato único: Tipo · N temas · soporte").optional(),
   label: str.optional(),
   notes: str.optional(),
   href: https.optional(),
@@ -105,7 +106,7 @@ const releaseSchema = z.strictObject({
   releaseDate: z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, "AAAA[-MM[-DD]]"),
   year: int,
   type: z.enum(RELEASE_TYPES),
-  format: str,
+  format: z.string().regex(RELEASE_FORMAT_RE, "formato único: Tipo · N temas · soporte"),
   label: str.optional(),
   description: localized,
   tracklist: z.array(track).optional(),

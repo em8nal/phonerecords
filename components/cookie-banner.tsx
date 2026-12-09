@@ -11,7 +11,7 @@ const COPY = {
   es: {
     label: "Consentimiento de cookies",
     text:
-      "Usamos analítica (Google y Vercel) para saber qué se escucha y se lee aquí. Si rechazas, no se guardan cookies de medición.",
+      "Usamos analítica (Google y Vercel) y reproductores de Spotify. Si aceptas, se activan sus cookies y el reproductor se abre solo; si rechazas, no se guardan cookies de medición.",
     more: "Privacidad",
     accept: "Aceptar",
     reject: "Rechazar",
@@ -19,7 +19,7 @@ const COPY = {
   en: {
     label: "Cookie consent",
     text:
-      "We use analytics (Google and Vercel) to learn what gets played and read here. If you decline, no measurement cookies are stored.",
+      "We use analytics (Google and Vercel) and Spotify players. If you accept, their cookies are enabled and the player opens on its own; if you decline, no measurement cookies are stored.",
     more: "Privacy",
     accept: "Accept",
     reject: "Reject",

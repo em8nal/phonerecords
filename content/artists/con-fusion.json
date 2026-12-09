@@ -32,6 +32,10 @@
       "href": "https://music.apple.com/us/artist/con-fusi%C3%B3n/1518275936"
     },
     {
+      "label": "Deezer",
+      "href": "https://www.deezer.com/artist/97908252"
+    },
+    {
       "label": "YouTube",
       "href": "https://www.youtube.com/channel/UCJP4nihg8wJcMjSNYrWkxxw"
     },
@@ -44,7 +48,7 @@
     {
       "year": "in production",
       "title": "Tulpa",
-      "format": "Álbum",
+      "format": "Álbum · en producción",
       "notes": "Tracks: Acertijo · En vez de quejarte tanto · Pisando caca a propósito"
     }
   ]

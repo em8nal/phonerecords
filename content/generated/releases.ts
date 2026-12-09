@@ -16,6 +16,7 @@ import r_klaus_b_destellos_de_ti from "../releases/klaus-b-destellos-de-ti.json"
 import r_klaus_b_el_secreto from "../releases/klaus-b-el-secreto.json" with { type: "json" };
 import r_klaus_b_espejismos from "../releases/klaus-b-espejismos.json" with { type: "json" };
 import r_klaus_b_estudios_del_maipo from "../releases/klaus-b-estudios-del-maipo.json" with { type: "json" };
+import r_klaus_b_la_receta_del_caldo from "../releases/klaus-b-la-receta-del-caldo.json" with { type: "json" };
 import r_klaus_b_memorias_mixtape from "../releases/klaus-b-memorias-mixtape.json" with { type: "json" };
 import r_klaus_b_quisiera_entender from "../releases/klaus-b-quisiera-entender.json" with { type: "json" };
 import r_klaus_b_those_days_far_away from "../releases/klaus-b-those-days-far-away.json" with { type: "json" };
@@ -50,6 +51,7 @@ export const releaseEntries: unknown[] = [
   r_klaus_b_el_secreto,
   r_klaus_b_espejismos,
   r_klaus_b_estudios_del_maipo,
+  r_klaus_b_la_receta_del_caldo,
   r_klaus_b_memorias_mixtape,
   r_klaus_b_quisiera_entender,
   r_klaus_b_those_days_far_away,

@@ -7,7 +7,7 @@ import { Navigation } from "@/components/landing/navigation";
 import { FooterSection } from "@/components/landing/footer-section";
 import { artistGenres, artistLinkRel, artistSameAs, artistSlugs, getArtist, linkPlatform } from "@/lib/artists";
 import { getArtistEntries } from "@/lib/catalog";
-import { getRelease, isPhoneRelease } from "@/lib/releases";
+import { getRelease, isPhoneRelease, releaseFormatLabel } from "@/lib/releases";
 import { isUpcoming } from "@/lib/release-date";
 import { PageHero } from "@/components/phone/page-hero";
 import { ArtistCardGrid } from "@/components/phone/artist-card-grid";
@@ -198,7 +198,7 @@ export default async function ArtistPage({
                           <div className="text-sm text-muted-foreground mt-1">{r.artistName}</div>
                         )}
                         {r.format && r.format !== "—" && (
-                          <div className="text-sm text-muted-foreground mt-1">{r.format}</div>
+                          <div className="text-sm text-muted-foreground mt-1">{releaseFormatLabel(r.format, lang)}</div>
                         )}
                       </div>
                       <div className="col-span-12 sm:col-span-3 text-sm text-muted-foreground self-center order-4 sm:order-none">

@@ -14,6 +14,7 @@ import v_gestosimple_klaus_b_elevame_estudio_vinilo from "../videos/gestosimple-
 import v_gestosimple_klaus_b_requiem_estudios_del_maipo from "../videos/gestosimple-klaus-b-requiem-estudios-del-maipo.json" with { type: "json" };
 import v_gestosimple_klaus_b_viaje_sin_tiempo from "../videos/gestosimple-klaus-b-viaje-sin-tiempo.json" with { type: "json" };
 import v_klaus_b_destellos_de_ti from "../videos/klaus-b-destellos-de-ti.json" with { type: "json" };
+import v_klaus_b_el_paso_del_tiempo_live_session from "../videos/klaus-b-el-paso-del-tiempo-live-session.json" with { type: "json" };
 import v_klaus_b_el_secreto_visualizer from "../videos/klaus-b-el-secreto-visualizer.json" with { type: "json" };
 import v_klaus_b_quisiera_entender from "../videos/klaus-b-quisiera-entender.json" with { type: "json" };
 import v_klaus_b_those_days_far_away_lyric_visualizer from "../videos/klaus-b-those-days-far-away-lyric-visualizer.json" with { type: "json" };
@@ -31,6 +32,7 @@ import v_newen_afrobeat_voraz_kaliningrad_city_jazz from "../videos/newen-afrobe
 import v_newen_afrobeat_zombie_seun_kuti from "../videos/newen-afrobeat-zombie-seun-kuti.json" with { type: "json" };
 import v_rosario_lircay_a_ti from "../videos/rosario-lircay-a-ti.json" with { type: "json" };
 import v_rosario_lircay_behind_the_scenes_la_piel from "../videos/rosario-lircay-behind-the-scenes-la-piel.json" with { type: "json" };
+import v_rosario_lircay_en_vela from "../videos/rosario-lircay-en-vela.json" with { type: "json" };
 import v_rosario_lircay_final_de_temporada_joaquin_alvarez from "../videos/rosario-lircay-final-de-temporada-joaquin-alvarez.json" with { type: "json" };
 import v_rosario_lircay_ya_me_tienes_visualizer from "../videos/rosario-lircay-ya-me-tienes-visualizer.json" with { type: "json" };
 
@@ -50,6 +52,7 @@ export const videoEntries: unknown[] = [
   v_gestosimple_klaus_b_requiem_estudios_del_maipo,
   v_gestosimple_klaus_b_viaje_sin_tiempo,
   v_klaus_b_destellos_de_ti,
+  v_klaus_b_el_paso_del_tiempo_live_session,
   v_klaus_b_el_secreto_visualizer,
   v_klaus_b_quisiera_entender,
   v_klaus_b_those_days_far_away_lyric_visualizer,
@@ -67,6 +70,7 @@ export const videoEntries: unknown[] = [
   v_newen_afrobeat_zombie_seun_kuti,
   v_rosario_lircay_a_ti,
   v_rosario_lircay_behind_the_scenes_la_piel,
+  v_rosario_lircay_en_vela,
   v_rosario_lircay_final_de_temporada_joaquin_alvarez,
   v_rosario_lircay_ya_me_tienes_visualizer,
 ];

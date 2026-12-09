@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { CONSENT_EVENT, readConsentCookie, type ConsentDecision } from "@/components/consent/consent-cookie";
 import {
   FACADE_FOCUS,
   FacadeNotice,
@@ -13,6 +14,20 @@ import {
 } from "@/components/phone/media-facade";
 
 export type SpotifyKind = "artist" | "album" | "track" | "playlist";
+
+/**
+ * Decisión de cookies del visitante (null = sin decidir o en el servidor). Se lee al montar y se
+ * actualiza con CONSENT_EVENT cuando acepta o rechaza en la misma página.
+ */
+function subscribeConsent(onChange: () => void): () => void {
+  window.addEventListener(CONSENT_EVENT, onChange);
+  return () => window.removeEventListener(CONSENT_EVENT, onChange);
+}
+
+function useConsentDecision(): ConsentDecision | null {
+  // En el servidor (y en la hidratación) no hay decisión: la tarjeta sale igual en el HTML estático.
+  return useSyncExternalStore(subscribeConsent, readConsentCookie, () => null);
+}
 
 /**
  * Altos del reproductor de Spotify: 352 (normal) y 152 (compacto, para
@@ -47,9 +62,10 @@ type SpotifyFacadeProps = SpotifyFacadeExtras & {
 };
 
 /**
- * Facade de Spotify. Hasta el clic no se carga nada de open.spotify.com:
- * tarjeta con portada (o bloque neutro), botón "Escuchar en Spotify" y aviso.
- * Al clic se monta el iframe de siempre y el foco pasa al reproductor.
+ * Facade de Spotify. Si el visitante aceptó las cookies, el reproductor carga abierto, listo para
+ * escuchar (pedido de Claudio, 09-12-2026). Si no decidió o las rechazó, hasta el clic no se carga
+ * nada de open.spotify.com: tarjeta con portada (o bloque neutro), botón "Escuchar en Spotify" y
+ * aviso. Al clic se monta el iframe y el foco pasa al reproductor (con consentimiento, sin mover el foco).
  * La tarjeta reserva `minHeight: height`, así el iframe no provoca salto.
  *
  * Con height 152 usa la variante compacta en fila (portada de 120 px desde
@@ -67,6 +83,7 @@ function SpotifyFacade({ kind, id, height, cover, coverAlt, title, lang }: Spoti
   const facadeLang = useFacadeLang(lang);
   const copy = facadeCopy[facadeLang];
   const [playing, setPlaying] = useState(false);
+  const consent = useConsentDecision();
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const noticeId = useId();
 
@@ -89,7 +106,7 @@ function SpotifyFacade({ kind, id, height, cover, coverAlt, title, lang }: Spoti
     setPlaying(true);
   };
 
-  if (playing) {
+  if (playing || consent === "granted") {
     return (
       <div className="spotify-embed">
         <iframe

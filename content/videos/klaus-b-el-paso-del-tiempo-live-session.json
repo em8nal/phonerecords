@@ -1,0 +1,82 @@
+{
+  "slug": "klaus-b-el-paso-del-tiempo-live-session",
+  "youtubeId": "YoT_tWbf7q8",
+  "title": "Klaus B feat. Gala Celia and Nate Werth - El Paso Del Tiempo | Live Session",
+  "displayTitle": {
+    "es": "El Paso del Tiempo, sesión en vivo",
+    "en": "El Paso del Tiempo, in session"
+  },
+  "artistSlug": "klaus-b",
+  "artistName": "Klaus B",
+  "kind": "sesion",
+  "date": "2026-12-03",
+  "durationSec": 385,
+  "releaseSlug": "klaus-b-una-cuota-de-caos",
+  "description": {
+    "es": "Sesión en vivo de \"El Paso del Tiempo\", tema de Una Cuota De Caos, grabada el 22 de junio de 2026 en Estudio Vinilo, en Santiago, un día antes de que Klaus B entrara a grabar el álbum, y publicada en su canal el 3 de diciembre. Según la descripción oficial, la banda recibió a dos percusionistas de paso por la ciudad: Gala Celia, en congas y accesorios, y Nate Werth, percusionista de Snarky Puppy.\n\nTocan Klaus B en saxo alto, Pablo James en trombón, Felamusic en teclados, José Toledo en guitarra eléctrica, Francisco Ruiz en bajo eléctrico y Benjamín Plaza en batería. Dirige, monta y filma Matías Burgos, con segunda cámara de Gonzalo Azócar; el audio lo graba Martín Schlotfeldt, la mezcla es de Ticho en Modos Estudio y el master, de Francisco Holzmann.",
+    "en": "Live session of \"El Paso del Tiempo\", a track from Una Cuota De Caos, recorded on June 22, 2026 at Estudio Vinilo in Santiago, one day before Klaus B went in to record the album, and published on his channel on December 3. According to the official description, the band hosted two percussionists who were passing through the city: Gala Celia on congas and accessories, and Nate Werth, percussionist with Snarky Puppy.\n\nKlaus B plays alto saxophone, with Pablo James on trombone, Felamusic on keys, José Toledo on electric guitar, Francisco Ruiz on electric bass and Benjamín Plaza on drums. Matías Burgos directed, edited and shot it, with second camera by Gonzalo Azócar; Martín Schlotfeldt recorded the audio, Ticho mixed it at Modos Estudio and Francisco Holzmann mastered it."
+  },
+  "credits": [
+    {
+      "role": "Saxo alto y composición",
+      "name": "Klaus B"
+    },
+    {
+      "role": "Trombón",
+      "name": "Pablo James"
+    },
+    {
+      "role": "Teclados",
+      "name": "Felamusic"
+    },
+    {
+      "role": "Guitarra eléctrica",
+      "name": "José Toledo"
+    },
+    {
+      "role": "Bajo eléctrico",
+      "name": "Francisco Ruiz"
+    },
+    {
+      "role": "Batería",
+      "name": "Benjamín Plaza"
+    },
+    {
+      "role": "Congas y accesorios",
+      "name": "Gala Celia"
+    },
+    {
+      "role": "Percusión",
+      "name": "Nate Werth"
+    },
+    {
+      "role": "Dirección, montaje y cámara",
+      "name": "Matías Burgos"
+    },
+    {
+      "role": "Cámara 2",
+      "name": "Gonzalo Azócar"
+    },
+    {
+      "role": "Grabación de audio (Estudio Vinilo)",
+      "name": "Martín Schlotfeldt"
+    },
+    {
+      "role": "Asistencia técnica",
+      "name": "Tomás Serrano"
+    },
+    {
+      "role": "Mezcla (Modos Estudio)",
+      "name": "Ticho"
+    },
+    {
+      "role": "Master",
+      "name": "Francisco Holzmann"
+    },
+    {
+      "role": "Diseño",
+      "name": "Seven Estudio"
+    }
+  ],
+  "featured": true
+}

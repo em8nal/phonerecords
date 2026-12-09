@@ -1,3 +1,4 @@
+import { releaseFormatLabel } from "@/lib/release-format";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -16,19 +17,7 @@ const MAX_DISCOGRAPHY_ENTRIES = 18;
 
 // Los formatos de lib/ están escritos en español ("EP en vivo", "vinilo") y el sello sin
 // editorial dice "Independent": el press kit los muestra en el idioma del documento.
-const FORMAT_EN: ReadonlyArray<readonly [RegExp, string]> = [
-  [/EP en vivo/g, "Live EP"],
-  [/en producción/g, "in production"],
-  [/Álbum debut/g, "Debut album"],
-  [/Álbum/g, "Album"],
-  [/LP debut/g, "Debut LP"],
-  [/2° LP/g, "2nd LP"],
-  [/Single instrumental/g, "Instrumental single"],
-  [/\bvinilo\b/g, "vinyl"],
-  [/\bVinilo\b/g, "Vinyl"],
-];
-const localizeFormat = (format: string, isEs: boolean) =>
-  isEs ? format : FORMAT_EN.reduce((acc, [re, en]) => acc.replace(re, en), format);
+// Formato visible: releaseFormatLabel (lib/releases.ts), el mismo de las fichas (09-12-2026).
 const localizeLabel = (label: string, isEs: boolean) =>
   isEs && label === "Independent" ? "Independiente" : label;
 
@@ -160,7 +149,7 @@ export default async function PressKitPage({
             : t.comingSoon),
         e.artistSlug !== slug && t.collaboration,
         e.artistName !== artist.name && e.artistName,
-        e.format !== "—" && localizeFormat(e.format, isEs),
+        e.format !== "—" && releaseFormatLabel(e.format, isEs ? "es" : "en"),
         e.label && localizeLabel(e.label, isEs),
       ]
         .filter(Boolean)

@@ -9,6 +9,20 @@ export const LEGACY_CONSENT_COOKIE = "phone_cookie_consent"; // old "Entendido" 
 
 export type ConsentDecision = "granted" | "denied";
 
+/**
+ * Evento de window que avisa un cambio de decisión en la misma página (detail: decisión o null).
+ * Lo escuchan los reproductores que cargan solos con consentimiento (Spotify, 09-12-2026).
+ */
+export const CONSENT_EVENT = "phone-consent";
+
+function announce(decision: ConsentDecision | null) {
+  try {
+    window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: decision }));
+  } catch {
+    /* navegadores sin CustomEvent: la próxima carga lee la cookie */
+  }
+}
+
 export function parseConsent(value: string | undefined | null): ConsentDecision | null {
   return value === "granted" || value === "denied" ? value : null;
 }
@@ -45,11 +59,13 @@ export function writeConsentCookie(decision: ConsentDecision) {
   document.cookie = `${CONSENT_COOKIE}=${decision}; max-age=${CONSENT_MAX_AGE}; path=/; samesite=lax${secureAttr()}`;
   // The old notice only recorded "seen it"; drop it so it can't be mistaken for a choice.
   document.cookie = `${LEGACY_CONSENT_COOKIE}=; max-age=0; path=/; samesite=lax`;
+  announce(decision);
 }
 
 /** Forget the decision (client only) so the banner shows again on next load. */
 export function clearConsentCookie() {
   document.cookie = `${CONSENT_COOKIE}=; max-age=0; path=/; samesite=lax${secureAttr()}`;
+  announce(null);
 }
 
 /** Push a gtag() command; falls back to dataLayer if the head snippet is missing. */
