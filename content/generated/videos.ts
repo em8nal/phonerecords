@@ -9,6 +9,7 @@ import v_con_fusion_sesiones_bugambilia from "../videos/con-fusion-sesiones-buga
 import v_con_fusion_simon_squalo_en_vivo from "../videos/con-fusion-simon-squalo-en-vivo.json" with { type: "json" };
 import v_con_fusion_somethin_simon_squalo from "../videos/con-fusion-somethin-simon-squalo.json" with { type: "json" };
 import v_con_fusion_tiny_plants from "../videos/con-fusion-tiny-plants.json" with { type: "json" };
+import v_con_fusion_x_joaquin_alvarez from "../videos/con-fusion-x-joaquin-alvarez.json" with { type: "json" };
 import v_con_fusion_zul_marino_en_vivo from "../videos/con-fusion-zul-marino-en-vivo.json" with { type: "json" };
 import v_con_fusion_zul_marino from "../videos/con-fusion-zul-marino.json" with { type: "json" };
 import v_ecamhi_not_my_birthday from "../videos/ecamhi-not-my-birthday.json" with { type: "json" };
@@ -29,6 +30,7 @@ import v_klaus_b_those_days_far_away_lyric_visualizer from "../videos/klaus-b-th
 import v_klaus_b_un_rezo from "../videos/klaus-b-un-rezo.json" with { type: "json" };
 import v_newen_afrobeat_ako_matucana_100 from "../videos/newen-afrobeat-ako-matucana-100.json" with { type: "json" };
 import v_newen_afrobeat_cantaros from "../videos/newen-afrobeat-cantaros.json" with { type: "json" };
+import v_newen_afrobeat_chale_rumba_de_bodas from "../videos/newen-afrobeat-chale-rumba-de-bodas.json" with { type: "json" };
 import v_newen_afrobeat_chaltumay from "../videos/newen-afrobeat-chaltumay.json" with { type: "json" };
 import v_newen_afrobeat_curiche_disco from "../videos/newen-afrobeat-curiche-disco.json" with { type: "json" };
 import v_newen_afrobeat_debut_disco from "../videos/newen-afrobeat-debut-disco.json" with { type: "json" };
@@ -66,6 +68,7 @@ export const videoEntries: unknown[] = [
   v_con_fusion_simon_squalo_en_vivo,
   v_con_fusion_somethin_simon_squalo,
   v_con_fusion_tiny_plants,
+  v_con_fusion_x_joaquin_alvarez,
   v_con_fusion_zul_marino_en_vivo,
   v_con_fusion_zul_marino,
   v_ecamhi_not_my_birthday,
@@ -86,6 +89,7 @@ export const videoEntries: unknown[] = [
   v_klaus_b_un_rezo,
   v_newen_afrobeat_ako_matucana_100,
   v_newen_afrobeat_cantaros,
+  v_newen_afrobeat_chale_rumba_de_bodas,
   v_newen_afrobeat_chaltumay,
   v_newen_afrobeat_curiche_disco,
   v_newen_afrobeat_debut_disco,

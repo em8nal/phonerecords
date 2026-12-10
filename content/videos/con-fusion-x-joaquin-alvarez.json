@@ -1,0 +1,46 @@
+{
+  "slug": "con-fusion-x-joaquin-alvarez",
+  "youtubeId": "SuJP5TEQ5HE",
+  "title": "\"X\" - Joaquín Álvarez ft Con.fusion | Videoclip Oficial",
+  "displayTitle": {
+    "es": "X (de Joaquín Álvarez)",
+    "en": "X (by Joaquín Álvarez)"
+  },
+  "artistSlug": "con-fusion",
+  "artistName": "Con.fusión",
+  "kind": "videoclip",
+  "date": "2024-05-06",
+  "durationSec": 207,
+  "releaseSlug": "con-fusion-x",
+  "participation": true,
+  "description": {
+    "es": "Videoclip oficial de \"X\", canción de Joaquín Álvarez con Con.fusión como invitada, publicado el 6 de mayo de 2024 en el canal del autor, días después del single.\n\nSegún la descripción oficial, la composición, la letra y el guion son de Joaquín Álvarez, que produce el tema con Ninja Negro, Turra Medina y Williams Martinez. Catalina Aguilera (Con.fusión) hace los coros, y tocan Baltazar Neira en el bajo, Felipe Ibar en la batería, Misael Urra en la trompeta y Pancho Gramegna en la guitarra. El video lo dirige Fredy Soto Villar, que también dirigió el de \"Final de Temporada\".\n\nLa letra está en español y en inglés. En la obra de Con.fusión es una participación en la canción de otro artista.",
+    "en": "Official music video for \"X\", a song by Joaquín Álvarez featuring Con.fusión as a guest, published on May 6, 2024 on the songwriter's channel, a few days after the single.\n\nAccording to the official description, Joaquín Álvarez wrote the music, lyrics and script and produced the track with Ninja Negro, Turra Medina and Williams Martinez. Catalina Aguilera (Con.fusión) sings backing vocals, with Baltazar Neira on bass, Felipe Ibar on drums, Misael Urra on trumpet and Pancho Gramegna on guitar. Fredy Soto Villar, who also directed the video for \"Final de Temporada\", directed it.\n\nThe lyrics are in Spanish and English. In Con.fusión's catalogue it is an appearance on another artist's song."
+  },
+  "credits": [
+    {
+      "role": "Dirección",
+      "name": "Fredy Soto Villar"
+    },
+    {
+      "role": "Composición y letra",
+      "name": "Joaquín Álvarez"
+    },
+    {
+      "role": "Producción musical",
+      "name": "Ninja Negro, Turra Medina, Joaquín Álvarez, Williams Martinez"
+    },
+    {
+      "role": "Coros",
+      "name": "Catalina Aguilera (Con.fusión)"
+    },
+    {
+      "role": "Mezcla",
+      "name": "Williams Martinez"
+    },
+    {
+      "role": "Master",
+      "name": "Francisco Holzmann"
+    }
+  ]
+}

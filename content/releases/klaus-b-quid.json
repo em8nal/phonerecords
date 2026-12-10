@@ -1,0 +1,27 @@
+{
+  "slug": "klaus-b-quid",
+  "order": 199,
+  "title": "Quid",
+  "artistSlug": "klaus-b",
+  "artistName": "GESTOSIMPLE",
+  "releaseDate": "2022-04-01",
+  "year": 2022,
+  "type": "album",
+  "format": "Álbum · 15 temas · digital",
+  "cover": "/releases/klaus-b-quid.jpg",
+  "participation": true,
+  "description": {
+    "es": "Álbum de quince temas de GESTOSIMPLE, publicado en las plataformas el 1 de abril de 2022 y en su Bandcamp en 2025.\n\nKlaus B aparece como invitado en \"El Tiempo Se Va\", el duodécimo tema, de 3:18, junto a Mrvs, Mila Santander, Frainstrumentos y WAGABOND. Dos años después, GESTOSIMPLE y Klaus B firmaron juntos el álbum \"Viaje Sin Tiempo\" (2024). En la obra de Klaus B es una participación en el disco de otro artista.",
+    "en": "Fifteen-track album by GESTOSIMPLE, released on the platforms on April 1, 2022 and on GESTOSIMPLE's Bandcamp in 2025.\n\nKlaus B is a guest on \"El Tiempo Se Va\", the twelfth track, which runs 3:18, alongside Mrvs, Mila Santander, Frainstrumentos and WAGABOND. Two years later, GESTOSIMPLE and Klaus B released the album \"Viaje Sin Tiempo\" (2024) together. In Klaus B's catalogue it is an appearance on another artist's album."
+  },
+  "links": [
+    {
+      "label": "Bandcamp",
+      "href": "https://gestosimple.bandcamp.com/album/quid"
+    },
+    {
+      "label": "Spotify",
+      "href": "https://open.spotify.com/album/3n5kEO0APJ9ddV7Wh7lH4M"
+    }
+  ]
+}
