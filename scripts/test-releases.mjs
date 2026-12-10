@@ -66,6 +66,14 @@ const badPrimary = releases.filter((r) => !artistSet.has(r.artistSlug));
 report("artistSlug de cada ficha existe en artists", badPrimary.length === 0, list(badPrimary.map((r) => `${r.slug}:${r.artistSlug}`)));
 const badFeatured = releases.flatMap((r) => (r.featuredArtistSlugs ?? []).filter((s) => !artistSet.has(s)).map((s) => `${r.slug}:${s}`));
 report("featuredArtistSlugs existen en artists", badFeatured.length === 0, list(badFeatured));
+// 09-12-2026: coprincipales del roster. Existen, no repiten artistSlug ni featuredArtistSlugs, y una
+// obra con coprincipales no es participación.
+const badCo = releases.flatMap((r) =>
+  (r.coArtistSlugs ?? [])
+    .filter((s) => !artistSet.has(s) || s === r.artistSlug || (r.featuredArtistSlugs ?? []).includes(s) || r.participation)
+    .map((s) => `${r.slug}:${s}`),
+);
+report("coArtistSlugs: del roster, sin repetir artistSlug/featured y sin participation", badCo.length === 0, list(badCo));
 
 const bannerArtistHrefs = BANNER_ENTRIES.flatMap((b) =>
   [b.cta.href, b.secondaryHref]
@@ -313,24 +321,24 @@ const NEUTRAL_DATA = [
   '"La Fuerza" ("The Force") is a single by Newen Afrobeat on PHŌNÉ Records, released on Friday, October 30, 2026.',
   "The track runs 4:44 and came out as a digital single, also in high resolution (24-bit / 48 kHz) on Qobuz.",
   // p20: Un Rezo en pasado, con el álbum ya publicado y el videoclip del 09-11.
-  '"Un Rezo" es un single de Klaus B publicado el jueves 5 de noviembre de 2026, dos semanas después de "Destellos de ti".',
+  '"Un Rezo" es un single de Klaus B publicado el jueves 5 de noviembre de 2026, quince días después de "Destellos de ti".',
   'Fue el segundo adelanto del álbum "Una Cuota De Caos", publicado el viernes 20 de noviembre de 2026, en el que ocupa el séptimo lugar.',
   "Su videoclip oficial se publicó el 9 de noviembre de 2026 en el canal de Klaus B, con dirección, montaje y cámara de Matías Burgos y la bailarina Catalina Herrera.",
-  '"Un Rezo" is a single by Klaus B, released on Thursday, November 5, 2026, two weeks after "Destellos de ti".',
+  '"Un Rezo" is a single by Klaus B, released on Thursday, November 5, 2026, fifteen days after "Destellos de ti".',
   'It was the second single from the album "Una Cuota De Caos", released on Friday, November 20, 2026, where it is the seventh track.',
   "Its official music video was published on November 9, 2026 on Klaus B's channel, directed, edited and shot by Matías Burgos, with dancer Catalina Herrera.",
-  '"Destellos de ti" es un single de Klaus B publicado el jueves 22 de octubre de 2026.',
-  '"Destellos de ti" is a single by Klaus B, released on Thursday, October 22, 2026.',
+  '"Destellos de ti" es un single de Klaus B publicado el miércoles 21 de octubre de 2026 en Bandcamp, un día antes de llegar al resto de las plataformas.',
+  '"Destellos de ti" is a single by Klaus B, released on Wednesday, October 21, 2026 on Bandcamp, one day before it reached the other platforms.',
   'el single con el que Klaus B abre el ciclo de "Una Cuota De Caos" (20 de noviembre de 2026), su álbum con PHŌNÉ Records.',
   'the single with which Klaus B opens the cycle of "Una Cuota De Caos" (November 20, 2026), his album with PHŌNÉ Records.',
   // p20: ficha del álbum (20-11), publicada después del estreno.
   '"Una Cuota De Caos" es un álbum de Klaus B publicado el viernes 20 de noviembre de 2026 por PHŌNÉ Records.',
   '"Una Cuota De Caos" is an album by Klaus B, released on Friday, November 20, 2026 by PHŌNÉ Records.',
   // p20: el ciclo de Destellos de ti en pasado y el último párrafo de la bio de Klaus B.
-  '"Destellos de ti" abrió el camino el 22 de octubre; dos semanas después, el jueves 5 de noviembre de 2026, llegó el segundo single, "Un Rezo"; y quince días más tarde, el viernes 20 de noviembre de 2026, se publicó el álbum completo, "Una Cuota De Caos".',
-  '"Destellos de ti" opened the way on October 22; two weeks later, on Thursday, November 5, 2026, came the second single, "Un Rezo"; and fifteen days after that, on Friday, November 20, 2026, the full album, "Una Cuota De Caos", was released.',
-  'Con PHŌNÉ Records publicó en 2026 el álbum "Una Cuota De Caos" (20 de noviembre), precedido por los singles "Destellos de ti" (22 de octubre) y "Un Rezo" (5 de noviembre).',
-  'In 2026 he released the album "Una Cuota De Caos" on PHŌNÉ Records (November 20), preceded by the singles "Destellos de ti" (October 22) and "Un Rezo" (November 5).',
+  '"Destellos de ti" abrió el camino el 21 de octubre; el jueves 5 de noviembre de 2026 llegó el segundo single, "Un Rezo"; y quince días más tarde, el viernes 20 de noviembre de 2026, se publicó el álbum completo, "Una Cuota De Caos".',
+  '"Destellos de ti" opened the way on October 21; on Thursday, November 5, 2026 came the second single, "Un Rezo"; and fifteen days after that, on Friday, November 20, 2026, the full album, "Una Cuota De Caos", was released.',
+  'Con PHŌNÉ Records publicó en 2026 el álbum "Una Cuota De Caos" (20 de noviembre), precedido por los singles "Destellos de ti" (21 de octubre) y "Un Rezo" (5 de noviembre).',
+  'In 2026 he released the album "Una Cuota De Caos" on PHŌNÉ Records (November 20), preceded by the singles "Destellos de ti" (October 21) and "Un Rezo" (November 5).',
   "Todas las plataformas",
   "Qobuz (hi-res)",
 ];

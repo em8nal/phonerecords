@@ -34,8 +34,15 @@ export type Release = {
   /** Co-credited roster artists; release appears under their filter too. */
   featuredArtistSlugs?: string[];
   /**
-   * El artista de `artistSlug` participa (feat., co-firma, productor o invitado) en una obra cuyo
-   * artista principal no es del roster (p. ej. "Diego de la Noche feat. Enrique Camhi"). En su ficha
+   * Otros artistas del roster que firman como artistas principales junto a `artistSlug` (p. ej.
+   * "Ziervo, Con.fusión & Rosario Lircay"): la obra cuenta como propia también en sus fichas, no
+   * como participación (decisión del 09-12-2026). No repite `artistSlug` ni `featuredArtistSlugs`.
+   */
+  coArtistSlugs?: string[];
+  /**
+   * El artista de `artistSlug` participa (feat., productor o invitado) en una obra cuyo
+   * artista principal no es del roster. Si firma como artista principal junto a otros (coprincipal),
+   * es obra propia y no lleva este campo (09-12-2026) (p. ej. "Diego de la Noche feat. Enrique Camhi"). En su ficha
    * va en "Participaciones" y no en la discografía propia (02-12-2026). Sin valor = obra propia.
    */
   participation?: true;

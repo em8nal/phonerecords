@@ -4,7 +4,7 @@
   "title": "Infinito",
   "artistSlug": "con-fusion",
   "artistName": "Ziervo, Con.fusión & Rosario Lircay feat. Camino A Plutòn",
-  "featuredArtistSlugs": [
+  "coArtistSlugs": [
     "rosario-lircay"
   ],
   "releaseDate": "2023-01-19",
@@ -12,10 +12,9 @@
   "type": "single",
   "format": "Single · digital",
   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ee/7b/f4/ee7bf4c4-b8c1-ba32-d4a6-f1cd5b312fb9/0.jpg/1000x1000bb.jpg",
-  "participation": true,
   "description": {
-    "es": "Single de Ziervo con Con.fusión y Rosario Lircay como coartistas y Camino A Plutòn como invitado, publicado el 19 de enero de 2023 (℗ 2022 Ingenio Records). Para las dos es una participación: el tema va primero a nombre de Ziervo.",
-    "en": "Single by Ziervo with Con.fusión and Rosario Lircay as co-artists and Camino A Plutòn as a guest, released on January 19, 2023 (℗ 2022 Ingenio Records). For both it is an appearance: the track is credited first to Ziervo."
+    "es": "Single de Ziervo con Con.fusión y Rosario Lircay como coartistas y Camino A Plutòn como invitado, publicado el 19 de enero de 2023 (℗ 2022 Ingenio Records). Las dos artistas del sello lo firman como artistas principales junto a Ziervo, así que es obra propia de ambas.",
+    "en": "Single by Ziervo with Con.fusión and Rosario Lircay as co-artists and Camino A Plutòn as a guest, released on January 19, 2023 (℗ 2022 Ingenio Records). Both label artists are credited as main artists alongside Ziervo, so it counts as their own work."
   },
   "links": [
     {

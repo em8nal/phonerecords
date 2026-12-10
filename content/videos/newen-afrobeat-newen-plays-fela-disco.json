@@ -1,0 +1,57 @@
+{
+  "slug": "newen-afrobeat-newen-plays-fela-disco",
+  "youtubeId": "wZxlx0jndAM",
+  "title": "Newen Afrobeat - Newen Plays Fela",
+  "displayTitle": {
+    "es": "Newen Plays Fela (EP completo)",
+    "en": "Newen Plays Fela (full EP)"
+  },
+  "artistSlug": "newen-afrobeat",
+  "artistName": "Newen Afrobeat",
+  "kind": "disco",
+  "date": "2017-02-21",
+  "durationSec": 1549,
+  "releaseSlug": "newen-afrobeat-newen-plays-fela",
+  "featuredArtistSlugs": [
+    "ecamhi",
+    "klaus-b"
+  ],
+  "description": {
+    "es": "El EP Newen Plays Fela completo, que Newen Afrobeat publicó en su canal el 21 de febrero de 2017, cuatro días después de su salida. Son tres tracks y 26 minutos: \"Upside Down\" (Fela Kuti, 1976), una introducción y \"Opposite People\" (1977), con Seun Kuti en la voz principal.\n\nSegún la descripción oficial, \"Opposite People\" se grabó en febrero de 2016 en Estudios La Makinita, en Santiago, con Seun Kuti, Cheick Tidiane Seck y músicos de Egypt 80, y \"Upside Down\", en diciembre de 2016 en Estudios CHT, con Diego Alarcón en teclados. Mezclaron Angelo Marini y la banda, masterizó Chalo González y el arte es de Ghariokwu Lemi y Camila Fuentes. En los bronces tocan, entre otros, Enrique Camhi en trompeta y Klaus Brantmayer en saxo alto.",
+    "en": "The complete Newen Plays Fela EP, which Newen Afrobeat published on its channel on February 21, 2017, four days after its release. It holds three tracks over 26 minutes: \"Upside Down\" (Fela Kuti, 1976), an intro and \"Opposite People\" (1977), with Seun Kuti on lead vocals.\n\nAccording to the official description, \"Opposite People\" was recorded in February 2016 at Estudios La Makinita in Santiago, with Seun Kuti, Cheick Tidiane Seck and musicians from Egypt 80, and \"Upside Down\" in December 2016 at Estudios CHT, with Diego Alarcón on keyboards. Angelo Marini and the band mixed it, Chalo González mastered it and the artwork is by Ghariokwu Lemi and Camila Fuentes. The horn section includes Enrique Camhi on trumpet and Klaus Brantmayer on alto sax."
+  },
+  "credits": [
+    {
+      "role": "Trompeta",
+      "name": "Enrique Camhi"
+    },
+    {
+      "role": "Saxo alto",
+      "name": "Klaus Brantmayer"
+    },
+    {
+      "role": "Grabación (Opposite People)",
+      "name": "Pablo Reyes · Estudios La Makinita"
+    },
+    {
+      "role": "Grabación (Upside Down)",
+      "name": "Estudios CHT"
+    },
+    {
+      "role": "Mezcla",
+      "name": "Angelo Marini y Newen Afrobeat"
+    },
+    {
+      "role": "Master",
+      "name": "Chalo González"
+    },
+    {
+      "role": "Arte y diseño",
+      "name": "Ghariokwu Lemi, Camila Fuentes"
+    },
+    {
+      "role": "Producción ejecutiva",
+      "name": "Tino Canessa (Lichens Family)"
+    }
+  ]
+}

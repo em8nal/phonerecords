@@ -27,7 +27,9 @@ export type VideoKind =
   | "lyric"
   | "visualizer"
   | "documental"
-  | "entrevista";
+  | "entrevista"
+  /** Disco completo subido como un solo video (portada fija o arte), con su tracklist (09-12-2026). */
+  | "disco";
 
 export type VideoCredit = { role: string; name: string };
 
@@ -93,6 +95,7 @@ export const VIDEO_KINDS: readonly VideoKind[] = [
   "visualizer",
   "documental",
   "entrevista",
+  "disco",
 ];
 
 export const VIDEO_KIND_LABEL: Record<Language, Record<VideoKind, string>> = {
@@ -104,6 +107,7 @@ export const VIDEO_KIND_LABEL: Record<Language, Record<VideoKind, string>> = {
     visualizer: "Visualizer",
     documental: "Documental",
     entrevista: "Entrevista",
+    disco: "Disco completo",
   },
   en: {
     videoclip: "Music video",
@@ -113,6 +117,7 @@ export const VIDEO_KIND_LABEL: Record<Language, Record<VideoKind, string>> = {
     visualizer: "Visualizer",
     documental: "Documentary",
     entrevista: "Interview",
+    disco: "Full record",
   },
 };
 
@@ -208,12 +213,13 @@ const RELEASE_VIDEO_RANK: Record<VideoKind, number> = {
   "en-vivo": 4,
   documental: 5,
   entrevista: 6,
+  disco: 7,
 };
 
 /**
  * Video principal de la ficha de lanzamiento `releaseSlug` (16c): entre los videos ya
  * publicados (isReleased, 00:00 America/Santiago) con ese `releaseSlug`, gana el tipo
- * (videoclip > lyric > visualizer > sesión > en vivo > documental > entrevista); a igual
+ * (videoclip > lyric > visualizer > sesión > en vivo > documental > entrevista > disco); a igual
  * tipo, `featured`; luego la fecha más reciente; al final el slug (determinista).
  * Sin override manual: un videoclip nuevo cargado aquí aparece solo en su ficha.
  */

@@ -82,7 +82,8 @@ Videos, fechas de gira y journal no llevan `order`: `lib/videos.ts` ordena por f
 | `links` | lista de `{ label, href }` | no | `label` en español o nombre de plataforma; las etiquetas en español necesitan su traducción en `LINK_LABEL_EN` (`lib/releases.ts`). |
 | `cover` | texto | no | `/releases/<slug>.jpg`. |
 | `featuredArtistSlugs` | lista de textos | no | Artistas del roster coacreditados: la ficha sale también en "Participaciones" de sus páginas y en "Aparece en" de /artistas. |
-| `participation` | `true` | no | El artista de `artistSlug` solo participa (feat., co-firma, productor o invitado) en la obra de un artista principal fuera del roster: va en "Participaciones" de su ficha y no en la discografía propia. Si no, se omite. |
+| `coArtistSlugs` | lista de textos | no | Otros artistas del roster que firman como artistas principales junto a `artistSlug` (coprincipales): la ficha cuenta como obra propia también en sus páginas. No lleva `participation` (09-12-2026). |
+| `participation` | `true` | no | El artista de `artistSlug` solo participa (feat., productor o invitado) en la obra de un artista principal fuera del roster: va en "Participaciones" de su ficha y no en la discografía propia. Si firma como artista principal junto a otros ("Mathias Kero & Con.fusión"), es obra propia y se omite (09-12-2026). |
 | `smartLink` | URL | no | Pre-save o enlace a todas las plataformas: maneja el botón principal de la ficha. |
 
 El video de la ficha no se escribe aquí: sale de `content/videos/` por `releaseSlug` (`releaseVideo`).
@@ -97,7 +98,7 @@ El video de la ficha no se escribe aquí: sale de `content/videos/` por `release
 | `displayTitle` | texto o `{ es, en }` | no | Título limpio para tarjetas y h1, sin el artista ni etiquetas ("Video Oficial"…). Objeto solo si cambia por idioma. |
 | `artistSlug` | texto | sí | Slug de un artista de `content/artists/`. |
 | `artistName` | texto | sí | |
-| `kind` | `videoclip`, `sesion`, `en-vivo`, `lyric`, `visualizer`, `documental` o `entrevista` | sí | |
+| `kind` | `videoclip`, `sesion`, `en-vivo`, `lyric`, `visualizer`, `documental`, `entrevista` o `disco` (disco completo en un solo video) | sí | |
 | `date` | texto | sí | Ver "Fechas". |
 | `recordedYear` | entero | no | Solo si consta y difiere del año de publicación. |
 | `durationSec` | entero | no | Duración en segundos. |
@@ -106,7 +107,7 @@ El video de la ficha no se escribe aquí: sale de `content/videos/` por `release
 | `credits` | lista de `{ role, name }` | no | Solo lo que consta en la descripción oficial o en la ficha. |
 | `featured` | `true` | no | Va primero en la ficha del artista (máximo 6 por artista). Si no, se omite. |
 | `featuredArtistSlugs` | lista de textos | no | Otros artistas del roster que participan (invitado, músico, productor): el video sale en "Participaciones en video" de sus fichas. Nunca incluye `artistSlug`. |
-| `participation` | `true` | no | El artista de `artistSlug` participa en el video de otro artista principal (fuera del roster): va en "Participaciones en video" y no en "Videos". `artistName` sigue siendo el del roster; el autor va en `displayTitle` ("A Virar (de Mathias Kero)"). |
+| `participation` | `true` | no | El artista de `artistSlug` participa en el video de otro artista principal (fuera del roster): va en "Participaciones en video" y no en "Videos". `artistName` sigue siendo el del roster; el autor va en `displayTitle` ("Final de Temporada (de Joaquín Álvarez)"). Un coprincipal no es participación. |
 | `thumb` | `"hqdefault"` | no | Solo si YouTube no tiene `maxresdefault` para ese video (comprobado con `curl -I`). |
 
 ## events

@@ -246,8 +246,11 @@ export default async function ArtistPage({
   // principal) ya cuelgan del grafo de ese artista.
   // 02-12-2026: las participaciones (Release.participation, o figurar en featuredArtistSlugs de otro)
   // van en su propia sección y no cuentan como obra propia.
-  const ownEntries = allEntries.filter((e) => e.artistSlug === slug && !e.participation);
-  const appearanceEntries = allEntries.filter((e) => !(e.artistSlug === slug && !e.participation));
+  // 09-12-2026: coprincipal del roster (coArtistSlugs) = obra propia también para él.
+  const isOwnEntry = (e: (typeof allEntries)[number]) =>
+    (e.artistSlug === slug && !e.participation) || Boolean(e.coArtistSlugs?.includes(slug));
+  const ownEntries = allEntries.filter(isOwnEntry);
+  const appearanceEntries = allEntries.filter((e) => !isOwnEntry(e));
   // Enlaces de la ficha + MusicBrainz y Wikidata (que no se muestran).
   const sameAs = artistSameAs(artist);
   const schema = {

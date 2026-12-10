@@ -1,0 +1,57 @@
+{
+  "slug": "newen-afrobeat-opposite-people-seun-kuti",
+  "youtubeId": "mFSRCG4DrmI",
+  "title": "Newen Afrobeat feat. Seun Kuti & Cheick Tidiane Seck - Opposite People (Fela Kuti)",
+  "displayTitle": {
+    "es": "Opposite People (con Seun Kuti y Cheick Tidiane Seck)",
+    "en": "Opposite People (with Seun Kuti and Cheick Tidiane Seck)"
+  },
+  "artistSlug": "newen-afrobeat",
+  "artistName": "Newen Afrobeat",
+  "kind": "sesion",
+  "date": "2016-10-15",
+  "durationSec": 830,
+  "releaseSlug": "newen-afrobeat-newen-plays-fela",
+  "featuredArtistSlugs": [
+    "ecamhi",
+    "klaus-b"
+  ],
+  "description": {
+    "es": "Sesión de Newen Afrobeat con Seun Kuti y Cheick Tidiane Seck en \"Opposite People\", la canción que Fela Kuti publicó en 1977. Según la descripción oficial, después de tocar en Felabration 2015, en Lagos, y de compartir con la familia Kuti, la banda se reencontró con Seun en Chile en febrero de 2016, durante el festival Womad, y en esos días grabó esta sesión en Estudios La Makinita, en Santiago, con músicos de Egypt 80, la banda de Fela. El canal Enlamakinita la publicó el 15 de octubre de 2016.\n\nSeun Kuti canta y Cheick Tidiane Seck toca teclados. De Egypt 80 participan Okon Iyamba en shekere, Oladimeji Akinyele en trompeta, Samuel Ojo David en saxo tenor y Adebowale Adewunmi en saxo barítono; en los bronces de Newen están Enrique Camhi en trompeta y Klaus Brantmayer en saxo alto. Grabó Pablo Reyes y mezcló Álvaro Villalobos. El tema forma parte del EP Newen Plays Fela (2017), grabado en esas mismas sesiones según su descripción oficial.",
+    "en": "Session by Newen Afrobeat with Seun Kuti and Cheick Tidiane Seck on \"Opposite People\", the song Fela Kuti released in 1977. According to the official description, after playing Felabration 2015 in Lagos and spending time with the Kuti family, the band met Seun again in Chile in February 2016, during the Womad festival, and in those days recorded this session at Estudios La Makinita in Santiago, with musicians from Egypt 80, Fela's band. The Enlamakinita channel published it on October 15, 2016.\n\nSeun Kuti sings and Cheick Tidiane Seck plays keyboards. From Egypt 80 come Okon Iyamba on shekere, Oladimeji Akinyele on trumpet, Samuel Ojo David on tenor sax and Adebowale Adewunmi on baritone sax; Newen's horn section includes Enrique Camhi on trumpet and Klaus Brantmayer on alto sax. Pablo Reyes recorded it and Álvaro Villalobos mixed it. The song is part of the EP Newen Plays Fela (2017), recorded in those same sessions according to its official description."
+  },
+  "credits": [
+    {
+      "role": "Voz principal",
+      "name": "Seun Kuti"
+    },
+    {
+      "role": "Teclados",
+      "name": "Cheick Tidiane Seck"
+    },
+    {
+      "role": "Trompeta",
+      "name": "Enrique Camhi"
+    },
+    {
+      "role": "Saxo alto",
+      "name": "Klaus Brantmayer"
+    },
+    {
+      "role": "Grabación (Estudios La Makinita)",
+      "name": "Pablo Reyes"
+    },
+    {
+      "role": "Mezcla",
+      "name": "Álvaro Villalobos"
+    },
+    {
+      "role": "Producción",
+      "name": "La Makinita y Lichens Family"
+    },
+    {
+      "role": "Realización audiovisual",
+      "name": "Camilo Carrasco Z. (Malas Juntas)"
+    }
+  ]
+}

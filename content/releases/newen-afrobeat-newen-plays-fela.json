@@ -9,9 +9,13 @@
   "type": "ep",
   "format": "EP · 3 temas · CD + digital",
   "cover": "/releases/newen-afrobeat-newen-plays-fela.jpg",
+  "featuredArtistSlugs": [
+    "ecamhi",
+    "klaus-b"
+  ],
   "description": {
-    "es": "EP grabado en Lagos durante el viaje formativo de la banda a Nigeria. Tres tracks que reúnen dos composiciones de Fela Anikulapo Kuti con Seun Kuti, Cheick Tidiane Seck y músicos de Egypt 80 en sesiones directas. No es homenaje desde la distancia: es Newen escribiendo afrobeat junto a quienes lo fundaron, en su lugar de origen. Documento clave del puente que la banda construye entre el afrobeat clásico y la lectura latinoamericana posterior. La edición en CD está agotada.",
-    "en": "EP recorded in Lagos during the band's formative trip to Nigeria. Three tracks gathering two Fela Anikulapo Kuti compositions with Seun Kuti, Cheick Tidiane Seck and Egypt 80 musicians in direct sessions. Not homage from a distance: it's Newen writing afrobeat alongside those who founded it, in its place of origin. Key document of the bridge the band builds between classic afrobeat and the later Latin American reading. The CD edition is sold out."
+    "es": "EP de Newen Afrobeat publicado el 17 de febrero de 2017, con dos composiciones de Fela Kuti en tres tracks: \"Upside Down\" (1976), una introducción y \"Opposite People\" (1977), con Seun Kuti en la voz principal.\n\nSegún la descripción oficial del EP, \"Opposite People\" se grabó en febrero de 2016 en Estudios La Makinita, en Santiago, con Seun Kuti, Cheick Tidiane Seck en teclados y músicos de Egypt 80, la banda de Fela, durante el festival Womad Chile. El encuentro venía de Felabration 2015, en Lagos, donde la banda compartió con la familia Kuti. \"Upside Down\" se grabó en diciembre de 2016 en Estudios CHT, con Diego Alarcón en teclados.\n\nMezclaron Angelo Marini y la banda, masterizó Chalo González y el arte es de Ghariokwu Lemi y Camila Fuentes. En los bronces tocan, entre otros, Enrique Camhi en trompeta y Klaus Brantmayer en saxo alto. La edición en CD está agotada.",
+    "en": "EP by Newen Afrobeat released on February 17, 2017, with two Fela Kuti compositions over three tracks: \"Upside Down\" (1976), an intro and \"Opposite People\" (1977), with Seun Kuti on lead vocals.\n\nAccording to the EP's official description, \"Opposite People\" was recorded in February 2016 at Estudios La Makinita in Santiago, with Seun Kuti, Cheick Tidiane Seck on keyboards and musicians from Egypt 80, Fela's band, during the Womad Chile festival. The meeting came out of Felabration 2015 in Lagos, where the band spent time with the Kuti family. \"Upside Down\" was recorded in December 2016 at Estudios CHT, with Diego Alarcón on keyboards.\n\nAngelo Marini and the band mixed it, Chalo González mastered it and the artwork is by Ghariokwu Lemi and Camila Fuentes. The horn section includes Enrique Camhi on trumpet and Klaus Brantmayer on alto sax. The CD edition is sold out."
   },
   "tracklist": [
     {
@@ -50,6 +54,52 @@
     {
       "label": "YouTube",
       "href": "https://www.youtube.com/watch?v=wZxlx0jndAM"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Voz principal (Opposite People)",
+      "name": "Seun Kuti"
+    },
+    {
+      "role": "Teclados (Opposite People)",
+      "name": "Cheick Tidiane Seck"
+    },
+    {
+      "role": "Teclados (Upside Down)",
+      "name": "Diego Alarcón"
+    },
+    {
+      "role": "Trompeta",
+      "name": "Enrique Camhi, Mauricio Sánchez"
+    },
+    {
+      "role": "Saxo alto",
+      "name": "Klaus Brantmayer"
+    },
+    {
+      "role": "Grabación (Opposite People)",
+      "name": "Pablo Reyes · Estudios La Makinita"
+    },
+    {
+      "role": "Grabación (Upside Down)",
+      "name": "Estudios CHT"
+    },
+    {
+      "role": "Mezcla",
+      "name": "Angelo Marini y Newen Afrobeat"
+    },
+    {
+      "role": "Master",
+      "name": "Chalo González"
+    },
+    {
+      "role": "Arte y diseño",
+      "name": "Ghariokwu Lemi, Camila Fuentes"
+    },
+    {
+      "role": "Producción ejecutiva",
+      "name": "Tino Canessa (Lichens Family)"
     }
   ]
 }

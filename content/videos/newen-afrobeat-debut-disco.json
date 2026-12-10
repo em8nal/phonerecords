@@ -1,0 +1,29 @@
+{
+  "slug": "newen-afrobeat-debut-disco",
+  "youtubeId": "x6R-A_VcdU4",
+  "title": "Newen Afrobeat - Full Album",
+  "displayTitle": {
+    "es": "Álbum debut (completo)",
+    "en": "Debut album (full)"
+  },
+  "artistSlug": "newen-afrobeat",
+  "artistName": "Newen Afrobeat",
+  "kind": "disco",
+  "date": "2014-06-14",
+  "durationSec": 3417,
+  "releaseSlug": "newen-afrobeat-debut",
+  "description": {
+    "es": "El primer álbum de Newen Afrobeat completo, que la banda publicó en su canal el 14 de junio de 2014. Son siete temas en 57 minutos: \"Santiago\", \"Caminante\", \"Rojo Carmín\", \"Polvo de Inti\", \"P.D.T.N.\", \"Nación Nueva\" y \"Qué Sabemos\".\n\nSegún la descripción oficial, lo produjeron Nicolás Urbina y Chalo González, y se grabó en Estudios del Sur y Estudios Triana, en Santiago. La misma descripción presenta a Newen como una orquesta de afrobeat pionera en Chile.\n\nDos de sus temas tienen versiones en vivo grabadas en Sala Master en 2015: \"Rojo Carmín\", con Pascuala Ilabaca como invitada, y \"Polvo de Inti\".",
+    "en": "Newen Afrobeat's complete first album, which the band published on its channel on June 14, 2014. It holds seven tracks over 57 minutes: \"Santiago\", \"Caminante\", \"Rojo Carmín\", \"Polvo de Inti\", \"P.D.T.N.\", \"Nación Nueva\" and \"Qué Sabemos\".\n\nAccording to the official description, Nicolás Urbina and Chalo González produced it, and it was recorded at Estudios del Sur and Estudios Triana in Santiago. The same description presents Newen as a pioneering afrobeat orchestra in Chile.\n\nTwo of its songs have live versions recorded at Sala Master in 2015: \"Rojo Carmín\", with Pascuala Ilabaca as a guest, and \"Polvo de Inti\"."
+  },
+  "credits": [
+    {
+      "role": "Producción",
+      "name": "Nicolás Urbina, Chalo González"
+    },
+    {
+      "role": "Grabación",
+      "name": "Estudios del Sur y Estudios Triana"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "gestosimple-klaus-b-viaje-sin-tiempo-making-of",
+  "youtubeId": "8HvQ5JiB1W8",
+  "title": "Viaje Sin Tiempo - Making Off Album",
+  "displayTitle": {
+    "es": "Viaje Sin Tiempo: making of del disco",
+    "en": "Viaje Sin Tiempo: making of the album"
+  },
+  "artistSlug": "klaus-b",
+  "artistName": "Klaus B",
+  "kind": "documental",
+  "date": "2025-10-20",
+  "durationSec": 253,
+  "releaseSlug": "klaus-b-viaje-sin-tiempo",
+  "featuredArtistSlugs": [
+    "ecamhi"
+  ],
+  "description": {
+    "es": "Video resumen del proceso de producción de Viaje Sin Tiempo, el álbum del dúo Gestosimple & Klaus B, registrado en Santiago durante 2023 y 2024 según la descripción oficial. El dúo lo publicó en su canal el 20 de octubre de 2025, y dura poco más de cuatro minutos.\n\nLa descripción agradece a quienes participaron en el disco, entre ellos Fran Ri, Senciyo Samuel HuiZa, Valentina Marinkovic, Celeste Shaw, DJ Dacel, Cidtronyck, Felamusic, José Ignacio Toledo, Benjamín Astroza, Martín Feres, Enrique Camhi y Tito Gevert.\n\nKlaus B grabó y produjo el álbum, Sebastián Pangal lo mezcló y Chalo G lo masterizó en G Masters.",
+    "en": "Short film about the making of Viaje Sin Tiempo, the album by the duo Gestosimple & Klaus B, shot in Santiago during 2023 and 2024 according to the official description. The duo published it on its channel on October 20, 2025, and it runs a little over four minutes.\n\nThe description thanks those who took part in the record, among them Fran Ri, Senciyo Samuel HuiZa, Valentina Marinkovic, Celeste Shaw, DJ Dacel, Cidtronyck, Felamusic, José Ignacio Toledo, Benjamín Astroza, Martín Feres, Enrique Camhi and Tito Gevert.\n\nKlaus B recorded and produced the album, Sebastián Pangal mixed it and Chalo G mastered it at G Masters."
+  },
+  "credits": [
+    {
+      "role": "Grabación y producción del disco",
+      "name": "Klaus B"
+    },
+    {
+      "role": "Mezcla",
+      "name": "Sebastián Pangal"
+    },
+    {
+      "role": "Master (G Masters)",
+      "name": "Chalo G"
+    }
+  ]
+}

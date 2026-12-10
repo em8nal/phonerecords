@@ -1,0 +1,53 @@
+{
+  "slug": "newen-afrobeat-newen-plays-fela-vol-ii-disco",
+  "youtubeId": "olaEPw_P1ok",
+  "title": "Newen Afrobeat - Newen Plays Fela Vol. II",
+  "displayTitle": {
+    "es": "Newen Plays Fela Vol. II (EP completo)",
+    "en": "Newen Plays Fela Vol. II (full EP)"
+  },
+  "artistSlug": "newen-afrobeat",
+  "artistName": "Newen Afrobeat",
+  "kind": "disco",
+  "date": "2021-10-26",
+  "durationSec": 1266,
+  "releaseSlug": "newen-afrobeat-newen-plays-fela-vol-ii",
+  "featuredArtistSlugs": [
+    "ecamhi",
+    "klaus-b"
+  ],
+  "description": {
+    "es": "El EP Newen Plays Fela (Vol. II) completo, que Newen Afrobeat publicó en su canal el 26 de octubre de 2021, cuatro días después de su salida. Son dos composiciones de Fela Kuti en 21 minutos: \"Coffin for Head of State\" (1981) y \"Zombie\", con Seun Kuti en la voz principal y en saxo alto.\n\nSegún la descripción oficial, \"Coffin for Head of State\" se grabó en Santuario Sónico con Juan Pablo Quezada (Prabha), y \"Zombie\", en Estudios La Makinita con Cristian Zamora (Pini). Fran Ri canta en los dos temas y en los bronces tocan, entre otros, Enrique Camhi en trompeta y Klaus Brantmayer en saxo alto. Mezcló y masterizó Jorge \"Pluto\" Abarca, el arte es de Ghariokwu Lemi y la producción ejecutiva, de Tino Canessa (Lichens Family).",
+    "en": "The complete Newen Plays Fela (Vol. II) EP, which Newen Afrobeat published on its channel on October 26, 2021, four days after its release. It holds two Fela Kuti compositions over 21 minutes: \"Coffin for Head of State\" (1981) and \"Zombie\", with Seun Kuti on lead vocals and alto sax.\n\nAccording to the official description, \"Coffin for Head of State\" was recorded at Santuario Sónico with Juan Pablo Quezada (Prabha), and \"Zombie\" at Estudios La Makinita with Cristian Zamora (Pini). Fran Ri sings on both tracks, and the horn section includes Enrique Camhi on trumpet and Klaus Brantmayer on alto sax. Jorge \"Pluto\" Abarca mixed and mastered it, the artwork is by Ghariokwu Lemi and Tino Canessa (Lichens Family) was executive producer."
+  },
+  "credits": [
+    {
+      "role": "Voz principal y saxo alto (Zombie)",
+      "name": "Seun Kuti"
+    },
+    {
+      "role": "Voz",
+      "name": "Fran Ri"
+    },
+    {
+      "role": "Trompeta",
+      "name": "Enrique Camhi"
+    },
+    {
+      "role": "Saxo alto",
+      "name": "Klaus Brantmayer"
+    },
+    {
+      "role": "Mezcla y master",
+      "name": "Jorge \"Pluto\" Abarca"
+    },
+    {
+      "role": "Arte y diseño",
+      "name": "Ghariokwu Lemi"
+    },
+    {
+      "role": "Producción ejecutiva",
+      "name": "Tino Canessa (Lichens Family)"
+    }
+  ]
+}

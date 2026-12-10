@@ -25,6 +25,8 @@ export type CatalogEntry = {
   releaseSlug?: string;
   /** `artistSlug` solo participa (Release.participation): en su ficha va en "Participaciones". */
   participation?: boolean;
+  /** Otros artistas del roster que firman como principales (Release.coArtistSlugs): obra propia para ellos. */
+  coArtistSlugs?: string[];
   /** External storefront/streaming URL for lightweight entries (no detail page). */
   externalHref?: string;
   externalKind?: "buy" | "listen";
@@ -76,7 +78,7 @@ function buildAllEntries(): CatalogEntry[] {
     title: r.title,
     artistSlug: r.artistSlug,
     artistName: r.artistName,
-    matchArtistSlugs: [r.artistSlug, ...(r.featuredArtistSlugs ?? [])],
+    matchArtistSlugs: [r.artistSlug, ...(r.coArtistSlugs ?? []), ...(r.featuredArtistSlugs ?? [])],
     releaseDate: r.releaseDate,
     year: String(r.year),
     format: r.format,
@@ -84,6 +86,7 @@ function buildAllEntries(): CatalogEntry[] {
     cover: r.cover,
     releaseSlug: r.slug,
     ...(r.participation ? { participation: true } : {}),
+    ...(r.coArtistSlugs?.length ? { coArtistSlugs: r.coArtistSlugs } : {}),
     upcoming: isUpcoming(r.releaseDate),
   }));
 

@@ -1,0 +1,58 @@
+{
+  "slug": "newen-afrobeat-ako-matucana-100",
+  "youtubeId": "NCxBgzrnqu0",
+  "thumb": "hqdefault",
+  "title": "Newen Afrobeat - Ako (1969)",
+  "displayTitle": {
+    "es": "Ako, en vivo en Matucana 100",
+    "en": "Ako, live at Matucana 100"
+  },
+  "artistSlug": "newen-afrobeat",
+  "artistName": "Newen Afrobeat",
+  "kind": "en-vivo",
+  "date": "2022-03-16",
+  "durationSec": 214,
+  "recordedYear": 2021,
+  "featuredArtistSlugs": [
+    "ecamhi",
+    "klaus-b"
+  ],
+  "description": {
+    "es": "Versión en vivo de \"Ako\", tema de Fela Kuti de 1969, que Newen Afrobeat tocó en el festival MFEST, con el que Matucana 100 celebró sus 20 años a fines de 2021. Según la descripción oficial, fue uno de los pocos conciertos presenciales que permitió la pandemia, y la banda eligió uno de los temas más funk del repertorio de Fela. El video se publicó en el canal de Newen el 16 de marzo de 2022.\n\nEn el escenario están Francisca Riquelme en la voz principal e Ivania Arteaga en coros; Enrique Camhi y Diego González en trompetas; Klaus Brantmayer, Vicente Aravena y Aldo Gómez en saxos; Martín Concha y Sebastián Crooker en guitarras; Benjamín Astroza en bajo; Tomás Pavez y Alejandro Orellana en percusión, y Roberto Gevert en batería, con las bailarinas Javiera Brito y Paulina Salinas. La dirección audiovisual es de César Zúñiga y el registro de audio, de Francisco Infante.",
+    "en": "Live version of \"Ako\", a 1969 Fela Kuti track, played by Newen Afrobeat at the MFEST festival, with which Matucana 100 celebrated its 20th anniversary in late 2021. According to the official description, it was one of the few in-person concerts the pandemic allowed, and the band picked one of the funkiest songs in Fela's repertoire. The video was published on Newen's channel on March 16, 2022.\n\nOn stage are Francisca Riquelme on lead vocals and Ivania Arteaga on backing vocals; Enrique Camhi and Diego González on trumpets; Klaus Brantmayer, Vicente Aravena and Aldo Gómez on saxophones; Martín Concha and Sebastián Crooker on guitars; Benjamín Astroza on bass; Tomás Pavez and Alejandro Orellana on percussion, and Roberto Gevert on drums, with dancers Javiera Brito and Paulina Salinas. César Zúñiga directed the video and Francisco Infante recorded the audio."
+  },
+  "credits": [
+    {
+      "role": "Trompeta",
+      "name": "Enrique Camhi"
+    },
+    {
+      "role": "Saxo alto",
+      "name": "Klaus Brantmayer"
+    },
+    {
+      "role": "Dirección audiovisual",
+      "name": "César Zúñiga"
+    },
+    {
+      "role": "Montaje y edición",
+      "name": "Franco Barrios"
+    },
+    {
+      "role": "Registro de audio",
+      "name": "Francisco Infante"
+    },
+    {
+      "role": "Mezcla",
+      "name": "Francisco Infante, Sebastián Crooker, Klaus Brantmayer"
+    },
+    {
+      "role": "Master",
+      "name": "Carlos Barros (Triana)"
+    },
+    {
+      "role": "Producción",
+      "name": "Tino Canessa (Lichens Family) y Matucana 100"
+    }
+  ]
+}

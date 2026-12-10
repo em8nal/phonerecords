@@ -114,6 +114,7 @@ const releaseSchema = z.strictObject({
   links: z.array(link).optional(),
   cover: cover.optional(),
   featuredArtistSlugs: z.array(str).optional(),
+  coArtistSlugs: z.array(str).optional(),
   participation: z.literal(true).optional(),
   smartLink: https.optional(),
 });
@@ -350,7 +351,7 @@ if (disk.events.files !== null) {
   const API = {
     artists: () => ["artists = archivos ordenados por order", same(slugsOf(artists), byOrder("artists")), slugsOf(artists).join(" > ")],
     releases: () => [`releases = archivos ordenados por order (${releases.length})`, same(slugsOf(releases), byOrder("releases"))],
-    videos: () => [`videos = archivos (${videos.length})`, same(slugsOf(videos).slice().sort(), fileSlugs("videos"))],
+    videos: () => [`videos = archivos (${videos.length})`, same(slugsOf(videos).slice().sort(), fileSlugs("videos").slice().sort())],
     events: () => [`events = archivos en orden de nombre (${events.length})`, same(slugsOf(events), fileSlugs("events"))],
     journal: () => [`journalPieces = archivos (${journalPieces.length})`, same(slugsOf(journalPieces), fileSlugs("journal"))],
   };
