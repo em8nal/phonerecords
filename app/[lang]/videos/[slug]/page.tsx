@@ -18,6 +18,7 @@ import {
   formatDuration,
   formatVideoDate,
   getVideo,
+  videoCreditRole,
   isoDuration,
   videoDisplayTitle,
   videoExcerpt,
@@ -151,9 +152,12 @@ export default async function VideoPage({
           logo: { "@type": "ImageObject", url: "https://phonerecords.cl/brand/phone-logotipo.png" },
         },
         // Participación (02-12-2026): la obra es de otro artista principal; el del roster va como contributor.
+        // Entrevista: el video lo produce y publica el medio; el artista es el entrevistado (actor).
         ...(v.participation
           ? { contributor: { "@type": "MusicGroup", name: v.artistName, url: artistUrl } }
-          : { creator: { "@type": "MusicGroup", name: v.artistName, url: artistUrl } }),
+          : v.kind === "entrevista"
+            ? { actor: { "@type": "MusicGroup", name: v.artistName, url: artistUrl } }
+            : { creator: { "@type": "MusicGroup", name: v.artistName, url: artistUrl } }),
         ...(release
           ? {
               about: {
@@ -304,14 +308,20 @@ export default async function VideoPage({
                     {t.credits}
                   </h2>
                   <dl>
-                    {v.credits.map((c, i) => (
-                      <div key={i} className="grid grid-cols-12 gap-4 py-3 border-b border-foreground/10">
-                        <dt className="col-span-12 sm:col-span-5 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                          {c.role}
-                        </dt>
-                        <dd className="col-span-12 sm:col-span-7 text-sm">{c.name}</dd>
-                      </div>
-                    ))}
+                    {v.credits.map((c, i) => {
+                      const role = videoCreditRole(c.role, uiLang);
+                      return (
+                        <div key={i} className="grid grid-cols-12 gap-4 py-3 border-b border-foreground/10">
+                          <dt
+                            lang={role.lang !== uiLang ? role.lang : undefined}
+                            className="col-span-12 sm:col-span-5 font-mono text-xs uppercase tracking-widest text-muted-foreground"
+                          >
+                            {role.text}
+                          </dt>
+                          <dd className="col-span-12 sm:col-span-7 text-sm">{c.name}</dd>
+                        </div>
+                      );
+                    })}
                   </dl>
                 </div>
               )}

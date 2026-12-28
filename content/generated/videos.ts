@@ -24,6 +24,8 @@ import v_gestosimple_klaus_b_viaje_sin_tiempo from "../videos/gestosimple-klaus-
 import v_klaus_b_destellos_de_ti from "../videos/klaus-b-destellos-de-ti.json" with { type: "json" };
 import v_klaus_b_el_paso_del_tiempo_live_session from "../videos/klaus-b-el-paso-del-tiempo-live-session.json" with { type: "json" };
 import v_klaus_b_el_secreto_visualizer from "../videos/klaus-b-el-secreto-visualizer.json" with { type: "json" };
+import v_klaus_b_entrevista_femenina_fm from "../videos/klaus-b-entrevista-femenina-fm.json" with { type: "json" };
+import v_klaus_b_entrevista_radio_la_clave from "../videos/klaus-b-entrevista-radio-la-clave.json" with { type: "json" };
 import v_klaus_b_quisiera_entender_plano_secuencia from "../videos/klaus-b-quisiera-entender-plano-secuencia.json" with { type: "json" };
 import v_klaus_b_quisiera_entender from "../videos/klaus-b-quisiera-entender.json" with { type: "json" };
 import v_klaus_b_those_days_far_away_lyric_visualizer from "../videos/klaus-b-those-days-far-away-lyric-visualizer.json" with { type: "json" };
@@ -34,6 +36,7 @@ import v_newen_afrobeat_chale_rumba_de_bodas from "../videos/newen-afrobeat-chal
 import v_newen_afrobeat_chaltumay from "../videos/newen-afrobeat-chaltumay.json" with { type: "json" };
 import v_newen_afrobeat_curiche_disco from "../videos/newen-afrobeat-curiche-disco.json" with { type: "json" };
 import v_newen_afrobeat_debut_disco from "../videos/newen-afrobeat-debut-disco.json" with { type: "json" };
+import v_newen_afrobeat_entrevista_circuito_nacional from "../videos/newen-afrobeat-entrevista-circuito-nacional.json" with { type: "json" };
 import v_newen_afrobeat_grietas_lyric_video from "../videos/newen-afrobeat-grietas-lyric-video.json" with { type: "json" };
 import v_newen_afrobeat_live_in_liverpool from "../videos/newen-afrobeat-live-in-liverpool.json" with { type: "json" };
 import v_newen_afrobeat_newen_plays_fela_disco from "../videos/newen-afrobeat-newen-plays-fela-disco.json" with { type: "json" };
@@ -83,6 +86,8 @@ export const videoEntries: unknown[] = [
   v_klaus_b_destellos_de_ti,
   v_klaus_b_el_paso_del_tiempo_live_session,
   v_klaus_b_el_secreto_visualizer,
+  v_klaus_b_entrevista_femenina_fm,
+  v_klaus_b_entrevista_radio_la_clave,
   v_klaus_b_quisiera_entender_plano_secuencia,
   v_klaus_b_quisiera_entender,
   v_klaus_b_those_days_far_away_lyric_visualizer,
@@ -93,6 +98,7 @@ export const videoEntries: unknown[] = [
   v_newen_afrobeat_chaltumay,
   v_newen_afrobeat_curiche_disco,
   v_newen_afrobeat_debut_disco,
+  v_newen_afrobeat_entrevista_circuito_nacional,
   v_newen_afrobeat_grietas_lyric_video,
   v_newen_afrobeat_live_in_liverpool,
   v_newen_afrobeat_newen_plays_fela_disco,

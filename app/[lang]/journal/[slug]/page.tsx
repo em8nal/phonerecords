@@ -10,6 +10,7 @@ import { JournalRelated } from "@/components/phone/journal-related";
 import {
   JOURNAL_FORMAT_LABEL,
   formatPublishDate,
+  journalFormatSection,
   getPublishedPiece,
   journalArticleJsonLd,
   journalPieces,
@@ -33,8 +34,8 @@ export function generateStaticParams() {
 }
 
 const copy = {
-  es: { notFound: "Pieza no encontrada", by: "Por", coverPhoto: "Foto de portada", back: "Volver al journal" },
-  en: { notFound: "Story not found", by: "By", coverPhoto: "Cover photo", back: "Back to the journal" },
+  es: { notFound: "Pieza no encontrada", by: "Por", coverImage: "Imagen de portada", back: "Volver al journal" },
+  en: { notFound: "Story not found", by: "By", coverImage: "Cover image", back: "Back to the journal" },
 } as const;
 
 export async function generateMetadata(
@@ -59,7 +60,8 @@ export async function generateMetadata(
       type: "article",
       publishedTime: p.publishAt,
       authors: [p.author],
-      section: JOURNAL_FORMAT_LABEL[p.format],
+      // article:section en el idioma de la página (como articleSection del JSON-LD).
+      section: journalFormatSection(p.format, l),
     },
   };
 }
@@ -95,8 +97,12 @@ export default async function JournalPiecePage({
             title={p.title[l]}
             eyebrow={
               <>
-                {/* Las etiquetas de formato van en español en los dos idiomas (decisión editorial pendiente). */}
-                <span lang={l === "en" ? "es" : undefined}>{JOURNAL_FORMAT_LABEL[p.format]}</span> · {date}
+                {/* Las etiquetas de formato van en español en los dos idiomas (decisión editorial pendiente).
+                    Un solo <span>: en el inline-flex de PageHero, etiqueta y fecha cortan como un texto. */}
+                <span>
+                  <span lang={l === "en" ? "es" : undefined}>{JOURNAL_FORMAT_LABEL[p.format]}</span> ·{" "}
+                  <span className="whitespace-nowrap">{date}</span>
+                </span>
               </>
             }
             titleClassName="text-4xl lg:text-7xl"
@@ -116,10 +122,13 @@ export default async function JournalPiecePage({
             <header className={`${READING_COLUMN} mb-12 lg:mb-16`}>
               <p className="text-xl lg:text-2xl text-foreground/85 leading-relaxed">{p.excerpt[l]}</p>
               <p className="mt-6 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                {t.by} {p.author} · <time dateTime={p.publishAt}>{date}</time>
+                {t.by} {p.author} ·{" "}
+                <time dateTime={p.publishAt} className="whitespace-nowrap">
+                  {date}
+                </time>
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                {t.coverPhoto}: {p.cover.credit}
+                {t.coverImage}: {p.cover.credit}
               </p>
             </header>
 

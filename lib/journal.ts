@@ -33,12 +33,31 @@ export const JOURNAL_FORMAT_LABEL: Record<JournalFormat, string> = {
   "detras-del-disco": "Detrás del disco",
 };
 
+/**
+ * Sección de la pieza para los metadatos (articleSection del JSON-LD y article:section), en el
+ * idioma de la página. Las etiquetas visibles siguen en JOURNAL_FORMAT_LABEL (decisión pendiente).
+ */
+const JOURNAL_FORMAT_SECTION_EN: Record<JournalFormat, string> = {
+  cronica: "Chronicle",
+  "track-by-track": "Track by track",
+  entrevista: "Interview",
+  archivo: "Archive",
+  "detras-del-disco": "Behind the record",
+};
+
+export function journalFormatSection(format: JournalFormat, lang: string): string {
+  return toLang(lang) === "en" ? JOURNAL_FORMAT_SECTION_EN[format] : JOURNAL_FORMAT_LABEL[format];
+}
+
 export type JournalImage = {
   /** Archivo local en public/journal/<slug>/ (src "/journal/<slug>/<archivo>.jpg"). */
   src: string;
   width: number;
   height: number;
-  /** Crédito de la foto, obligatorio ("Foto: …"). */
+  /**
+   * Crédito de la imagen, obligatorio: solo el autor o la fuente ("Femenina FM (YouTube)"), sin
+   * etiqueta; la página antepone "Imagen de portada" / "Cover image" o "Foto" / "Photo".
+   */
   credit: string;
 };
 
@@ -234,7 +253,7 @@ export function journalArticleJsonLd(p: JournalPiece, lang: string) {
           name: LABEL_NAME,
           logo: { "@type": "ImageObject", url: LOGO },
         },
-        articleSection: JOURNAL_FORMAT_LABEL[p.format],
+        articleSection: journalFormatSection(p.format, l),
         about: p.artists.map((slug) => {
           const name = getArtist(slug)?.name;
           return { "@type": "MusicGroup", "@id": artistId(slug), ...(name ? { name } : {}) };

@@ -26,6 +26,7 @@ export const footer = {
         { label: "Releases", href: "/catalogo" },
         { label: "Videos", href: "/videos" },
         { label: "Events", href: "/eventos" },
+        { label: "Journal", href: "/journal" },
       ],
       contact: [
         { label: "Contact", href: "/contacto" },
@@ -63,6 +64,7 @@ export const footer = {
         { label: "Lanzamientos", href: "/catalogo" },
         { label: "Videos", href: "/videos" },
         { label: "Eventos", href: "/eventos" },
+        { label: "Journal", href: "/journal" },
       ],
       contact: [
         { label: "Contacto", href: "/contacto" },

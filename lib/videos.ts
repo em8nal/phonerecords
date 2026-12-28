@@ -33,6 +33,23 @@ export type VideoKind =
 
 export type VideoCredit = { role: string; name: string };
 
+/**
+ * Roles de créditos con traducción al inglés. Los créditos se escriben en español; en /en se
+ * muestra la traducción si el rol está aquí y, si no, el rol en español (con lang="es").
+ * "Medio" se usa hoy solo para radios (→ "Station").
+ */
+const VIDEO_ROLE_EN: Record<string, string> = {
+  Programa: "Show",
+  Medio: "Station",
+  "Conducción": "Host",
+};
+
+/** Rol de un crédito en el idioma de la página y el idioma en que queda escrito. */
+export function videoCreditRole(role: string, lang: Language): { text: string; lang: Language } {
+  if (lang === "en" && VIDEO_ROLE_EN[role]) return { text: VIDEO_ROLE_EN[role], lang: "en" };
+  return { text: role, lang: "es" };
+}
+
 export type Video = {
   slug: string;
   /** Id de YouTube (11 caracteres). */
