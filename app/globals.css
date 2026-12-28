@@ -540,16 +540,13 @@
   }
   /* /press-kit roster: 3 artists per page, never split an artist row,
      and each row fills its share of the page vertically. */
+  /* El roster sigue al equipo sin forzar página nueva (dejaba media hoja en blanco); cada
+     fila sigue sin cortarse. */
   .press-roster-section {
-    page-break-before: always;
-    break-before: page;
+    page-break-before: auto;
+    break-before: auto;
   }
-  /* Hide the "Roster" heading on the roster page — the document is a
-     press kit, the reader doesn't need an extra section label. Saves
-     vertical space so 3 rows can use the full page. */
-  .press-roster-section > div:first-child {
-    display: none !important;
-  }
+  
   .press-roster > :not([hidden]) ~ :not([hidden]),
   .press-roster > * + * {
     margin-top: 0 !important; /* override space-y-12 in print */
@@ -588,15 +585,44 @@
   .press-roster-row :is(.font-mono, .text-xs, .text-sm) {
     font-size: 8pt !important;
   }
-  /* Force a page break after every 3rd artist (except if it's the
-     last one, which would leave a blank trailing page). */
-  .press-roster-row:nth-child(3n):not(:last-child) {
-    page-break-after: always;
-    break-after: page;
+
+  /* /press-kit: secciones del sello (equipo, caso, circulación, política). Ningún ítem se
+     corta entre páginas, los títulos no quedan solos al pie y la política va a dos columnas
+     (md:grid-cols-2 no aplica al ancho A4). El contacto ya no fuerza página nueva: después de
+     la política dejaba una hoja casi vacía. */
+  .press-avoid {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  main h2,
+  main h3,
+  main h4 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  /* Las secciones de dos columnas se imprimen en bloque: en una grilla Chrome ignora
+     break-after: avoid y el título podía quedar solo al pie de la hoja. */
+  .press-flow:not(.print\:hidden) {
+    display: block !important;
+  }
+  .press-flow > h2 {
+    margin-bottom: 4mm !important;
+  }
+  .press-policy-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    column-gap: 8mm !important;
   }
   .press-contact-section {
-    page-break-before: always;
-    break-before: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 4mm !important;
+  }
+  /* La línea final (sitio · lanzamientos · año) va pegada al contacto, sin hoja propia. */
+  .press-footer-line {
+    padding-top: 2mm !important;
+    page-break-before: avoid;
+    break-before: avoid;
   }
 }
 

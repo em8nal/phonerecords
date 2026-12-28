@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Navigation } from "@/components/landing/navigation";
 import { PageHero } from "@/components/phone/page-hero";
 import { FooterSection } from "@/components/landing/footer-section";
@@ -42,26 +42,116 @@ export async function generateMetadata(
     path: "/press-kit",
     title: "Press Kit",
     description: isEs
-      ? "Press kit PHŌNÉ Records: bio del sello, roster, releases destacados, contacto."
-      : "PHŌNÉ Records press kit: label bio, roster, featured releases, contact.",
+      ? "Press kit de PHŌNÉ Records: el sello, el equipo, el roster, la circulación y la prensa, con el press kit en PDF en español e inglés."
+      : "PHŌNÉ Records press kit: the label, the team, the roster, touring and press, with the press kit as a PDF in Spanish and English.",
   });
 }
+
+// Textos del sello: solo información ya pública y sin cifras que caduquen.
+const PRESS_LINKS = [
+  {
+    outlet: "ADN Radio",
+    title: "Klaus B da el salto solista con “Una cuota de caos”",
+    href: "https://www.adnradio.cl/2026/11/26/klaus-b-da-el-salto-solista-con-una-cuota-de-caos-el-disco-chileno-de-nu-jazz-que-promete-conquistar-el-groove/",
+  },
+  {
+    outlet: "Futuro",
+    title: "Klaus B debuta en solitario con “Una cuota de caos”",
+    href: "https://www.futuro.cl/2026/11/klaus-b-debuta-en-solitario-con-una-cuota-de-caos-12-canciones-para-celebrar-el-valor-de-estar-vivos/",
+  },
+  {
+    outlet: "La Hora",
+    title: "Klaus B presenta “Una cuota de caos”",
+    href: "https://lahora.cl/entretencion/2026/11/23/klaus-b-presenta-una-cuota-de-caos-un-viaje-de-nu-jazz-que-celebra-el-valor-de-estar-vivos/",
+  },
+  {
+    outlet: "City Magazine",
+    title: "Un viaje de nu jazz que celebra el valor de estar vivos",
+    href: "https://citymagazine.cl/klaus-b-presenta-una-cuota-de-caos-un-viaje-de-nu-jazz-que-celebra-el-valor-de-estar-vivos/",
+  },
+  {
+    outlet: "Rockaxis",
+    title: "Nuevos sonidos chilenos",
+    href: "https://www.rockaxis.com/chile/noticia/52787/nuevos-sonidos-chilenos-amigo-pestana-dimmok!-jimmy-galard-y-mas/",
+  },
+] as const;
+
+const CASE_RELEASE_SLUG = "klaus-b-una-cuota-de-caos";
 
 const copy = {
   es: {
     eyebrow: "Press kit",
     headline: "PHŌNÉ Records",
     intro:
-      "Sello cultural independiente con dirección autoral. Producción integral, management y curaduría de música independiente latinoamericana en diálogo con circuitos europeos y globales.",
+      "Creamos las condiciones para que la música exista, circule y permanezca. Sello cultural independiente: editamos, producimos y hacemos circular música chilena hacia escenarios del mundo.",
     backHome: "Volver al inicio",
     sections: {
       label: "Sobre el sello",
+      areas: "Qué hacemos",
+      team: "Equipo",
+      policy: "Política Nacional de la Música 2025–2030",
+      case: "Caso: Una Cuota De Caos",
+      circulation: "Circulación",
       roster: "Roster",
       releases: "Releases destacados",
       contact: "Contacto",
     },
     labelBody:
-      "Fundado en Santiago de Chile, PHŌNÉ Records produce condiciones de existencia para la música independiente: marco editorial, dirección de arte, prensaje en vinilo y distribución digital. El sello opera como infraestructura para un roster latinoamericano —Newen Afrobeat, Klaus B, ecamhi, Con.fusión y Rosario Lircay— y construye puentes editoriales con sellos europeos (OfficeHome Records, Aquarians) y agencias de booking (Ludwig Sound, Heidelberg). El catálogo abarca afrobeat, nu-jazz, neo-soul, hip hop, R&B y composición experimental.",
+      "PHŌNÉ Records es un sello cultural independiente de Santiago de Chile, activo desde 2023. Trabaja en música, gestión cultural y conservación de bienes culturales: registra, archiva y pone en valor la obra de sus artistas, con el vinilo como soporte. Su roster —Newen Afrobeat, Klaus B, ecamhi, Con.fusión y Rosario Lircay— abarca afrobeat, nu jazz, neo soul, hip hop, R&B y composición experimental, y el sello mantiene vínculos con el sello francés OfficeHome Records y con la agencia de booking Ludwig Sound (Heidelberg).",
+    areas: [
+      { title: "Sello", body: "Edición en vinilo y digital, catálogo curado con dirección de arte y distribución con ONErpm." },
+      { title: "Gestión de artistas", body: "Planificación estratégica, booking, finanzas y acompañamiento en las decisiones clave." },
+      { title: "Producción", body: "Producción musical, dirección creativa, sesiones en vivo y lanzamientos interdisciplinarios." },
+      { title: "Giras y circulación", body: "Conciertos, showcases y giras, con booking en Europa a cargo de Ludwig Sound (Heidelberg)." },
+    ],
+    team: [
+      {
+        name: "Enrique Camhi",
+        role: "Manager · gestor cultural · booking",
+        body: "Presenta los proyectos del sello en ferias y mercados de la industria y está a cargo de la gestión, el booking y la planificación estratégica de los recursos de las bandas. Fue tour manager de la gira europea 2025 de Newen Afrobeat.",
+      },
+      {
+        name: "Catalina Aguilera",
+        role: "Gestora cultural · directora creativa",
+        body: "Define y baja la identidad visual de cada proyecto y acompaña a los artistas en lo cultural y en la gestión. Es actriz, cantante y diseñadora sonora.",
+      },
+      {
+        name: "Claudio Solís",
+        role: "Diseño digital · difusión",
+        body: "Está a cargo del área digital y la difusión del sello: sitio web, piezas gráficas y digitales de cada lanzamiento y comunicación en plataformas.",
+      },
+    ],
+    policyIntro:
+      "La Política Nacional de la Música 2025–2030 entiende la música como bien público y pone el foco en la profesionalización, la circulación y la proyección internacional. El trabajo del sello responde a esos mismos objetivos.",
+    policy: [
+      { title: "Posicionar la música nacional en el contexto internacional", body: "Giras y ferias de industria: la gira Europe & UK Tour 2025 de Newen Afrobeat, MIC Chile y Pulsar." },
+      { title: "Difusión de la música nacional en medios y plataformas", body: "Gestión de prensa y campañas digitales: Una Cuota De Caos, de Klaus B, llegó a medios nacionales como ADN Radio, Futuro y Rockaxis." },
+      { title: "Herramientas para la comercialización e inserción en el mercado", body: "Management, booking y planificación estratégica de los recursos de cada proyecto." },
+      { title: "Formalización y profesionalización del sector", body: "Un equipo estable desde 2023, con áreas definidas de gestión, dirección creativa y difusión." },
+      { title: "Asociatividad y vínculo entre sociedad civil y Estado", body: "La política nombra a los sellos independientes. Alianzas con Ri.Co. Hi-Fi y Ludwig Sound (Heidelberg)." },
+      { title: "Memorias, identidades y patrimonio musical", body: "Registro, archivo y vinilo: el catálogo como patrimonio de la música chilena." },
+      { title: "Acceso de la ciudadanía a la oferta musical", body: "Conciertos y sesiones en vivo en Santiago." },
+      { title: "Valor de las diversidades culturales", body: "Un roster diverso: afrobeat, nu jazz, hip hop, neo soul y R&B, con artistas mujeres en primera línea." },
+    ],
+    policySource: "Fuente: Ministerio de las Culturas, las Artes y el Patrimonio, Política Nacional de la Música 2025–2030.",
+    caseBody:
+      "Álbum de Klaus B publicado el 20 de noviembre de 2026. El sello estuvo a cargo de la producción del lanzamiento, la dirección creativa, la campaña digital con ONErpm y la gestión de prensa. La primera escucha del disco fue el 19 de noviembre de 2026 en Ri.Co. Hi-Fi (Ritmo Colectivo), listening bar con tienda de vinilos y aliado del sello.",
+    casePress: "Prensa",
+    newTab: " (se abre en pestaña nueva)",
+    caseRelease: "Ver el disco",
+    fairsTitle: "Ferias de industria",
+    fairs: [
+      { name: "MIC Chile 2025", who: "Catalina Aguilera" },
+      { name: "Pulsar 2026", who: "Enrique Camhi" },
+    ],
+    timelineTitle: "Giras",
+    timeline: [
+      {
+        when: "13 jun – 5 ago 2025",
+        title: "Europe & UK Tour 2025 · Newen Afrobeat",
+        body: "22 fechas en 8 países: España, Reino Unido, Países Bajos, Suecia, Italia, Alemania, Hungría y Francia, con tres noches en Glastonbury (Shangri-La) y fechas en Londres, Barcelona, Madrid, Manchester, Budapest y Florencia. Producción y tour management de PHŌNÉ.",
+      },
+    ],
     contactRows: [
       { label: "Prensa · Booking · General", value: "contacto@phonerecords.cl" },
       { label: "Booking EU", value: "Ludwig Sound — info@ludwigsound.com" },
@@ -81,16 +171,75 @@ const copy = {
     eyebrow: "Press kit",
     headline: "PHŌNÉ Records",
     intro:
-      "Independent cultural label with strong authorial direction. Integral production, management and curation of independent Latin American music in dialogue with European and global circuits.",
+      "We create the conditions for music to exist, circulate and endure. An independent cultural label: we release, produce and take Chilean music to stages around the world.",
     backHome: "Back to home",
     sections: {
       label: "About the label",
+      areas: "What we do",
+      team: "Team",
+      policy: "Chile's National Music Policy 2025–2030",
+      case: "Case: Una Cuota De Caos",
+      circulation: "Touring and circulation",
       roster: "Roster",
       releases: "Featured releases",
       contact: "Contact",
     },
     labelBody:
-      "Founded in Santiago de Chile, PHŌNÉ Records produces conditions of existence for independent music: editorial frame, art direction, vinyl pressing and digital distribution. The label operates as infrastructure for a Latin American roster —Newen Afrobeat, Klaus B, ecamhi, Con.fusión and Rosario Lircay— and builds editorial bridges with European labels (OfficeHome Records, Aquarians) and booking agencies (Ludwig Sound, Heidelberg). The catalogue spans afrobeat, nu-jazz, neo-soul, hip hop, R&B and experimental composition.",
+      "PHŌNÉ Records is an independent cultural label from Santiago de Chile, active since 2023. It works in music, cultural management and the conservation of cultural assets: it records, archives and promotes its artists' work, with vinyl as its medium. Its roster —Newen Afrobeat, Klaus B, ecamhi, Con.fusión and Rosario Lircay— spans afrobeat, nu jazz, neo soul, hip hop, R&B and experimental composition, and the label keeps ties with the French label OfficeHome Records and with the booking agency Ludwig Sound (Heidelberg).",
+    areas: [
+      { title: "Label", body: "Vinyl and digital releases, a curated catalogue with art direction, and distribution through ONErpm." },
+      { title: "Artist management", body: "Strategic planning, booking, finances and support in key decisions." },
+      { title: "Production", body: "Music production, creative direction, live sessions and interdisciplinary releases." },
+      { title: "Touring and circulation", body: "Concerts, showcases and tours, with European booking by Ludwig Sound (Heidelberg)." },
+    ],
+    team: [
+      {
+        name: "Enrique Camhi",
+        role: "Artist manager · cultural producer · booking",
+        body: "Presents the label's projects at industry fairs and markets and handles management, booking and strategic planning of the bands' resources. Tour manager of Newen Afrobeat's 2025 European tour.",
+      },
+      {
+        name: "Catalina Aguilera",
+        role: "Cultural producer · creative director",
+        body: "Defines and develops each project's visual identity and supports the artists in cultural and management matters. Also an actress, singer and sound designer.",
+      },
+      {
+        name: "Claudio Solís",
+        role: "Digital design · outreach",
+        body: "Runs the label's digital area and outreach: website, graphic and digital assets for each release, and communication on platforms.",
+      },
+    ],
+    policyIntro:
+      "Chile's National Music Policy 2025–2030 treats music as a public good and focuses on professionalisation, circulation and international projection. The label works towards those same goals.",
+    policy: [
+      { title: "Positioning national music internationally", body: "Tours and industry fairs: Newen Afrobeat's Europe & UK Tour 2025, MIC Chile and Pulsar." },
+      { title: "Spreading national music in media and on platforms", body: "Press and digital campaigns: Klaus B's Una Cuota De Caos reached national media such as ADN Radio, Futuro and Rockaxis." },
+      { title: "Tools for commercialisation and market access", body: "Management, booking and strategic planning of each project's resources." },
+      { title: "Formalisation and professionalisation of the sector", body: "A stable team since 2023, with defined areas for management, creative direction and outreach." },
+      { title: "Partnerships and links between civil society and the State", body: "The policy names independent labels. Partnerships with Ri.Co. Hi-Fi and Ludwig Sound (Heidelberg)." },
+      { title: "Musical memory, identity and heritage", body: "Recording, archiving and vinyl: the catalogue as heritage of Chilean music." },
+      { title: "Public access to music", body: "Concerts and live sessions in Santiago." },
+      { title: "The value of cultural diversity", body: "A diverse roster: afrobeat, nu jazz, hip hop, neo soul and R&B, with women artists at the forefront." },
+    ],
+    policySource: "Source: Chile's Ministry of Cultures, Arts and Heritage, Política Nacional de la Música 2025–2030.",
+    caseBody:
+      "Klaus B's album, released on 20 November 2026. The label handled the release production, creative direction, the digital campaign with ONErpm and press. The album's first listening session took place on 19 November 2026 at Ri.Co. Hi-Fi (Ritmo Colectivo), a listening bar and vinyl shop allied with the label.",
+    casePress: "Press (in Spanish)",
+    newTab: " (opens in new tab)",
+    caseRelease: "View the album",
+    fairsTitle: "Industry fairs",
+    fairs: [
+      { name: "MIC Chile 2025", who: "Catalina Aguilera" },
+      { name: "Pulsar 2026", who: "Enrique Camhi" },
+    ],
+    timelineTitle: "Tours",
+    timeline: [
+      {
+        when: "13 Jun – 5 Aug 2025",
+        title: "Europe & UK Tour 2025 · Newen Afrobeat",
+        body: "22 dates in 8 countries: Spain, the United Kingdom, the Netherlands, Sweden, Italy, Germany, Hungary and France, with three nights at Glastonbury (Shangri-La) and dates in London, Barcelona, Madrid, Manchester, Budapest and Florence. Production and tour management by PHŌNÉ.",
+      },
+    ],
     contactRows: [
       { label: "Press · Booking · General", value: "contacto@phonerecords.cl" },
       { label: "EU Booking", value: "Ludwig Sound — info@ludwigsound.com" },
@@ -209,13 +358,45 @@ export default async function PressKitPage({
           </header>
 
           {/* Section: label */}
-          <section className="mb-16 grid lg:grid-cols-12 gap-6 lg:gap-12">
+          <section className="press-flow mb-16 grid lg:grid-cols-12 gap-6 lg:gap-12">
             <h2 className="lg:col-span-4 text-2xl lg:text-3xl font-display tracking-tight text-foreground/70">
               {c.sections.label}
             </h2>
             <div className="lg:col-span-8 text-base leading-relaxed text-foreground/90">
               {c.labelBody}
             </div>
+          </section>
+
+          {/* Qué hacemos: las cuatro áreas del sello */}
+          <section className="press-flow mb-16 grid lg:grid-cols-12 gap-6 lg:gap-12">
+            <h2 className="lg:col-span-4 text-2xl lg:text-3xl font-display tracking-tight text-foreground/70">
+              {c.sections.areas}
+            </h2>
+            <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-x-8 gap-y-6">
+              {c.areas.map((a, i) => (
+                <li key={a.title}>
+                  <span className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-1 text-lg font-display tracking-tight">{a.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-foreground/80">{a.body}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Equipo */}
+          <section className="press-flow mb-16 grid lg:grid-cols-12 gap-6 lg:gap-12">
+            <h2 className="lg:col-span-4 text-2xl lg:text-3xl font-display tracking-tight text-foreground/70">
+              {c.sections.team}
+            </h2>
+            <ul className="lg:col-span-8 divide-y divide-foreground/10 border-y border-foreground/10">
+              {c.team.map((m) => (
+                <li key={m.name} className="py-5 press-avoid">
+                  <h3 className="text-xl font-display tracking-tight">{m.name}</h3>
+                  <p className="mt-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">{m.role}</p>
+                  <p className="mt-2 text-sm lg:text-base leading-relaxed text-foreground/85">{m.body}</p>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {/* Section: roster */}
@@ -301,8 +482,88 @@ export default async function PressKitPage({
             </div>
           </section>
 
+          {/* Caso: Una Cuota De Caos (Klaus B) */}
+          <section className="press-flow mb-16 grid lg:grid-cols-12 gap-6 lg:gap-12">
+            <h2 className="lg:col-span-4 text-2xl lg:text-3xl font-display tracking-tight text-foreground/70">
+              {c.sections.case}
+            </h2>
+            <div className="lg:col-span-8 text-base leading-relaxed text-foreground/90">
+              <p>{c.caseBody}</p>
+              <p className="mt-3">
+                <Link
+                  href={`${SITE}/${lang}/releases/${CASE_RELEASE_SLUG}`}
+                  className="text-sm underline underline-offset-4 text-foreground/80 hover:text-foreground transition-colors"
+                >
+                  {c.caseRelease}
+                </Link>
+              </p>
+              <h3 className="mt-8 mb-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">{c.casePress}</h3>
+              <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
+                {PRESS_LINKS.map((p) => (
+                  <li key={p.href} className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 py-3 press-avoid">
+                    <span className="sm:col-span-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">{p.outlet}</span>
+                    <a
+                      href={p.href}
+                      hrefLang="es"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="sm:col-span-8 inline-flex items-start gap-2 text-foreground/90 underline-offset-4 hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background group"
+                    >
+                      <span>{p.title}</span>
+                      <span className="sr-only">{c.newTab}</span>
+                      <ArrowUpRight className="mt-1 w-3 h-3 shrink-0 opacity-50 group-hover:opacity-100 transition-opacity" aria-hidden />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* Circulación: ferias de industria, giras y conciertos */}
+          <section className="press-flow mb-16 grid lg:grid-cols-12 gap-6 lg:gap-12">
+            <h2 className="lg:col-span-4 text-2xl lg:text-3xl font-display tracking-tight text-foreground/70">
+              {c.sections.circulation}
+            </h2>
+            <div className="lg:col-span-8">
+              <h3 className="mb-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">{c.fairsTitle}</h3>
+              <dl className="press-avoid divide-y divide-foreground/10 border-y border-foreground/10 mb-10">
+                {c.fairs.map((f) => (
+                  <div key={f.name} className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 py-3">
+                    <dt className="sm:col-span-4 text-foreground/90">{f.name}</dt>
+                    <dd className="sm:col-span-8 text-foreground/70">{f.who}</dd>
+                  </div>
+                ))}
+              </dl>
+              <h3 className="mb-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">{c.timelineTitle}</h3>
+              <ol className="divide-y divide-foreground/10 border-y border-foreground/10">
+                {c.timeline.map((t) => (
+                  <li key={`${t.when}-${t.title}`} className="py-4 press-avoid">
+                    <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{t.when}</span>
+                    <h4 className="mt-1 text-lg font-display tracking-tight">{t.title}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-foreground/80">{t.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          {/* Política Nacional de la Música 2025–2030 */}
+          <section className="mb-16 press-policy-section">
+            <h2 className="text-2xl lg:text-3xl font-display tracking-tight mb-4">{c.sections.policy}</h2>
+            <p className="press-avoid max-w-3xl text-base leading-relaxed text-foreground/85 mb-8">{c.policyIntro}</p>
+            <ul className="grid md:grid-cols-2 gap-x-10 press-policy-grid">
+              {c.policy.map((o) => (
+                <li key={o.title} className="py-5 border-t border-foreground/15 press-avoid">
+                  <h3 className="text-lg font-display tracking-tight">{o.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-foreground/80">{o.body}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{c.policySource}</p>
+          </section>
+
           {/* Section: contact */}
-          <section className="mb-16 grid lg:grid-cols-12 gap-6 lg:gap-12 press-contact-section">
+          <section className="press-flow mb-16 grid lg:grid-cols-12 gap-6 lg:gap-12 press-contact-section">
             <h2 className="lg:col-span-4 text-2xl lg:text-3xl font-display tracking-tight text-foreground/70">
               {c.sections.contact}
             </h2>
@@ -335,7 +596,7 @@ export default async function PressKitPage({
             </div>
           </section>
 
-          <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground/60 pt-8 border-t border-foreground/10">
+          <div className="press-footer-line font-mono text-xs uppercase tracking-widest text-muted-foreground/60 pt-8 border-t border-foreground/10">
             phonerecords.cl · {totalReleases} releases · {new Date().getFullYear()}
           </div>
         </article>
