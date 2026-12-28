@@ -84,8 +84,26 @@
 }
 
 @layer base {
+  /* Foco al 100 % (5,34:1 sobre el fondo hueso; al 50 % daba 2,33:1, bajo el 3:1 de WCAG 1.4.11) y
+     separado del control. */
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring outline-offset-2;
+  }
+  /* El header fijo mide 80 px arriba (h-20) y 74 px al bajar (top-4 + h-14 + borde): anclas y foco
+     con teclado quedan bajo él y no tapados (WCAG 2.4.11). */
+  html {
+    scroll-padding-top: 5rem;
+  }
+  /* Banner de cookies visible (cookie-banner.tsx pone data-cookie-banner y su alto): el final de la
+     página y el foco con teclado quedan sobre él (WCAG 2.4.11). Solo en pantalla: el PDF del
+     press kit no cambia. */
+  @media screen {
+    html[data-cookie-banner] {
+      scroll-padding-bottom: var(--cookie-banner-h, 0px);
+    }
+    html[data-cookie-banner] body {
+      padding-bottom: var(--cookie-banner-h, 0px);
+    }
   }
   body {
     @apply bg-background text-foreground;
@@ -157,13 +175,16 @@
     transform: rotateY(360deg);
   }
   
-  .animate-char-in {
-    animation: char-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    opacity: 0;
-    filter: blur(40px);
-    transform: translateY(100%);
+  /* Solo con movimiento permitido: con "reduce" las letras se ven quietas desde el inicio. */
+  @media (prefers-reduced-motion: no-preference) {
+    .animate-char-in {
+      animation: char-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      opacity: 0;
+      filter: blur(40px);
+      transform: translateY(100%);
+    }
   }
-  
+
   @keyframes char-in {
     0% {
       opacity: 0;

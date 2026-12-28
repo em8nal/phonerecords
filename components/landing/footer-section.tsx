@@ -127,7 +127,16 @@ export function FooterSection() {
             {t.footer.copyright.replace("{year}", currentYear())}
           </p>
 
-          <p className="text-base text-muted-foreground">Santiago de Chile</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link
+              href={localize(language, t.footer.privacy.href)}
+              prefetch={false}
+              className={LINK_CLASS}
+            >
+              {t.footer.privacy.label}
+            </Link>
+            <p className="text-base text-muted-foreground">Santiago de Chile</p>
+          </div>
         </div>
       </div>
     </footer>

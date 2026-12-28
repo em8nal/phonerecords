@@ -52,6 +52,7 @@ Videos, fechas de gira y journal no llevan `order`: `lib/videos.ts` ordena por f
 | `order` | entero | sí | Posición en el roster (ver arriba). |
 | `name` | texto | sí | Nombre artístico tal como se muestra. |
 | `alternateName` | lista de textos | no | Otros nombres con que se le busca (JSON-LD `alternateName`). |
+| `aliases` | lista de textos | no | Otros nombres con que se le acredita en los lanzamientos (ecamhi = "Enrique Camhi"). No van al JSON-LD; `pnpm test:seo` exige que el `<title>` de cada ficha de lanzamiento nombre al artista del roster por `name`, `alternateName` o `aliases`. |
 | `genres` | lista de textos | sí | En español; sirven para los dos idiomas si no hay `genresEn`. |
 | `genresEn` | lista de textos | no | Solo si algún género se escribe distinto en inglés. |
 | `origin` | texto | sí | "Ciudad, País" y, si corresponde, " · año de formación". |

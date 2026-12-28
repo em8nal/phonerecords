@@ -5,6 +5,7 @@ import { getCatalogEntries } from "@/lib/catalog";
 import { ComingSoonBadge } from "@/components/release-status";
 import type { Language } from "@/lib/translations";
 import { GridFillers } from "@/components/phone/grid-fillers";
+import { withNames } from "@/lib/join-names";
 
 type Props = {
   lang: Language;
@@ -102,6 +103,10 @@ export function ReleaseCardGrid({ lang, currentSlug, artistSlug, limit = 4 }: Pr
                     )}
                   </h3>
                   <p className="mt-1 text-xs text-muted-foreground">{e.artistName}</p>
+                  {/* Participación: el artista del roster que no figura en el crédito (#6). */}
+                  {e.withArtistNames && (
+                    <p className="mt-1 text-xs text-muted-foreground">{withNames(e.withArtistNames, lang)}</p>
+                  )}
                   <p className="mt-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">{e.year}</p>
                   {/* Fuera del h3: entra en el nombre accesible del enlace sin ensuciar la lista de encabezados */}
                   {external && <span className="sr-only"> {t.newTab}</span>}

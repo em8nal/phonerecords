@@ -86,9 +86,10 @@ export function CtaSection() {
             </p>
           </div>
 
-          {/* Decorative corner */}
-          <div className="absolute top-0 right-0 w-32 h-32 border-b border-l border-foreground/10" />
-          <div className="absolute bottom-0 left-0 w-32 h-32 border-t border-r border-foreground/10" />
+          {/* Esquinas decorativas: más chicas que el relleno del panel (py-16 / lg:py-24), para que
+              sus líneas no crucen el título ni «Nunca compartimos tu email.». */}
+          <div aria-hidden="true" className="absolute top-0 right-0 w-12 h-12 lg:w-20 lg:h-20 border-b border-l border-foreground/10" />
+          <div aria-hidden="true" className="absolute bottom-0 left-0 w-12 h-12 lg:w-20 lg:h-20 border-t border-r border-foreground/10" />
         </div>
       </div>
     </section>

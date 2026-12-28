@@ -62,16 +62,19 @@ export function HeroSection() {
         {/* Main headline */}
         <div className="mb-12">
           <h1 
-            className={`text-[clamp(3rem,12vw,10rem)] font-display leading-[0.9] tracking-tight transition-all duration-1000 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            className={`text-[clamp(3rem,12vw,10rem)] font-display leading-[0.9] tracking-tight motion-safe:transition-all motion-safe:duration-1000 ${
+              isVisible ? "opacity-100 translate-y-0" : "motion-safe:opacity-0 motion-safe:translate-y-8"
             }`}
           >
             <span className="block">{t.hero.headline1}</span>
             <span className="block">
               {t.hero.headline2}{" "}
               <span className={`${fraunces.variable} relative inline-block italic font-normal pr-[0.06em]`} style={{ fontFamily: "var(--font-fraunces)", fontFeatureSettings: '"ss01" 1', fontVariationSettings: '"opsz" 144, "SOFT" 50, "WONK" 1' }}>
+                {/* Letras sueltas solo para la animación: el lector de pantalla lee la palabra entera. */}
+                <span className="sr-only">{t.hero.words[wordIndex]}</span>
                 <span
                   key={wordIndex}
+                  aria-hidden="true"
                   className="inline-flex"
                 >
                   {t.hero.words[wordIndex].split("").map((char, i) => (
@@ -86,7 +89,7 @@ export function HeroSection() {
                     </span>
                   ))}
                 </span>
-                <span className="absolute -bottom-2 left-0 right-0 h-3 bg-foreground/10" />
+                <span aria-hidden="true" className="absolute -bottom-2 left-0 right-0 h-3 bg-foreground/10" />
               </span>
             </span>
           </h1>

@@ -446,8 +446,8 @@ export default async function PrivacyPage({
                     <TextBlock key={i} text={block} lang={lang} />
                   ))}
                   {section.consentButton && (
-                    // Destino del enlace "el botón de la sección 4" de la §8; scroll-mt deja libre el menú fijo.
-                    <div id={CONSENT_BUTTON_ID} className="scroll-mt-32">
+                    // Destino del enlace "el botón de la sección 4" de la §8 y del pie; scroll-mt se suma al scroll-padding-top global (5rem, globals.css): 128 px bajo el borde.
+                    <div id={CONSENT_BUTTON_ID} className="scroll-mt-12">
                       <ConsentResetButton label={section.consentButton} />
                     </div>
                   )}

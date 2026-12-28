@@ -10,7 +10,7 @@
 //   frase relativa al momento ("sale el", "saldrá el", "out Friday", "out November 20", "will be
 //   released", "pre-save"…: lista TEMPORAL documentada abajo, con casos positivos y negativos);
 //   cada etiqueta de enlace es una clave de LINK_LABEL_EN o un nombre de plataforma;
-//   releaseTitle ≤ 60 caracteres con el sufijo de la plantilla de lib/site-metadata.ts;
+//   releaseTitle ≤ 60 caracteres con el sufijo de la plantilla de lib/site-metadata.ts (ES y EN);
 //   getArtistEntries sin duplicados y ninguna entrada liviana de lib/artists.ts repite una
 //   ficha; redirects de next.config.mjs: todos permanentes, las 5 formas por slug viejo y las
 //   2 de claudio-solis, en un solo salto (probado con getPathMatch y compile de Next, como los
@@ -448,10 +448,12 @@ const siteMetadataSrc = readFileSync(path.join(ROOT, "lib/site-metadata.ts"), "u
 const template = TITLE_TEMPLATE.replace("%s", "");
 report("lib/site-metadata.ts usa TITLE_TEMPLATE de lib/seo.ts", /template:\s*TITLE_TEMPLATE/.test(siteMetadataSrc));
 report("TITLE_SUFFIX coincide con la plantilla de lib/seo.ts", template === TITLE_SUFFIX, `plantilla "%s${template}"`);
-const titles = releases.map((r) => {
-  const t = releaseTitle(r);
-  return { slug: r.slug, absolute: t.absolute, shown: t.absolute ? t.text : t.text + TITLE_SUFFIX };
-});
+const titles = ["es", "en"].flatMap((lang) =>
+  releases.map((r) => {
+    const t = releaseTitle(r, lang);
+    return { slug: `${lang}/${r.slug}`, absolute: t.absolute, shown: t.absolute ? t.text : t.text + TITLE_SUFFIX };
+  }),
+);
 const longTitles = titles.filter((t) => t.shown.length > MAX_TITLE_LENGTH);
 const nAbs = titles.filter((t) => t.absolute).length;
 report(

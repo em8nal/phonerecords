@@ -111,7 +111,7 @@ export function NewsletterForm({ lang, source, variant = "default", className }:
           className={
             compact
               ? "w-full min-w-0 bg-transparent border border-foreground/15 rounded-full px-4 h-11 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors"
-              : "flex-1 min-w-0 bg-transparent border border-foreground/15 rounded-full px-5 h-12 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors"
+              : "w-full sm:flex-1 min-w-0 h-12 min-h-12 shrink-0 bg-transparent border border-foreground/15 rounded-full px-5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors"
           }
         />
         <button
@@ -120,7 +120,7 @@ export function NewsletterForm({ lang, source, variant = "default", className }:
           className={
             compact
               ? "inline-flex w-full h-11 items-center justify-center px-5 text-sm rounded-full bg-brand text-white hover:bg-brand/90 disabled:opacity-60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              : "inline-flex items-center justify-center px-8 h-12 text-sm rounded-full bg-brand text-white hover:bg-brand/90 disabled:opacity-60 transition-colors"
+              : "inline-flex items-center justify-center px-8 h-12 text-sm rounded-full bg-brand text-white hover:bg-brand/90 disabled:opacity-60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           }
         >
           {isPending ? n.submitting : n.submit}

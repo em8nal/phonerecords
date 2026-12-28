@@ -2,6 +2,9 @@
   "slug": "ecamhi",
   "order": 20,
   "name": "ecamhi",
+  "aliases": [
+    "Enrique Camhi"
+  ],
   "genres": [
     "Instrumental",
     "Jazz",

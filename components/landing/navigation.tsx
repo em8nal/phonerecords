@@ -45,6 +45,7 @@ export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   // Menú honesto (22-10): cada ítem va a su destino real. Eventos salió del menú
   // (sigue en el footer); Booking vive en Servicios, fichas y footer; el botón
@@ -81,7 +82,13 @@ export function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Escape cierra el menú móvil abierto y devuelve el foco al botón que lo abrió.
+  // Menú móvil abierto (#1 de la auditoría SEO/UX):
+  // - Escape lo cierra y devuelve el foco al botón que lo abrió.
+  // - main, footer y el enlace "Saltar al contenido" pasan a inert: el foco queda en la cabecera
+  //   (logo, X y overlay). Solo se quita el inert que se puso aquí.
+  // - data-menu-open en <html> oculta el banner de cookies (ver cookie-banner.tsx) sin tocar la
+  //   decisión de consentimiento: al cerrar el menú vuelve a verse si sigue pendiente.
+  // - Si la ventana pasa a escritorio (lg), el overlay desaparece: se cierra el menú.
   useEffect(() => {
     if (!isMobileMenuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -90,19 +97,48 @@ export function Navigation() {
       menuButtonRef.current?.focus();
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+
+    const header = headerRef.current;
+    const inerted = Array.from(
+      document.querySelectorAll<HTMLElement>('main, footer, a[href="#contenido"]'),
+    ).filter(
+      (el) => !header?.contains(el) && !el.parentElement?.closest("main, footer") && !el.inert,
+    );
+    inerted.forEach((el) => {
+      el.inert = true;
+    });
+
+    const root = document.documentElement;
+    root.setAttribute("data-menu-open", "");
+
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const onDesktop = (e: MediaQueryListEvent) => {
+      if (e.matches) setIsMobileMenuOpen(false);
+    };
+    desktop.addEventListener("change", onDesktop);
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      inerted.forEach((el) => {
+        el.inert = false;
+      });
+      root.removeAttribute("data-menu-open");
+      desktop.removeEventListener("change", onDesktop);
+    };
   }, [isMobileMenuOpen]);
 
   return (
     <header
+      ref={headerRef}
       className={`fixed z-50 transition-all duration-500 ${
         isScrolled 
           ? "top-4 left-4 right-4" 
           : "top-0 left-0 right-0"
       }`}
     >
-      <nav 
-        className={`mx-auto transition-all duration-500 ${
+      {/* relative z-50: el logo y la X quedan por encima del overlay (z-40), que viene después. */}
+      <nav
+        className={`relative z-50 mx-auto transition-all duration-500 ${
           isScrolled || isMobileMenuOpen
             ? "bg-background/80 backdrop-blur-xl border border-foreground/10 rounded-2xl shadow-lg max-w-[1200px]"
             : "bg-transparent max-w-[1400px]"
@@ -114,7 +150,7 @@ export function Navigation() {
           }`}
         >
           {/* Logo */}
-          <Link href={home} prefetch={false} className="flex items-center group text-foreground">
+          <Link href={home} prefetch={false} onClick={closeMenu} className="flex items-center group text-foreground">
             <Logo
               className={`w-auto transition-all duration-500 ${isScrolled ? "h-7" : "h-8"}`}
             />

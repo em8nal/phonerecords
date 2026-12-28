@@ -75,6 +75,7 @@ const artistSchema = z.strictObject({
   order: int,
   name: str,
   alternateName: z.array(str).optional(),
+  aliases: z.array(str).optional(),
   genres: z.array(str).min(1),
   genresEn: z.array(str).optional(),
   origin: str,

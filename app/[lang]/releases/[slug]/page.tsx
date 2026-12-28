@@ -16,14 +16,14 @@ import {
 import { getArtist } from "@/lib/artists";
 import { SpotifyEmbed } from "@/components/spotify-embed";
 import { YouTubeEmbed } from "@/components/youtube-embed";
-import { releaseVideo, videoDisplayTitle } from "@/lib/videos";
+import { releaseVideo, videoDisplayTitle, getPublishedVideos, VIDEO_KIND_LABEL } from "@/lib/videos";
 import { ReleaseHero } from "@/components/phone/release-hero";
 import { ReleaseCardGrid } from "@/components/phone/release-card-grid";
 import { ShareBar } from "@/components/share-bar";
 import { TrackedLink } from "@/components/tracked-link";
 import { platformFromHref } from "@/lib/analytics/events";
 import { isReleased, formatReleaseLabel } from "@/lib/release-date";
-import type { Language } from "@/lib/translations";
+import { translations, type Language } from "@/lib/translations";
 import { SITE, ORG_ID, artistId as artistLdId, absUrl, releaseId } from "@/lib/schema";
 
 type ReleaseParams = { lang: string; slug: string };
@@ -84,8 +84,9 @@ export async function generateMetadata(
   const desc = trimToLength(fullDescription.replace(/\s+/g, " "), 158);
   const pageTitle = `${release.title} — ${release.artistName}`;
   // <title> ≤ 60 caracteres: con la plantilla '%s — PHŌNÉ Records' si cabe; si no, absoluto
-  // y sin sufijo (releaseTitle). og:title y twitter:title siguen con el título completo.
-  const docTitle = releaseTitle(release);
+  // y sin sufijo (releaseTitle). Siempre nombra al artista del roster ("con Klaus B" en las
+  // participaciones). og:title y twitter:title siguen con el título completo.
+  const docTitle = releaseTitle(release, isEs ? "es" : "en");
   return {
     title: docTitle.absolute ? { absolute: docTitle.text } : docTitle.text,
     description: desc,
@@ -139,6 +140,11 @@ export default async function ReleasePage({
   // Mira el reloj al renderizar: un video con fecha futura aparece desde las 00:00 de ese día
   // (con `revalidate`, en la primera regeneración posterior).
   const video = releaseVideo(release.slug);
+  // Otros videos publicados del mismo lanzamiento (#8), en el orden de lib/videos.ts (fecha desc).
+  const otherVideos = video
+    ? getPublishedVideos().filter((v) => v.releaseSlug === release.slug && v.slug !== video.slug).slice(0, 4)
+    : [];
+  const tr = translations[uiLang].releases;
 
   const labels = isEs
     ? { back: "Volver al catálogo", tracklist: "Tracklist", credits: "Créditos", links: "Escuchar", releaseDate: initiallyReleased ? "Fecha" : "Fecha de lanzamiento", format: "Formato", label: "Sello", track: "Track", newTab: " (se abre en pestaña nueva)" }
@@ -278,6 +284,33 @@ export default async function ReleasePage({
                     lang={uiLang}
                     initialThumb={video.thumb ?? "maxresdefault"}
                   />
+                  {/* Ficha del video (#8): texto propio, créditos y JSON-LD del video. */}
+                  <Link
+                    href={`/${lang}/videos/${video.slug}`}
+                    className="mt-3 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {tr.aboutVideo}<span aria-hidden="true">{"\u00a0→"}</span>
+                  </Link>
+                  {otherVideos.length > 0 && (
+                    <div className="mt-6">
+                      <h2 className="font-mono text-xs text-muted-foreground uppercase tracking-widest mb-4">
+                        {tr.otherVideos}
+                      </h2>
+                      <ul className="space-y-2">
+                        {otherVideos.map((v) => (
+                          <li key={v.slug} className="text-sm">
+                            <Link
+                              href={`/${lang}/videos/${v.slug}`}
+                              className="hover:text-foreground/70 transition-colors"
+                            >
+                              {videoDisplayTitle(v, uiLang)}
+                            </Link>
+                            <span className="text-muted-foreground"> · {VIDEO_KIND_LABEL[uiLang][v.kind]}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

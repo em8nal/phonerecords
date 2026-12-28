@@ -37,6 +37,8 @@ export const footer = {
     newsletterBlurb: "Releases and shows, before anyone else.",
     socialLabel: "Label social media",
     opensInNewTab: "(opens in new tab)",
+    // Barra inferior: lleva al control para cambiar la decisión sobre cookies en /privacidad.
+    privacy: { label: "Privacy & cookies", href: "/privacidad#decision-cookies" },
     copyright: "© {year} PHŌNÉ Records. All rights reserved.",
   },
   // Misma forma que `en` (lo exigen TranslationsShapeCheck y test:i18n).
@@ -75,6 +77,7 @@ export const footer = {
     newsletterBlurb: "Lanzamientos y conciertos, antes que nadie.",
     socialLabel: "Redes del sello",
     opensInNewTab: "(se abre en pestaña nueva)",
+    privacy: { label: "Privacidad y cookies", href: "/privacidad#decision-cookies" },
     copyright: "© {year} PHŌNÉ Records. Todos los derechos reservados.",
   },
 } as const;

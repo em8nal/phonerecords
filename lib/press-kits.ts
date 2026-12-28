@@ -14,7 +14,7 @@ export const PRESS_KIT_LANGS: readonly Language[] = ["es", "en"];
 
 /** Bytes de public/press-kits/<clave>-<idioma>.pdf; la clave del sello es "press-kit". */
 export const PRESS_KIT_BYTES: Record<string, Record<Language, number>> = {
-  "press-kit": { es: 1138117, en: 1131658 },
+  "press-kit": { es: 1145614, en: 1139535 },
   "newen-afrobeat": { es: 241145, en: 238323 },
   "klaus-b": { es: 269463, en: 267655 },
   ecamhi: { es: 267511, en: 264435 },

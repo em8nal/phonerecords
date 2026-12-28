@@ -285,6 +285,39 @@ for (const lang of LANGS) {
   if (album.includes(ARTIST_PAGE)) warn(`${ARTIST_PAGE} aún usa #album`, "lo cambia el integrador por releaseId(e.releaseSlug)");
 }
 
+// ── <title> de la ficha de lanzamiento: nombra al artista del roster (informe SEO/UX #7) ──
+// En las participaciones el artista acreditado es otro ("La Receta del Caldo — GESTOSIMPLE"): el
+// título tiene que nombrar al del roster (`artistSlug`) por su `name`, `alternateName` o `aliases`
+// de content/artists, con la plantilla o sin ella, y en los dos idiomas. Importe dinámico: no toca
+// la cabecera.
+{
+  const { releaseTitle, TITLE_SUFFIX } = await import("../lib/releases.ts");
+  const bySlug = new Map(artists.map((a) => [a.slug, a]));
+  const unnamed = [];
+  const long = [];
+  const attributed = [];
+  for (const lang of LANGS) {
+    for (const r of releases) {
+      const a = bySlug.get(r.artistSlug);
+      const t = releaseTitle(r, lang);
+      const shown = t.absolute ? t.text : t.text + TITLE_SUFFIX;
+      const names = a ? [a.name, ...(a.alternateName ?? []), ...(a.aliases ?? [])] : [];
+      if (!names.some((n) => shown.toLowerCase().includes(n.toLowerCase()))) unnamed.push(`${lang}/${r.slug}: "${shown}"`);
+      if (titleLength(shown) > TITLE_MAX) long.push(`${lang}/${r.slug} (${titleLength(shown)})`);
+      // Participación: el roster no va como crédito único "título — <roster>" (va "con/with").
+      if (r.participation && a && t.text.endsWith(` — ${a.name}`)) attributed.push(`${lang}/${r.slug}: "${shown}"`);
+    }
+  }
+  report(`releaseTitle nombra al artista del roster o a un alias (${releases.length} fichas × ES y EN)`, unnamed.length === 0, list(unnamed));
+  report(`releaseTitle ≤ ${TITLE_MAX} caracteres en ES y EN`, long.length === 0, list(long));
+  report("releaseTitle de una participación no acredita la obra solo al roster («título — <roster>»)", attributed.length === 0, list(attributed));
+  const page = src("app/[lang]/releases/[slug]/page.tsx");
+  report(
+    "la ficha de lanzamiento usa releaseTitle(release, <idioma>) para el <title>",
+    /releaseTitle\(release,\s*[^)]*(?:isEs|lang)[^)]*\)/.test(page),
+  );
+}
+
 // ── robots ──
 {
   report("app/robots.ts solo exporta default", same(Object.keys(robotsModule).sort(), ["default"]));

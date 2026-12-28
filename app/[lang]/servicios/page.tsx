@@ -42,7 +42,7 @@ export async function generateMetadata(
 }
 
 const CONTAINER = "mx-auto max-w-[1400px] px-6 lg:px-12";
-const SECTION = "scroll-mt-24 border-t border-foreground/10 py-20 lg:py-28";
+const SECTION = "scroll-mt-4 border-t border-foreground/10 py-20 lg:py-28";
 const FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const SECTION_TITLE = "font-display text-4xl leading-[1.05] tracking-tight text-balance lg:text-6xl";
@@ -194,7 +194,7 @@ export default async function ServiciosPage({
         <section
           id="fondo"
           aria-labelledby="fondo-title"
-          className="scroll-mt-24 border-y border-foreground/10 bg-foreground/[0.03] py-16 lg:py-20"
+          className="scroll-mt-4 border-y border-foreground/10 bg-foreground/[0.03] py-16 lg:py-20"
         >
           <div className={`${CONTAINER} grid gap-6 lg:grid-cols-12 lg:gap-8`}>
             <h2

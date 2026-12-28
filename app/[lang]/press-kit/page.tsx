@@ -6,6 +6,8 @@ import { Navigation } from "@/components/landing/navigation";
 import { PageHero } from "@/components/phone/page-hero";
 import { FooterSection } from "@/components/landing/footer-section";
 import { PressKitDownloads } from "@/components/phone/press-kit-downloads";
+import { TrackedLink } from "@/components/tracked-link";
+import { PRESS_KIT_LANGS, pressKitDownloadName, pressKitHref } from "@/lib/press-kits";
 import { artistGenres, artists } from "@/lib/artists";
 import { getArtistEntries } from "@/lib/catalog";
 import { ARTIST_PORTRAIT } from "@/lib/artist-media";
@@ -78,6 +80,23 @@ const PRESS_LINKS = [
 
 const CASE_RELEASE_SLUG = "klaus-b-una-cuota-de-caos";
 
+const LABEL_EMAIL = "contacto@phonerecords.cl";
+const INSTAGRAM_URL = "https://www.instagram.com/phone_records/";
+
+// Fila de contacto: el valor puede llevar un enlace (correo, Instagram o el sitio).
+type ContactRow = {
+  label: string;
+  value: string;
+  /** Texto antes del enlace, p. ej. «Ludwig Sound — ». */
+  prefix?: string;
+  href?: string;
+  external?: boolean;
+};
+
+// Enlaces en línea del press kit. En la impresión (globals.css) quedan en negro y sin subrayado.
+const INLINE_LINK =
+  "underline underline-offset-4 decoration-foreground/30 hover:decoration-foreground transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
 const copy = {
   es: {
     eyebrow: "Press kit",
@@ -93,7 +112,7 @@ const copy = {
       case: "Caso: Una Cuota De Caos",
       circulation: "Circulación",
       roster: "Roster",
-      releases: "Releases destacados",
+      releases: "Lanzamientos destacados",
       contact: "Contacto",
     },
     labelBody:
@@ -153,19 +172,23 @@ const copy = {
       },
     ],
     contactRows: [
-      { label: "Prensa · Booking · General", value: "contacto@phonerecords.cl" },
-      { label: "Booking EU", value: "Ludwig Sound — info@ludwigsound.com" },
-      { label: "Instagram", value: "@phone_records" },
-      { label: "Web", value: "phonerecords.cl" },
+      { label: "Prensa · Booking · General", value: LABEL_EMAIL, href: `mailto:${LABEL_EMAIL}` },
+      { label: "Booking EU", prefix: "Ludwig Sound — ", value: "info@ludwigsound.com", href: "mailto:info@ludwigsound.com" },
+      { label: "Instagram", value: "@phone_records", href: INSTAGRAM_URL, external: true },
+      { label: "Web", value: "phonerecords.cl", href: `${SITE}/es` },
       { label: "Sede", value: "Ñuñoa · Santiago de Chile" },
-    ],
+    ] satisfies ContactRow[],
     contactNote:
       "Booking europeo gestionado por Ludwig Sound Booking Agency (Heidelberg, Alemania). Para Latinoamérica y resto del mundo: PHŌNÉ Records.",
-    individualPress: "Press kit individual:",
-    seeRelease: "Ver release",
+    individualPress: (name: string) => `Ver press kit de ${name}:`,
+    webVersion: "Versión web",
+    pdfLangName: { es: "en español", en: "en inglés" },
+    seeRelease: "Ver lanzamiento",
     artistInside: "artistas en el ecosistema",
+    // Espacios duros: en el PDF la línea de géneros no deja el número solo al final.
     releaseCount: (n: number) =>
-      n === 1 ? `${n} release publicado` : `${n} releases publicados`,
+      n === 1 ? `${n}\u00a0lanzamiento\u00a0publicado` : `${n}\u00a0lanzamientos\u00a0publicados`,
+    totalReleases: (n: number) => (n === 1 ? `${n} lanzamiento` : `${n} lanzamientos`),
   },
   en: {
     eyebrow: "Press kit",
@@ -241,19 +264,22 @@ const copy = {
       },
     ],
     contactRows: [
-      { label: "Press · Booking · General", value: "contacto@phonerecords.cl" },
-      { label: "EU Booking", value: "Ludwig Sound — info@ludwigsound.com" },
-      { label: "Instagram", value: "@phone_records" },
-      { label: "Web", value: "phonerecords.cl" },
+      { label: "Press · Booking · General", value: LABEL_EMAIL, href: `mailto:${LABEL_EMAIL}` },
+      { label: "EU Booking", prefix: "Ludwig Sound — ", value: "info@ludwigsound.com", href: "mailto:info@ludwigsound.com" },
+      { label: "Instagram", value: "@phone_records", href: INSTAGRAM_URL, external: true },
+      { label: "Web", value: "phonerecords.cl", href: `${SITE}/en` },
       { label: "Based in", value: "Ñuñoa · Santiago de Chile" },
-    ],
+    ] satisfies ContactRow[],
     contactNote:
       "European booking handled by Ludwig Sound Booking Agency (Heidelberg, Germany). For Latin America and the rest of the world: PHŌNÉ Records.",
-    individualPress: "Individual press kit:",
+    individualPress: (name: string) => `${name} press kit:`,
+    webVersion: "Web version",
+    pdfLangName: { es: "in Spanish", en: "in English" },
     seeRelease: "View release",
     artistInside: "artists in the ecosystem",
     releaseCount: (n: number) =>
-      n === 1 ? `${n} release published` : `${n} releases published`,
+      n === 1 ? `${n}\u00a0release\u00a0published` : `${n}\u00a0releases\u00a0published`,
+    totalReleases: (n: number) => (n === 1 ? `${n} release` : `${n} releases`),
   },
 } as const;
 
@@ -466,14 +492,38 @@ export default async function PressKitPage({
                       <p className="text-sm lg:text-base leading-relaxed text-foreground/90">
                         {introLine}
                       </p>
-                      <div className="flex flex-wrap gap-3 pt-2 text-xs font-mono uppercase tracking-widest text-muted-foreground">
-                        <span>{c.individualPress}</span>
-                        <Link
-                          href={`${SITE}/press/${lang}/${r.slug}`}
-                          className="text-foreground/80 hover:text-foreground transition-colors underline underline-offset-4"
-                        >
-                          /press/{lang}/{r.slug}
-                        </Link>
+                      {/* PDF ES · PDF EN · Versión web. URL absolutas (ver arriba); py-2 da ≥ 24 px
+                          de área táctil y en la impresión se quita para no agrandar la fila. */}
+                      <div className="flex flex-wrap items-center gap-x-2 pt-1 text-sm text-muted-foreground">
+                        <span>{c.individualPress(r.name)}</span>
+                        <ul className="flex flex-wrap items-center gap-x-2">
+                          {PRESS_KIT_LANGS.map((l) => (
+                            <li key={l} className="flex items-center gap-x-2">
+                              <TrackedLink
+                                event="pdf_download"
+                                params={{ artist: r.slug, lang: l }}
+                                href={`${SITE}${pressKitHref(r.slug, l)}`}
+                                hrefLang={l}
+                                type="application/pdf"
+                                download={pressKitDownloadName(r.slug, l)}
+                                className={`inline-block py-2 print:py-0 text-foreground/80 hover:text-foreground ${INLINE_LINK}`}
+                              >
+                                PDF {l.toUpperCase()}
+                                <span className="sr-only"> — {r.name}, {c.pdfLangName[l]}</span>
+                              </TrackedLink>
+                              <span aria-hidden>·</span>
+                            </li>
+                          ))}
+                          <li>
+                            <Link
+                              href={`${SITE}/press/${lang}/${r.slug}`}
+                              className={`inline-block py-2 print:py-0 text-foreground/80 hover:text-foreground ${INLINE_LINK}`}
+                            >
+                              {c.webVersion}
+                              <span className="sr-only"> — {r.name}</span>
+                            </Link>
+                          </li>
+                        </ul>
                       </div>
                     </div>
                   </div>
@@ -577,7 +627,23 @@ export default async function PressKitPage({
                     <dt className="sm:col-span-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
                       {row.label}
                     </dt>
-                    <dd className="sm:col-span-8 text-foreground/90">{row.value}</dd>
+                    <dd className="sm:col-span-8 text-foreground/90">
+                      {"prefix" in row && row.prefix}
+                      {"href" in row && row.href ? (
+                        "external" in row && row.external ? (
+                          <a href={row.href} target="_blank" rel="noopener noreferrer" className={INLINE_LINK}>
+                            {row.value}
+                            <span className="sr-only">{c.newTab}</span>
+                          </a>
+                        ) : (
+                          <a href={row.href} className={INLINE_LINK}>
+                            {row.value}
+                          </a>
+                        )
+                      ) : (
+                        row.value
+                      )}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -597,7 +663,7 @@ export default async function PressKitPage({
           </section>
 
           <div className="press-footer-line font-mono text-xs uppercase tracking-widest text-muted-foreground/60 pt-8 border-t border-foreground/10">
-            phonerecords.cl · {totalReleases} releases · {new Date().getFullYear()}
+            phonerecords.cl · {c.totalReleases(totalReleases)} · {new Date().getFullYear()}
           </div>
         </article>
       </main>

@@ -8,6 +8,10 @@ import { pageMetadata } from "@/lib/seo";
 
 type LangParams = { lang: string };
 
+// Foco visible en el rojo PHŌNÉ, como el resto del sitio.
+const CTA_FOCUS =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
 export async function generateMetadata(
   { params }: { params: Promise<LangParams> }
 ): Promise<Metadata> {
@@ -30,6 +34,8 @@ const copy = {
     intro:
       "PHŌNÉ Records es una empresa cultural independiente con dirección autoral, orientada a la producción integral de obras musicales situadas, la construcción de archivo vivo y el cuidado estratégico de trayectorias artísticas.",
     backHome: "Volver al inicio",
+    ctaRoster: "Ver el roster",
+    ctaCatalog: "Escuchar el catálogo",
     sections: [
       {
         title: "I · Naturaleza",
@@ -75,6 +81,8 @@ Música independiente como práctica de largo plazo.`,
     intro:
       "PHŌNÉ Records is an independent cultural enterprise with authorial direction, oriented towards the integral production of situated musical works, the construction of living archive and the strategic care of artistic trajectories.",
     backHome: "Back to home",
+    ctaRoster: "See the roster",
+    ctaCatalog: "Listen to the catalogue",
     sections: [
       {
         title: "I · Nature",
@@ -197,6 +205,22 @@ export default async function ManifestoPage({
                 </div>
               </section>
             ))}
+          </div>
+
+          {/* Siguiente paso (mismo estilo que los CTA de /sello) */}
+          <div className="mt-20 lg:mt-28 flex flex-col sm:flex-row gap-4">
+            <Link
+              href={`/${lang}/artistas`}
+              className={`inline-flex items-center justify-center px-8 h-14 text-base rounded-full bg-foreground text-background hover:bg-foreground/90 transition-colors ${CTA_FOCUS}`}
+            >
+              {c.ctaRoster}
+            </Link>
+            <Link
+              href={`/${lang}/catalogo`}
+              className={`inline-flex items-center justify-center px-8 h-14 text-base rounded-full border border-foreground/20 hover:bg-foreground/5 transition-colors ${CTA_FOCUS}`}
+            >
+              {c.ctaCatalog}
+            </Link>
           </div>
         </article>
       </main>

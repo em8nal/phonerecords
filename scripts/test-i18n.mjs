@@ -61,7 +61,8 @@ const SECTION_SHA256 = {
   cta: "d5ec6e7b3efbf76b5b40cb24562b5b4a667916c7cc14f39e7fbe31bf00e3cfb9",
   newsletter: "f3f936ac3dec48425a2177a66f59e65c19632f4d5cbdf0a8c38108f8e7989313",
   videos: "f2a5ed3fbeb38e8aa524020eeffee2f54dfc329031e2dc875f5aa5b7af4b370a",
-  footer: "a21625a3290944b9f433b85532325f2d006d80db16c12f3987d789f704fd7cf5",
+  footer: "bd1fca87d6b3f1c037cdedd4eda4ab35ced047a06135cfd1d94b4c735a7f075f",
+  releases: "9fbc5b637f3680e0075d1396c13d3ba87ec4f810c5ddc93a01dacd1bd984e06c",
 };
 
 // Lista blanca de I4: hojas que pueden ser iguales en los dos idiomas.

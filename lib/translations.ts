@@ -8,6 +8,7 @@ import { cta } from "./i18n/cta";
 import { newsletter } from "./i18n/newsletter";
 import { videos } from "./i18n/videos";
 import { footer } from "./i18n/footer";
+import { releases } from "./i18n/releases";
 import type { AssertTrue, SameShape } from "./i18n/shape";
 
 export const translations = {
@@ -20,6 +21,7 @@ export const translations = {
     newsletter: newsletter.en,
     videos: videos.en,
     footer: footer.en,
+    releases: releases.en,
   },
   es: {
     nav: nav.es,
@@ -30,6 +32,7 @@ export const translations = {
     newsletter: newsletter.es,
     videos: videos.es,
     footer: footer.es,
+    releases: releases.es,
   },
 } as const;
 

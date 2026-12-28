@@ -8,6 +8,8 @@ import Image from "next/image";
 import type { CatalogEntry } from "@/lib/catalog";
 import { resolveArtistSlug } from "@/lib/artist-slugs";
 import { ComingSoonBadge } from "@/components/release-status";
+import { withNames } from "@/lib/join-names";
+import type { Language } from "@/lib/translations";
 
 type ArtistChip = { slug: string; name: string; count: number };
 
@@ -139,6 +141,7 @@ function CatalogGridView({
   }
 
   const totalAll = entries.length;
+  const uiLang: Language = lang === "en" ? "en" : "es";
 
   return (
     <div className="space-y-6">
@@ -268,6 +271,12 @@ function CatalogGridView({
                   <div className="text-xs text-muted-foreground truncate">
                     {r.artistName}
                   </div>
+                  {/* Participación: el artista del roster que no figura en el crédito (#6). */}
+                  {r.withArtistNames && (
+                    <div className="text-xs text-muted-foreground truncate">
+                      {withNames(r.withArtistNames, uiLang)}
+                    </div>
+                  )}
                   {r.upcoming && (
                     <div className="mt-1">
                       <ComingSoonBadge
@@ -341,6 +350,10 @@ function CatalogGridView({
                     {r.title}
                   </h2>
                   <p className="text-sm text-muted-foreground">{r.artistName}</p>
+                  {/* Participación: el artista del roster que no figura en el crédito (#6). */}
+                  {r.withArtistNames && (
+                    <p className="text-xs text-muted-foreground mt-1">{withNames(r.withArtistNames, uiLang)}</p>
+                  )}
                   {r.label && (
                     <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground/70 mt-3">
                       {r.label}

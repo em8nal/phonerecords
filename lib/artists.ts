@@ -86,6 +86,12 @@ export type Artist = {
   name: string;
   /** Otros nombres con que se le conoce o busca (JSON-LD `alternateName`). */
   alternateName?: string[];
+  /**
+   * Otros nombres con que se le acredita en los lanzamientos (p. ej. el nombre civil: ecamhi =
+   * "Enrique Camhi"). No van al JSON-LD; los usa releaseTitle (lib/releases.ts) para saber si el
+   * artista ya figura en el título, y `pnpm test:seo` para exigir que todo <title> de ficha lo nombre.
+   */
+  aliases?: string[];
   genres: string[];
   /** Géneros en inglés, solo si alguno se escribe distinto que en español. */
   genresEn?: string[];
@@ -139,6 +145,11 @@ export function artistGenres(artist: Pick<Artist, "genres" | "genresEn">, lang: 
 
 export function getArtist(slug: string): Artist | undefined {
   return artists.find((a) => a.slug === slug);
+}
+
+/** Nombres con que el artista figura en créditos y títulos: `name`, `alternateName` y `aliases`. */
+export function artistCreditNames(artist: Pick<Artist, "name" | "alternateName" | "aliases">): string[] {
+  return [artist.name, ...(artist.alternateName ?? []), ...(artist.aliases ?? [])];
 }
 
 /** `sameAs` del JSON-LD del artista: `links` + `sameAs`, sin duplicados. */

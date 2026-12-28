@@ -4,7 +4,7 @@
 // Lightweight entries don't have detail pages; the catalog card links to the
 // artist page instead.
 
-import { releases } from "./releases";
+import { releases, participationArtists } from "./releases";
 import { artists } from "./artists";
 import { isUpcoming } from "./release-date";
 
@@ -27,6 +27,11 @@ export type CatalogEntry = {
   participation?: boolean;
   /** Otros artistas del roster que firman como principales (Release.coArtistSlugs): obra propia para ellos. */
   coArtistSlugs?: string[];
+  /**
+   * Participación: artistas del roster que `artistName` no nombra ya (participationArtists). La
+   * tarjeta los muestra en una línea gris "con …" bajo el artista principal.
+   */
+  withArtistNames?: string[];
   /** External storefront/streaming URL for lightweight entries (no detail page). */
   externalHref?: string;
   externalKind?: "buy" | "listen";
@@ -72,6 +77,12 @@ function applyCatalogRules(entries: CatalogEntry[]): CatalogEntry[] {
   });
 }
 
+/** `withArtistNames` de una participación, o nada si todos ya figuran en `artistName`. */
+function withArtistNames(r: (typeof releases)[number]): Pick<CatalogEntry, "withArtistNames"> {
+  const names = participationArtists(r).filter((a) => !a.credit).map((a) => a.name);
+  return names.length ? { withArtistNames: names } : {};
+}
+
 function buildAllEntries(): CatalogEntry[] {
   const rich: CatalogEntry[] = releases.map((r) => ({
     key: r.slug,
@@ -87,6 +98,7 @@ function buildAllEntries(): CatalogEntry[] {
     releaseSlug: r.slug,
     ...(r.participation ? { participation: true } : {}),
     ...(r.coArtistSlugs?.length ? { coArtistSlugs: r.coArtistSlugs } : {}),
+    ...withArtistNames(r),
     upcoming: isUpcoming(r.releaseDate),
   }));
 

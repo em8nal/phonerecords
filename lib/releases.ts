@@ -4,6 +4,8 @@
 // llegan por el índice generado content/generated/releases.ts (pnpm content:index).
 // Fuentes de los datos: informacion.md, Bandcamp y las listas de créditos.
 import { releaseEntries } from "../content/generated/releases";
+import { getArtist, artistCreditNames } from "./artists";
+import { translations, type Language } from "./translations";
 
 export type ReleaseCredit = { role: string; name: string };
 
@@ -143,20 +145,92 @@ export const MAX_TITLE_LENGTH = 60;
 
 const FEAT_RE = /\s+(?:feat\.|ft\.|featuring)\s.*$/i;
 
+/** True si `text` nombra al artista por alguno de `names` (minúsculas, sin plegar tildes). */
+function namesArtist(text: string, names: readonly string[]): boolean {
+  const t = text.toLowerCase();
+  return names.some((n) => t.includes(n.toLowerCase()));
+}
+
 /**
- * Título de la ficha de lanzamiento, de ≤ 60 caracteres con el sufijo del sitio.
- * Con `full = "título — artista"`: si `full` + sufijo cabe, se usa la plantilla
- * (`absolute: false`). Si no, el primero que quepa SIN sufijo (`absolute: true`) entre
- * `full`, "título — artista" sin el " feat. …" del artista, y el título solo. Último
- * recurso: el título cortado a 59 caracteres + "…".
+ * Título de la ficha de lanzamiento, de ≤ 60 caracteres con el sufijo del sitio, que siempre
+ * nombra al artista del roster (`artistSlug`) por su nombre, `alternateName` o `aliases`.
+ * Cuando el artista acreditado no es del roster (participaciones y coprincipales con el nombre
+ * largo), se agrega "con <roster>" / "with <roster>". La condición es el `artistSlug`, no
+ * `participation`.
+ * Candidatos por grupos, en orden: 1) "título — artista" y "título — artista sin el feat. …",
+ * cada uno con "con <roster>" si no lo nombra; 2) el título solo, si ya nombra al roster;
+ * 3) "título — <roster>" para la obra propia o de coprincipal; en las participaciones (o si
+ * `artistName` no nombra al roster) "título, con <roster>" / "título, with <roster>", para no
+ * atribuirle la obra ajena. En cada grupo se prueban primero todos con el sufijo
+ * (`absolute: false`) y después sin él (`absolute: true`): la marca gana al "feat. …", pero el
+ * artista principal gana a la marca. Si nada cabe, el título cortado + "… — <roster>" (o
+ * "…, con <roster>").
  */
 export function releaseTitle(
-  r: Pick<Release, "title" | "artistName">,
+  r: Pick<Release, "title" | "artistName" | "artistSlug" | "participation">,
+  lang: Language = "es",
 ): { text: string; absolute: boolean } {
-  const full = `${r.title} — ${r.artistName}`;
-  if (full.length + TITLE_SUFFIX.length <= MAX_TITLE_LENGTH) return { text: full, absolute: false };
-  const candidates = [full, `${r.title} — ${r.artistName.replace(FEAT_RE, "")}`, r.title];
-  const fit = candidates.find((c) => c.length <= MAX_TITLE_LENGTH);
-  if (fit) return { text: fit, absolute: true };
-  return { text: `${r.title.slice(0, MAX_TITLE_LENGTH - 1).trimEnd()}…`, absolute: true };
+  const artist = getArtist(r.artistSlug);
+  const roster = artist?.name ?? r.artistName;
+  const names = artist ? artistCreditNames(artist) : [r.artistName];
+  const withWord = translations[lang].releases.with;
+  // "título — crédito" tal cual si ya nombra al roster; si no, con "con <roster>" al final.
+  const withRoster = (credit: string) => {
+    const base = `${r.title} — ${credit}`;
+    return namesArtist(base, names) ? base : `${base} ${withWord} ${roster}`;
+  };
+  // Último grupo: "— <roster>" solo si la obra es del roster (propia o de coprincipal).
+  const tail =
+    r.participation || !namesArtist(r.artistName, names) ? `, ${withWord} ${roster}` : ` — ${roster}`;
+  // Por grupos y en orden; dentro de cada grupo, primero con sufijo y después sin él.
+  const tiers = [
+    [...new Set([withRoster(r.artistName), withRoster(r.artistName.replace(FEAT_RE, ""))])],
+    namesArtist(r.title, names) ? [r.title] : [],
+    [`${r.title}${tail}`],
+  ];
+  for (const tier of tiers) {
+    const withSuffix = tier.find((c) => c.length + TITLE_SUFFIX.length <= MAX_TITLE_LENGTH);
+    if (withSuffix) return { text: withSuffix, absolute: false };
+    const alone = tier.find((c) => c.length <= MAX_TITLE_LENGTH);
+    if (alone) return { text: alone, absolute: true };
+  }
+  return { text: `${r.title.slice(0, MAX_TITLE_LENGTH - tail.length - 1).trimEnd()}…${tail}`, absolute: true };
+}
+
+/** Artista del roster que participa en la obra de otro, y dónde lo nombra `artistName`. */
+export type ParticipationArtist = {
+  slug: string;
+  /** Nombre del roster (`name` de content/artists). */
+  name: string;
+  /** Posición y texto con que `artistName` ya lo nombra (`name`, `alternateName` o `aliases`). */
+  credit?: { index: number; text: string };
+};
+
+/**
+ * Artistas del roster de una participación (`participation`): `artistSlug` y los de
+ * `featuredArtistSlugs` que tienen ficha, sin repetir. Vacío si la obra es propia. La cabecera
+ * de la ficha enlaza cada uno donde `artistName` ya lo nombra ("Low Criss feat. Rosario Lircay")
+ * y agrega "con …" para el resto; el catálogo y "Más lanzamientos" muestran solo ese resto.
+ */
+export function participationArtists(
+  r: Pick<Release, "artistSlug" | "artistName" | "featuredArtistSlugs" | "participation">,
+): ParticipationArtist[] {
+  if (!r.participation) return [];
+  const lower = r.artistName.toLowerCase();
+  const taken: [number, number][] = [];
+  return [...new Set([r.artistSlug, ...(r.featuredArtistSlugs ?? [])])].flatMap((slug) => {
+    const a = getArtist(slug);
+    if (!a) return [];
+    // Primera mención que no se cruza con la de otro artista ya ubicado.
+    // De mayor a menor largo: "Klaus Brantmayer" antes que su prefijo "Klaus B".
+    for (const n of [...artistCreditNames(a)].sort((x, y) => y.length - x.length)) {
+      const index = lower.indexOf(n.toLowerCase());
+      const end = index + n.length;
+      if (index >= 0 && taken.every(([s, e]) => end <= s || index >= e)) {
+        taken.push([index, end]);
+        return [{ slug, name: a.name, credit: { index, text: r.artistName.slice(index, end) } }];
+      }
+    }
+    return [{ slug, name: a.name }];
+  });
 }

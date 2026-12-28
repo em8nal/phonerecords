@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Release } from "@/lib/releases";
-import type { Language } from "@/lib/translations";
+import { participationArtists, type Release } from "@/lib/releases";
+import { translations, type Language } from "@/lib/translations";
 import type { Localized } from "@/lib/artist-media";
 import { ReleaseCta, ComingSoonBadge } from "@/components/release-status";
 
@@ -49,6 +49,60 @@ function pickListenHref(links: Release["links"]): string | undefined {
 // Foco visible sobre la foto (igual que release-banner.tsx).
 const FOCUS_DARK =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+
+const ARTIST_LINK = `inline-flex min-h-6 items-center rounded-sm underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white ${FOCUS_DARK}`;
+
+/**
+ * Artista de la cabecera. Obra propia: el crédito enlaza a la ficha del roster. Participación
+ * (informe SEO/UX #6): el crédito va como texto, con enlace solo donde ya nombra a un artista del
+ * roster ("Low Criss feat. Rosario Lircay"), y el resto del roster (incluidos los de
+ * `featuredArtistSlugs`) va después: "GESTOSIMPLE con Klaus B y ecamhi".
+ */
+function HeroArtist({ release, lang }: { release: Release; lang: Language }) {
+  const roster = participationArtists(release);
+  const href = (slug: string) => `/${lang}/artistas/${slug}`;
+  if (roster.length === 0) {
+    return (
+      <Link href={href(release.artistSlug)} className={ARTIST_LINK}>
+        {release.artistName}
+      </Link>
+    );
+  }
+  const t = translations[lang].releases;
+  const named = roster.filter((a) => a.credit).sort((a, b) => a.credit!.index - b.credit!.index);
+  const extra = roster.filter((a) => !a.credit);
+  const credit: React.ReactNode[] = [];
+  let cursor = 0;
+  for (const a of named) {
+    const { index, text } = a.credit!;
+    if (index > cursor) credit.push(release.artistName.slice(cursor, index));
+    credit.push(
+      <Link key={a.slug} href={href(a.slug)} className={ARTIST_LINK}>
+        {text}
+      </Link>,
+    );
+    cursor = index + text.length;
+  }
+  if (cursor < release.artistName.length) credit.push(release.artistName.slice(cursor));
+  return (
+    <span>
+      {credit}
+      {extra.length > 0 && (
+        <>
+          {` ${t.with} `}
+          {extra.map((a, i) => (
+            <span key={a.slug}>
+              {i > 0 && (i === extra.length - 1 ? ` ${t.and} ` : ", ")}
+              <Link href={href(a.slug)} className={ARTIST_LINK}>
+                {a.name}
+              </Link>
+            </span>
+          ))}
+        </>
+      )}
+    </span>
+  );
+}
 
 /**
  * Cabecera de la ficha de release, justo después del menú: la portada ampliada
@@ -108,12 +162,7 @@ export function ReleaseHero({ release, lang, initialReleased }: Props) {
           <div className="min-w-0 max-w-3xl">
             <p className="mb-4 inline-flex flex-wrap items-center gap-3 font-mono text-sm uppercase tracking-[0.1em] text-white/90 md:tracking-[0.18em]">
               <span className="h-px w-8 bg-white/50" aria-hidden="true" />
-              <Link
-                href={`/${lang}/artistas/${release.artistSlug}`}
-                className={`inline-flex min-h-6 items-center rounded-sm underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white ${FOCUS_DARK}`}
-              >
-                {release.artistName}
-              </Link>
+              <HeroArtist release={release} lang={lang} />
               <span aria-hidden="true">·</span>
               <span>{TYPE_LABEL[release.type][lang]}</span>
               <span aria-hidden="true">·</span>
