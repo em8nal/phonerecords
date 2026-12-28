@@ -10,6 +10,9 @@ import type { Language } from "@/lib/translations";
 import { DownloadPdfButton } from "@/components/download-pdf-button";
 import { pressKitDownloadName, pressKitHref } from "@/lib/press-kits";
 import { Isotipo } from "@/components/phone/logo";
+import { getUpcomingEvents } from "@/lib/events";
+import { cityName, countryName } from "@/app/[lang]/eventos/eventos-data";
+import { getPublishedPieces, journalPieceUrl } from "@/lib/journal";
 
 // Max releases to print in the discography section (keeps press kit ≤ 2 pages).
 // Beyond this we show a tail line directing readers to the full catalog page.
@@ -83,9 +86,11 @@ export default async function PressKitPage({
         moreReleases: (n: number) =>
           `+${n} releases adicionales · catálogo completo en phonerecords.cl/es/artistas/${slug}`,
         links: "Enlaces",
+        upcoming: "Próximas fechas",
+        interviews: "Entrevistas",
         about: "Sobre PHŌNÉ Records",
         aboutBlurb:
-          "PHŌNÉ Records es un sello cultural independiente con dirección autoral, orientado a la producción integral de obras musicales situadas y al cuidado estratégico de trayectorias artísticas. Operamos en la intersección entre creación, gestión, circulación y memoria.",
+          "PHŌNÉ Records es un sello cultural independiente de Santiago de Chile, activo desde 2023. Edita, produce y hace circular música chilena hacia escenarios del mundo, con el vinilo como soporte, y acompaña a sus artistas en gestión, booking y dirección creativa.",
         contact: "Contacto",
         booking: "Booking",
         press: "Prensa",
@@ -111,9 +116,11 @@ export default async function PressKitPage({
         moreReleases: (n: number) =>
           `+${n} more releases · full catalogue at phonerecords.cl/en/artistas/${slug}`,
         links: "Links",
+        upcoming: "Upcoming dates",
+        interviews: "Interviews",
         about: "About PHŌNÉ Records",
         aboutBlurb:
-          "PHŌNÉ Records is an independent cultural label with strong authorial direction, oriented towards the integral production of situated musical works and the strategic care of artistic trajectories. We operate at the intersection of creation, management, circulation and memory.",
+          "PHŌNÉ Records is an independent cultural label from Santiago de Chile, active since 2023. It releases, produces and takes Chilean music to stages around the world, with vinyl as its medium, and supports its artists in management, booking and creative direction.",
         contact: "Contact",
         booking: "Booking",
         press: "Press",
@@ -159,6 +166,36 @@ export default async function PressKitPage({
   const discography = allReleases.slice(0, MAX_DISCOGRAPHY_ENTRIES);
   const extraReleases = Math.max(0, allReleases.length - discography.length);
   const useTwoColumnDisco = discography.length > 10;
+
+  // Próximas fechas y entrevistas: las mismas fuentes que /eventos y el Journal. El PDF es una
+  // foto del día en que se genera (la fecha va en la cabecera); se regenera después de cada fecha.
+  const eventDate = (iso: string) =>
+    new Date(`${iso}T12:00:00Z`).toLocaleDateString(isEs ? "es-CL" : "en-GB", {
+      day: "numeric",
+      month: "short",
+      timeZone: "UTC",
+    });
+  const upcoming = getUpcomingEvents()
+    .filter((e) => e.artistSlug === slug)
+    .map((e) => {
+      const note = (isEs ? e.notes?.es : e.notes?.en) ?? "";
+      const series = note.match(/^VAM \d{4}/)?.[0];
+      return {
+        key: e.slug,
+        day: eventDate(e.date),
+        place: `${e.venue} · ${cityName(e, isEs)}`,
+        // "VAM 2027" ya lleva el año; si no hay serie, va el año.
+        meta: [series ?? e.date.slice(0, 4), countryName(e, isEs ? "es" : "en")].join(" · "),
+      };
+    });
+  const interviews = getPublishedPieces()
+    .filter((p) => p.format === "entrevista" && p.artists.includes(slug))
+    .map((p) => ({
+      key: p.slug,
+      year: p.publishAt.slice(0, 4),
+      title: isEs ? p.title.es : p.title.en,
+      url: journalPieceUrl(p.slug, lang).replace(/^https:\/\//, ""),
+    }));
 
   const today = new Date().toLocaleDateString(isEs ? "es-CL" : "en-GB", {
     year: "numeric",
@@ -247,6 +284,40 @@ export default async function PressKitPage({
             {extraReleases > 0 && (
               <p className="press-disco-tail">{t.moreReleases(extraReleases)}</p>
             )}
+          </section>
+        )}
+
+        {upcoming.length > 0 && (
+          <section className="press-section">
+            <h2 className="press-section-title">{t.upcoming}</h2>
+            <ul className="press-disco-list">
+              {upcoming.map((e) => (
+                <li key={e.key} className="press-disco-item">
+                  <span className="press-disco-year">{e.day}</span>
+                  <span className="press-disco-body">
+                    <span className="press-disco-name">{e.place}</span>
+                    <span className="press-disco-meta">{e.meta}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {interviews.length > 0 && (
+          <section className="press-section">
+            <h2 className="press-section-title">{t.interviews}</h2>
+            <ul className="press-disco-list">
+              {interviews.map((i) => (
+                <li key={i.key} className="press-disco-item">
+                  <span className="press-disco-year">{i.year}</span>
+                  <span className="press-disco-body">
+                    <span className="press-disco-name">{i.title}</span>
+                    <span className="press-disco-meta">{i.url}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

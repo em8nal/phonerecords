@@ -14,12 +14,12 @@ export const PRESS_KIT_LANGS: readonly Language[] = ["es", "en"];
 
 /** Bytes de public/press-kits/<clave>-<idioma>.pdf; la clave del sello es "press-kit". */
 export const PRESS_KIT_BYTES: Record<string, Record<Language, number>> = {
-  "press-kit": { es: 1145614, en: 1139535 },
-  "newen-afrobeat": { es: 241145, en: 238323 },
-  "klaus-b": { es: 269463, en: 267655 },
-  ecamhi: { es: 267511, en: 264435 },
-  "con-fusion": { es: 270234, en: 271258 },
-  "rosario-lircay": { es: 243338, en: 243572 },
+  "press-kit": { es: 1150851, en: 1144747 },
+  "newen-afrobeat": { es: 264521, en: 260879 },
+  "klaus-b": { es: 289593, en: 287052 },
+  ecamhi: { es: 271121, en: 267287 },
+  "con-fusion": { es: 271572, en: 271787 },
+  "rosario-lircay": { es: 242860, en: 243407 },
 };
 
 /** `slug` del artista, o null para el press kit del sello. */

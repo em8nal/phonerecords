@@ -10,6 +10,8 @@ import { TrackedLink } from "@/components/tracked-link";
 import { PRESS_KIT_LANGS, pressKitDownloadName, pressKitHref } from "@/lib/press-kits";
 import { artistGenres, artists } from "@/lib/artists";
 import { getArtistEntries } from "@/lib/catalog";
+import { getUpcomingEvents } from "@/lib/events";
+import { cityName, countryName } from "@/app/[lang]/eventos/eventos-data";
 import { ARTIST_PORTRAIT } from "@/lib/artist-media";
 import { pageMetadata } from "@/lib/seo";
 import type { Language } from "@/lib/translations";
@@ -164,6 +166,7 @@ const copy = {
       { name: "Pulsar 2026", who: "Enrique Camhi" },
     ],
     timelineTitle: "Giras",
+    upcomingTitle: "Próximas fechas",
     timeline: [
       {
         when: "13 jun – 5 ago 2025",
@@ -256,6 +259,7 @@ const copy = {
       { name: "Pulsar 2026", who: "Enrique Camhi" },
     ],
     timelineTitle: "Tours",
+    upcomingTitle: "Upcoming dates",
     timeline: [
       {
         when: "13 Jun – 5 Aug 2025",
@@ -292,6 +296,22 @@ export default async function PressKitPage({
   const isEs = lang === "es";
   const c = isEs ? copy.es : copy.en;
   const uiLang: Language = isEs ? "es" : "en";
+
+  // Próximas fechas del roster: la misma fuente que /eventos (sin canceladas ni pasadas).
+  const upcoming = getUpcomingEvents().map((e) => {
+    const note = (isEs ? e.notes?.es : e.notes?.en) ?? "";
+    return {
+      key: e.slug,
+      when: new Date(`${e.date}T12:00:00Z`).toLocaleDateString(isEs ? "es-CL" : "en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      }),
+      title: `${e.artistName} · ${e.venue}`,
+      body: [note.match(/^VAM \d{4}/)?.[0], `${cityName(e, isEs)}, ${countryName(e, uiLang)}`].filter(Boolean).join(" · "),
+    };
+  });
 
   // For each artist, compute counts and pick a representative release (with cover if any).
   const orderedArtists = [...artists].sort((a, b) => {
@@ -594,6 +614,22 @@ export default async function PressKitPage({
                   </li>
                 ))}
               </ol>
+              {upcoming.length > 0 && (
+                <>
+                  <h3 className="mt-10 mb-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">{c.upcomingTitle}</h3>
+                  <dl className="press-avoid divide-y divide-foreground/10 border-y border-foreground/10">
+                    {upcoming.map((u) => (
+                      <div key={u.key} className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 py-3">
+                        <dt className="sm:col-span-4 font-mono text-xs uppercase tracking-widest text-muted-foreground sm:pt-1">{u.when}</dt>
+                        <dd className="sm:col-span-8">
+                          <span className="text-foreground/90">{u.title}</span>
+                          <span className="block text-sm text-foreground/70">{u.body}</span>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              )}
             </div>
           </section>
 
