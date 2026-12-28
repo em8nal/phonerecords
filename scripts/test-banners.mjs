@@ -4,7 +4,7 @@
 //   2. el CTA de La Fuerza y Un Rezo: Pre-save hasta el último segundo antes del estreno y Escuchar
 //      desde las 00:00; el del álbum ("Escuchar disco"), el del videoclip de Un Rezo ("Ver video") y
 //      el de La Fuerza en diciembre ("Escuchar single");
-//   3. invariantes con barrido horario del 20-10-2026 al 02-01-2027 más ±1 s en cada borde
+//   3. invariantes con barrido horario del 20-10-2026 al 17-01-2027 más ±1 s en cada borde
 //      (ventanas y estrenos): entre 1 y 4 slides, sin slug repetido, ninguna imagen (desktop o
 //      mobile) repetida entre los slides activos y, desde el 21-10, una entrada por artista, salvo
 //      los pares exactos de SAME_ARTIST_OK dentro de su ventana (álbum + videoclip de Un Rezo en
@@ -21,7 +21,7 @@
 //      mientras siga en curso o en el futuro; las parciales pasadas siguen publicadas.
 //   6. eventos (lib/events.ts): próximas y pasadas se reparten por el día de hoy en Santiago, sin
 //      solaparse; el archivo va en orden ascendente.
-// Con --dias imprime el carrusel de cada día del 29-10 al 02-01 (a las 12:00) para el reporte:
+// Con --dias imprime el carrusel de cada día del 29-10 al 16-01 (a las 12:00) para el reporte:
 //   node --import ./scripts/ts-resolve-hook.mjs scripts/test-banners.mjs --dias
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -45,6 +45,7 @@ const UR = "klaus-b-un-rezo";
 const UC = "klaus-b-una-cuota-de-caos";
 const URV = "klaus-b-un-rezo-videoclip";
 const RC = "klaus-b-la-receta-del-caldo";
+const VAM = "vam-2027";
 
 // --- 1. Orden por instante ---------------------------------------------------------------
 const cases = [
@@ -63,9 +64,14 @@ const cases = [
   ["2026-12-08T23:59:59-03:00", [UC, URV, LF]],
   ["2026-12-09T00:00:00-03:00", [UC, RC, URV, LF]],
   ["2026-12-31T23:59:59-03:00", [UC, RC, URV, LF]],
-  ["2027-01-01T00:00:00-03:00", [UC, RC]],
-  ["2027-01-01T12:00:00-03:00", [UC, RC]],
-  ["2027-01-13T00:00:00-03:00", [UC]],
+  // 28-12 (decisión de Claudio): desde el 01-01 entra VAM 2027, segundo (startsAt más reciente que
+  // La Receta), hasta el fin del 15-01.
+  ["2027-01-01T00:00:00-03:00", [UC, VAM, RC]],
+  ["2027-01-01T12:00:00-03:00", [UC, VAM, RC]],
+  ["2027-01-12T23:59:59-03:00", [UC, VAM, RC]],
+  ["2027-01-13T00:00:00-03:00", [UC, VAM]],
+  ["2027-01-15T23:59:59-03:00", [UC, VAM]],
+  ["2027-01-16T00:00:00-03:00", [UC]],
   // P19: Destellos de ti deja su lugar al pre-save de Un Rezo el 31-10; La Fuerza sigue primera.
   ["2026-10-29T12:00:00-03:00", [LF, DT, EV, CV]],
   ["2026-10-30T00:00:00-03:00", [LF, DT, EV, CV]],
@@ -104,6 +110,8 @@ const ctaCases = [
   [LF, "2026-12-02T12:00:00-03:00", { es: "Escuchar single", en: "Listen to the single" }],
   [RC, "2026-12-11T23:59:59-03:00", PRE],
   [RC, "2026-12-12T00:00:00-03:00", { es: "Escuchar disco", en: "Listen to the album" }],
+  [VAM, "2027-01-01T00:00:00-03:00", { es: "Ver fechas", en: "See dates" }],
+  [VAM, "2027-01-15T12:00:00-03:00", { es: "Ver fechas", en: "See dates" }],
 ];
 for (const [slug, iso, expected] of ctaCases) {
   const got = ctaAt(slug, iso);
@@ -112,7 +120,7 @@ for (const [slug, iso, expected] of ctaCases) {
 
 // --- 3. Invariantes en el tiempo -----------------------------------------------------------
 const SWEEP_FROM = Date.parse("2026-10-20T00:00:00-03:00");
-const SWEEP_TO = Date.parse("2027-01-14T00:00:00-03:00"); // 09-12: cubre el fin de La Receta del Caldo (13-01)
+const SWEEP_TO = Date.parse("2027-01-17T00:00:00-03:00"); // 28-12: cubre el fin de La Receta (13-01) y de VAM 2027 (16-01)
 const ONE_ARTIST_FROM = Date.parse("2026-10-21T00:00:00-03:00");
 // Únicas excepciones a "una entrada por artista": pares exactos de slugs, solo dentro de [from, to).
 // P20: en diciembre el álbum de Klaus B y el videoclip de Un Rezo van juntos (con fotos distintas).
@@ -148,7 +156,7 @@ for (const t of [...instants].sort((a, b) => a - b)) {
   if (new Set(images).size !== images.length) violations.push(`${at}: imagen repetida (${slugs.join(", ")})`);
 }
 report(
-  `invariantes en ${instants.size} instantes (20-10 → 02-01, cada hora y ±1 s en cada borde): 1–4 slides, sin slug ni imagen repetidos, una entrada por artista desde el 21-10 (salvo SAME_ARTIST_OK)`,
+  `invariantes en ${instants.size} instantes (20-10 → 17-01, cada hora y ±1 s en cada borde): 1–4 slides, sin slug ni imagen repetidos, una entrada por artista desde el 21-10 (salvo SAME_ARTIST_OK)`,
   violations.length === 0,
   violations.slice(0, 5).join(" · ") + (violations.length > 5 ? ` (+${violations.length - 5})` : ""),
 );
@@ -367,7 +375,7 @@ report(
 // --- Tabla por día (--dias) --------------------------------------------------------------
 if (process.argv.includes("--dias")) {
   const first = Date.parse("2026-10-29T12:00:00-03:00");
-  const last = Date.parse("2027-01-02T12:00:00-03:00");
+  const last = Date.parse("2027-01-16T12:00:00-03:00");
   console.log("\nCarrusel por día (12:00, hora de Santiago):");
   for (let t = first; t <= last; t += 86_400_000) {
     const now = new Date(t);

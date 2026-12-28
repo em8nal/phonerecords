@@ -138,13 +138,16 @@ function BannerSlide({ banner, lang, now, titleId, first }: BannerSlideProps) {
               </a>
             </Button>
 
-            <a
-              href={secondaryHref}
-              aria-label={secondaryAria}
-              className={`rounded-sm text-base text-white underline underline-offset-8 decoration-white/40 transition-colors hover:decoration-white ${FOCUS_RING}`}
-            >
-              {secondaryLabel}
-            </a>
+            {/* Sin link secundario cuando apunta al mismo destino que el CTA (p. ej. /eventos). */}
+            {banner.secondaryHref !== banner.cta.href && (
+              <a
+                href={secondaryHref}
+                aria-label={secondaryAria}
+                className={`rounded-sm text-base text-white underline underline-offset-8 decoration-white/40 transition-colors hover:decoration-white ${FOCUS_RING}`}
+              >
+                {secondaryLabel}
+              </a>
+            )}
           </div>
         </div>
       </div>

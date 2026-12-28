@@ -72,6 +72,15 @@ const LA_FUERZA_IMAGE = {
   },
 };
 
+// Mismo arte que La Fuerza, con un alt que explica por qué aparece en el slide de VAM.
+const VAM_2027_IMAGE = {
+  ...LA_FUERZA_IMAGE,
+  alt: {
+    es: "Arte de La Fuerza, de Newen Afrobeat: ilustración de una montaña nevada, un desierto rojo y una laguna con flamencos",
+    en: "Art from La Fuerza by Newen Afrobeat: illustration of a snow-capped mountain, a red desert and a lagoon with flamingos",
+  },
+};
+
 const EN_VELA_IMAGE = {
   desktop: "/media/rosario-lircay/en-vela-hero.jpg",
   mobile: "/media/rosario-lircay/en-vela-hero-mobile.jpg",
@@ -311,7 +320,8 @@ export const BANNER_ENTRIES: BannerEntry[] = [
       },
     },
     cta: {
-      href: "https://music.apple.com/cl/album/la-receta-del-caldo/6830882443",
+      // Spotify desde el 28-12 (decisión de Claudio); antes, Apple Music. La ficha no tiene smartLink.
+      href: "https://open.spotify.com/album/2YXMNDBGLHzPHVIPt4lRUD",
       beforeRelease: { es: "Pre-save", en: "Pre-save" },
       afterRelease: { es: "Escuchar disco", en: "Listen to the album" },
     },
@@ -320,6 +330,27 @@ export const BANNER_ENTRIES: BannerEntry[] = [
       src: "/releases/klaus-b-la-receta-del-caldo.jpg",
       alt: { es: "Portada del álbum La Receta del Caldo", en: "La Receta del Caldo album cover" },
     },
+  },
+  {
+    // VAM 2027 (Valparaíso): Newen Afrobeat el 14-01 y Klaus B el 15-01, anunciados por vam.la y
+    // Portaldisc. Decisión de Claudio del 28-12: slide del 01-01 al 15-01 que lleva a /eventos. Imagen:
+    // el arte de La Fuerza, que Newen presenta en VAM (su slide termina el mismo 01-01, sin solaparse).
+    // Sin fecha en el eyebrow (la regla 4 la compara con releaseDate); releaseDate = primer concierto.
+    slug: "vam-2027",
+    priority: 2,
+    artist: "Newen Afrobeat · Klaus B",
+    title: { es: "VAM 2027", en: "VAM 2027" },
+    eyebrow: { es: "En vivo · Valparaíso", en: "Live · Valparaíso" },
+    releaseDate: "2027-01-14",
+    startsAt: "2027-01-01T00:00:00-03:00",
+    endsAt: "2027-01-16T00:00:00-03:00",
+    image: VAM_2027_IMAGE,
+    cta: {
+      href: "/eventos",
+      beforeRelease: { es: "Ver fechas", en: "See dates" },
+      afterRelease: { es: "Ver fechas", en: "See dates" },
+    },
+    secondaryHref: "/eventos",
   },
   {
     slug: "con-fusion-cuantas-veces",
