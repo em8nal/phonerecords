@@ -9,9 +9,10 @@ const nextConfig = {
       // 02-12-2026 (pedido de Claudio): ecamhi construye su perfil como "ecamhi" y omite sus discos como
       // Enrique Camhi (Move To y Fake Love salen; sus colaboraciones quedan). Su EP "en viaje" se llama
       // "Nova". Ficha, subrutas (imagen OG) y ruta sin idioma, en un solo salto.
-      { source: "/:lang(es|en)/releases/ecamhi-en-viaje", destination: "/:lang/releases/ecamhi-nova", permanent: true },
-      { source: "/:lang(es|en)/releases/ecamhi-en-viaje/:path+", destination: "/:lang/releases/ecamhi-nova/:path+", permanent: true },
-      { source: "/releases/ecamhi-en-viaje", destination: "/es/releases/ecamhi-nova", permanent: true },
+      // 28-12-2026: la ficha del EP "Nova" (sin anuncio público) sale del sitio; ella y su alias
+      // "en viaje" van a la ficha de ecamhi. El single "nova" (ecamhi-nova-single) no se toca.
+      { source: "/:lang(es|en)/releases/:slug(ecamhi-nova|ecamhi-en-viaje)/:path*", destination: "/:lang/artistas/ecamhi", permanent: true },
+      { source: "/releases/:slug(ecamhi-nova|ecamhi-en-viaje)", destination: "/es/artistas/ecamhi", permanent: true },
       { source: "/:lang(es|en)/releases/:slug(ecamhi-move-to|ecamhi-fake-love)/:path*", destination: "/:lang/artistas/ecamhi", permanent: true },
       { source: "/releases/:slug(ecamhi-move-to|ecamhi-fake-love)", destination: "/es/artistas/ecamhi", permanent: true },
       // "Akan So" (Badvibeskiller) salió el 09-12-2026: Deezer acredita a otro "Confusion" (homónimo).

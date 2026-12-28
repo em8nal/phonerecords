@@ -17,8 +17,8 @@ export const PRESS_KIT_BYTES: Record<string, Record<Language, number>> = {
   "press-kit": { es: 1138117, en: 1131658 },
   "newen-afrobeat": { es: 241145, en: 238323 },
   "klaus-b": { es: 269463, en: 267655 },
-  ecamhi: { es: 267808, en: 264514 },
-  "con-fusion": { es: 270454, en: 271476 },
+  ecamhi: { es: 267511, en: 264435 },
+  "con-fusion": { es: 270234, en: 271258 },
   "rosario-lircay": { es: 243338, en: 243572 },
 };
 

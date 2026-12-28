@@ -292,11 +292,9 @@ report(
     "no-fechas: releaseLiveMs null",
     releaseLiveMs("in production") === null && releaseLiveMs("0000-00-00") === null,
   );
-  const enViaje = releases.find((r) => r.slug === "ecamhi-nova");
   report(
-    'datos: ecamhi-nova ("2027") sigue próximo el 15-06-2027',
-    Boolean(enViaje) && isUpcoming(enViaje.releaseDate, P("2027-06-15T12:00:00-04:00")),
-    enViaje?.releaseDate,
+    'año solo ("2027") sigue próximo el 15-06-2027',
+    isUpcoming("2027", P("2027-06-15T12:00:00-04:00")),
   );
 }
 

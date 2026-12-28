@@ -33,7 +33,6 @@ import r_ecamhi_gaviotas from "../releases/ecamhi-gaviotas.json" with { type: "j
 import r_ecamhi_laruz from "../releases/ecamhi-laruz.json" with { type: "json" };
 import r_ecamhi_mad_summer from "../releases/ecamhi-mad-summer.json" with { type: "json" };
 import r_ecamhi_nova_single from "../releases/ecamhi-nova-single.json" with { type: "json" };
-import r_ecamhi_nova from "../releases/ecamhi-nova.json" with { type: "json" };
 import r_ecamhi_ofrenda_de_amor from "../releases/ecamhi-ofrenda-de-amor.json" with { type: "json" };
 import r_ecamhi_tambalea from "../releases/ecamhi-tambalea.json" with { type: "json" };
 import r_klaus_b_de_noche from "../releases/klaus-b-de-noche.json" with { type: "json" };
@@ -110,7 +109,6 @@ export const releaseEntries: unknown[] = [
   r_ecamhi_laruz,
   r_ecamhi_mad_summer,
   r_ecamhi_nova_single,
-  r_ecamhi_nova,
   r_ecamhi_ofrenda_de_amor,
   r_ecamhi_tambalea,
   r_klaus_b_de_noche,
