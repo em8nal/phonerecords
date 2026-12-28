@@ -183,17 +183,17 @@
     "klaus-b-un-rezo"
   ],
   "cover": {
-    "src": "/journal/klaus-b-en-femenina-fm/portada-disco-club.jpg",
+    "src": "/journal/klaus-b-en-femenina-fm/portada-arte.jpg",
     "width": 1920,
     "height": 1080,
-    "credit": "Femenina FM (YouTube)",
+    "credit": "Seven Estudio",
     "alt": {
-      "es": "Logo de Disco Club, de Radio Femenina FM 96.7, con una bola de espejos, audífonos y un vinilo sobre fondo azul oscuro.",
-      "en": "Logo of Disco Club, from Radio Femenina FM 96.7, with a mirror ball, headphones and a vinyl record on a dark blue background."
+      "es": "Detalle del arte del álbum \"Una Cuota De Caos\": tres medias esferas azules sobre fondo negro.",
+      "en": "Detail of the artwork for the album \"Una Cuota De Caos\": three blue half-spheres on a black background."
     },
-    "position": "object-[50%_0%] md:object-[50%_40%]",
+    "position": "object-[50%_50%]",
     "mobile": {
-      "src": "/journal/klaus-b-en-femenina-fm/portada-disco-club-movil.jpg",
+      "src": "/journal/klaus-b-en-femenina-fm/portada-arte-movil.jpg",
       "width": 1200,
       "height": 1500
     }

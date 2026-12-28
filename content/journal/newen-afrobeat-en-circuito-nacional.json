@@ -176,14 +176,15 @@
     "newen-afrobeat-debut"
   ],
   "cover": {
-    "src": "/journal/newen-afrobeat-en-circuito-nacional/portada.jpg",
+    "src": "/journal/newen-afrobeat-en-circuito-nacional/portada-estudio.jpg",
     "width": 1920,
     "height": 1080,
     "credit": "Circuito Nacional (YouTube)",
     "alt": {
-      "es": "Miniatura del episodio de Circuito Nacional: El Podcast con Newen Afrobeat: la banda posa sonriente, con un instrumento de bronce y un saxofón, frente a un mural de colores bajo el título «El Podcast».",
-      "en": "Thumbnail of the Circuito Nacional: El Podcast episode with Newen Afrobeat: the band poses smiling, with a brass instrument and a saxophone, in front of a colourful mural under the title \"El Podcast\"."
-    }
+      "es": "En blanco y negro, dos invitados del episodio con Newen Afrobeat conversan con audífonos frente a los micrófonos en el estudio de Circuito Nacional: El Podcast.",
+      "en": "In black and white, two guests from the Newen Afrobeat episode talk, wearing headphones, at the microphones in the Circuito Nacional: El Podcast studio."
+    },
+    "position": "object-[60%_40%]"
   },
   "format": "entrevista"
 }

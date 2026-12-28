@@ -165,16 +165,16 @@
     "klaus-b-una-cuota-de-caos"
   ],
   "cover": {
-    "src": "/journal/klaus-b-en-radio-la-clave/portada.jpg",
-    "width": 1920,
-    "height": 1080,
-    "credit": "Radio La Clave (YouTube)",
+    "src": "/journal/klaus-b-en-radio-la-clave/portada-sesion.jpg",
+    "width": 2560,
+    "height": 1440,
+    "credit": "Matías Burgos y Gonzalo Azócar, El Paso Del Tiempo | Live Session (YouTube)",
     "alt": {
-      "es": "Klaus B, con audífonos, habla frente a un micrófono en el estudio de Radio La Clave; un rótulo en pantalla lleva su nombre y el título del disco.",
-      "en": "Klaus B, wearing headphones, speaks into a microphone in the Radio La Clave studio; an on-screen caption shows his name and the album title."
+      "es": "En blanco y negro, Klaus B, en saxo alto según los créditos de la sesión, toca con audífonos detrás de un trombón desenfocado; cuadro de la sesión en vivo de \"El Paso del Tiempo\" en Estudio Vinilo.",
+      "en": "In black and white, Klaus B, on alto saxophone according to the session credits, plays wearing headphones behind an out-of-focus trombone; still from the \"El Paso del Tiempo\" live session at Estudio Vinilo."
     },
     "mobile": {
-      "src": "/journal/klaus-b-en-radio-la-clave/portada-movil.jpg",
+      "src": "/journal/klaus-b-en-radio-la-clave/portada-sesion-movil.jpg",
       "width": 1200,
       "height": 1500
     }
