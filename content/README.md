@@ -176,6 +176,9 @@ Procedencia de algunos datos, que antes iba como comentario junto al literal en 
 | `videos/klaus-b-quisiera-entender.json` | `thumb`: sin maxresdefault (curl -I, 21-10-2026). |
 | `videos/con-fusion-tiny-plants.json` | `thumb`: sin maxresdefault (curl -I, 21-10-2026). |
 | `videos/ecamhi-planet-earth.json` | `thumb`: sin maxresdefault (curl -I, 21-10-2026). |
+| `events/newen-2027-08-11-london.json` | Entradas: https://thejazzcafe.com/event/newen-afrobeat/ (200; wp-json event 470: event_date 20270811, "Newen Afrobeat"), verificado el 28-12-2026. Reemplaza a /event/newen-afrobeat-3/, que daba 404. |
+| `releases/klaus-b-la-receta-del-caldo.json` | Spotify: álbum 2YXMNDBGLHzPHVIPt4lRUD, verificado el 28-12-2026 con el oEmbed (título "La Receta del Caldo"); la página acredita a Klaus B (53A3Tz7xYVj0n3LlEwSmyw) y a ecamhi (6dUvYBGnjpf2emwATOIP4c). |
+| `releases/ecamhi-nova-single.json` | Bandcamp: ecamhi.bandcamp.com/track/nova ("NOVA, by ecamhi", released May 6, 2025), verificado el 28-12-2026. La fecha de la ficha (25-04-2025) queda pendiente de decisión (D13). |
 
 ## CMS
 
